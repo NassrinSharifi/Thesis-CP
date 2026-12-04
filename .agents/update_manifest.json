@@ -1,0 +1,1878 @@
+[
+  {
+    "path": "global\\claude-built-in-browser\\SKILL.md",
+    "sha256": "a86994033a2d727c91835f248d21f1fee8ea4c8dc6d81d3e0a345e50a38257af"
+  },
+  {
+    "path": "global\\claude-built-in-browser\\references\\variant-1\\LICENSE.txt",
+    "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa"
+  },
+  {
+    "path": "global\\claude-built-in-browser\\references\\variant-1\\SKILL.md",
+    "sha256": "2b6a33da0ff4e041c1bcced2b5d2bd39efc5bfde8f5269cadcc4416ad7df4626"
+  },
+  {
+    "path": "global\\claude-call-prep-checklist\\SKILL.md",
+    "sha256": "a5084242e5d9a158a5e098155939fa6fe7736ec0b6d83dd3df0c51c081001b61"
+  },
+  {
+    "path": "global\\claude-call-prep-checklist\\references\\variant-1\\SKILL.md",
+    "sha256": "09a39fa08c077e83824f3dca5bebc2be683a9e6efa875581196f24ee0c820440"
+  },
+  {
+    "path": "global\\claude-chrome-browser\\SKILL.md",
+    "sha256": "e845b6a13f36f73d932cd820a181cd5b3b7f34326b7202885a92ae4c46c77158"
+  },
+  {
+    "path": "global\\claude-chrome-browser\\references\\variant-1\\LICENSE.txt",
+    "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa"
+  },
+  {
+    "path": "global\\claude-chrome-browser\\references\\variant-1\\SKILL.md",
+    "sha256": "c8b0afeee246f333529be3c73c49efaf7d9d10a46d8948b4b736cc758cb4e885"
+  },
+  {
+    "path": "global\\claude-computer-use\\SKILL.md",
+    "sha256": "308f3465c38ce734c8d522897e944f3091cc4272ef7fee5a89fa6300d650ba9a"
+  },
+  {
+    "path": "global\\claude-computer-use\\references\\variant-1\\LICENSE.txt",
+    "sha256": "79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa"
+  },
+  {
+    "path": "global\\claude-computer-use\\references\\variant-1\\SKILL.md",
+    "sha256": "135b675595c6201e1a50cc1b85bb2722ac370d1e4a757f9a9bff6112a2287078"
+  },
+  {
+    "path": "global\\claude-deep-research\\SKILL.md",
+    "sha256": "9b3361c2f2d1bce4e89b50fccee4d7476cc62d1eef99e8debcb300f0bf69b116"
+  },
+  {
+    "path": "global\\claude-deep-research\\references\\variant-1\\SKILL.md",
+    "sha256": "46ae8d5a0b95efad0329ac287ea5248c19fbbe195d8270231c4a78ba6217c024"
+  },
+  {
+    "path": "global\\claude-deep-research\\references\\variant-1\\references\\report-writer.md",
+    "sha256": "832f4f7867e550cd211cdbeb05a58d2f590a9f626fa92fd0e66ea23544461731"
+  },
+  {
+    "path": "global\\claude-deep-research\\references\\variant-1\\references\\researcher.md",
+    "sha256": "29a8c709c7714f89687495c0ff572ac686be2eb43df3c2a704abae2294686a11"
+  },
+  {
+    "path": "global\\claude-docs\\SKILL.md",
+    "sha256": "e31de2834321fe4edb5d874c29bbaaa5749fcad7178bd27a5af4e3e4e31bca41"
+  },
+  {
+    "path": "global\\claude-docs\\references\\variant-1\\SKILL.md",
+    "sha256": "98e4fb5934042152d57bc9cb8c0736d5d8e31c6c0122b13ff5836f4c2411fa3e"
+  },
+  {
+    "path": "global\\claude-docx\\SKILL.md",
+    "sha256": "848590d94e3ac81794b68916ff65126dc9d2b86afeec2a926d1507a249816c41"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\SKILL.md",
+    "sha256": "00d4c61b57602f42fb99a282e5f6b9b2b9c022e7c5b2b1a368271f316addf32e"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\accept_changes.py",
+    "sha256": "0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\comment.py",
+    "sha256": "37d116e5f56bb142b208c6c6a4bbcf960495abf470ddb7c6675ccfac864ba3d7"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\merge_runs.py",
+    "sha256": "3ab367fd7fba4647943d0aa5e65203b15458551410f5ffc821d902616a4b9f40"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\__init__.py",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\soffice.py",
+    "sha256": "bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\validate.py",
+    "sha256": "8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\helpers\\pptx_chart.py",
+    "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\helpers\\pptx_slide.py",
+    "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\helpers\\pptx_theme.py",
+    "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\helpers\\__init__.py",
+    "sha256": "5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-contentTypes.xsd",
+    "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-coreProperties.xsd",
+    "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-digSig.xsd",
+    "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd",
+    "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+    "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd",
+    "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-diagram.xsd",
+    "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-lockedCanvas.xsd",
+    "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-main.xsd",
+    "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-picture.xsd",
+    "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-spreadsheetDrawing.xsd",
+    "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-wordprocessingDrawing.xsd",
+    "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\pml.xsd",
+    "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-additionalCharacteristics.xsd",
+    "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-bibliography.xsd",
+    "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-commonSimpleTypes.xsd",
+    "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlDataProperties.xsd",
+    "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlSchemaProperties.xsd",
+    "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesCustom.xsd",
+    "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesExtended.xsd",
+    "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesVariantTypes.xsd",
+    "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-math.xsd",
+    "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-relationshipReference.xsd",
+    "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\sml.xsd",
+    "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-main.xsd",
+    "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-officeDrawing.xsd",
+    "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-presentationDrawing.xsd",
+    "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-spreadsheetDrawing.xsd",
+    "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-wordprocessingDrawing.xsd",
+    "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\wml.xsd",
+    "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\xml.xsd",
+    "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\mce\\mc.xsd",
+    "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2010.xsd",
+    "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2012.xsd",
+    "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2018.xsd",
+    "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-cex-2018.xsd",
+    "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-cid-2016.xsd",
+    "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-sdtdatahash-2020.xsd",
+    "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-symex-2015.xsd",
+    "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\validators\\base.py",
+    "sha256": "6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\validators\\docx.py",
+    "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\validators\\pptx.py",
+    "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\validators\\redlining.py",
+    "sha256": "f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\office\\validators\\__init__.py",
+    "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\templates\\comments.xml",
+    "sha256": "a08ba83ee8790ac9e3dc61921f4988f19edd7e06ac09d6f1897a877c1581818d"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\templates\\commentsExtended.xml",
+    "sha256": "544eeecfeceed4b468fff163cd9c366d33641c8b8ab691ce002576197846afe8"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\templates\\commentsExtensible.xml",
+    "sha256": "bad10b3283e6ad6e7ef6d1ca5169683721ed690ee331282c65df04017e080631"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\templates\\commentsIds.xml",
+    "sha256": "db20f9616e004ec42ef736e80c2384e45db0f8d1194d31dc8b37c7d6ecdd6420"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-1\\scripts\\templates\\people.xml",
+    "sha256": "056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\SKILL.md",
+    "sha256": "b555a732276bba637440d124c1e1a3f8a322ad0441ae885a611c82083441cab7"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\accept_changes.py",
+    "sha256": "0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\comment.py",
+    "sha256": "37d116e5f56bb142b208c6c6a4bbcf960495abf470ddb7c6675ccfac864ba3d7"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\merge_runs.py",
+    "sha256": "3ab367fd7fba4647943d0aa5e65203b15458551410f5ffc821d902616a4b9f40"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\__init__.py",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\soffice.py",
+    "sha256": "c1b83a67bf7e784ce6255d7b3a58999445f3dad19809845821f1293ab4cbf43e"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\validate.py",
+    "sha256": "21d48e4e86df93e889a01e7d03e7ca63816da3278c9cc4353b89d43246e02364"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\helpers\\pptx_chart.py",
+    "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\helpers\\pptx_slide.py",
+    "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\helpers\\pptx_theme.py",
+    "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\helpers\\__init__.py",
+    "sha256": "1804a5fc0d06bcfe54e45de7be52821f7edb2639f32a3d5c5ff1dd93c94ac5f0"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-contentTypes.xsd",
+    "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-coreProperties.xsd",
+    "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-digSig.xsd",
+    "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd",
+    "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+    "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd",
+    "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-diagram.xsd",
+    "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-lockedCanvas.xsd",
+    "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-main.xsd",
+    "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-picture.xsd",
+    "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-spreadsheetDrawing.xsd",
+    "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-wordprocessingDrawing.xsd",
+    "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\pml.xsd",
+    "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-additionalCharacteristics.xsd",
+    "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-bibliography.xsd",
+    "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-commonSimpleTypes.xsd",
+    "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlDataProperties.xsd",
+    "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlSchemaProperties.xsd",
+    "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesCustom.xsd",
+    "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesExtended.xsd",
+    "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesVariantTypes.xsd",
+    "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-math.xsd",
+    "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-relationshipReference.xsd",
+    "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\sml.xsd",
+    "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-main.xsd",
+    "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-officeDrawing.xsd",
+    "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-presentationDrawing.xsd",
+    "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-spreadsheetDrawing.xsd",
+    "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-wordprocessingDrawing.xsd",
+    "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\wml.xsd",
+    "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\xml.xsd",
+    "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\mce\\mc.xsd",
+    "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2010.xsd",
+    "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2012.xsd",
+    "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2018.xsd",
+    "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-cex-2018.xsd",
+    "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-cid-2016.xsd",
+    "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-sdtdatahash-2020.xsd",
+    "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-symex-2015.xsd",
+    "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\validators\\base.py",
+    "sha256": "a5ed6c647ceaf7f48f60386b347ea5c91071073866bdd148532e9eab04c8c347"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\validators\\docx.py",
+    "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\validators\\pptx.py",
+    "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\validators\\redlining.py",
+    "sha256": "25ff68611a7cfcfe88644fe3cf011438c9e9a544ae39bad3ae740d96d99a9d43"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\office\\validators\\__init__.py",
+    "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\templates\\comments.xml",
+    "sha256": "a08ba83ee8790ac9e3dc61921f4988f19edd7e06ac09d6f1897a877c1581818d"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\templates\\commentsExtended.xml",
+    "sha256": "544eeecfeceed4b468fff163cd9c366d33641c8b8ab691ce002576197846afe8"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\templates\\commentsExtensible.xml",
+    "sha256": "bad10b3283e6ad6e7ef6d1ca5169683721ed690ee331282c65df04017e080631"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\templates\\commentsIds.xml",
+    "sha256": "db20f9616e004ec42ef736e80c2384e45db0f8d1194d31dc8b37c7d6ecdd6420"
+  },
+  {
+    "path": "global\\claude-docx\\references\\variant-2\\scripts\\templates\\people.xml",
+    "sha256": "056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37"
+  },
+  {
+    "path": "global\\claude-google-workspace\\SKILL.md",
+    "sha256": "ef73dbbc22b51a8e6c40e22fa617b0c7c6b958f9a9a876f38feaa1a0fc5cc929"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\SKILL.md",
+    "sha256": "89b742391273e8c06fe12df59b86f0a191ee5a77cddf2fd5270297bcf0941f2e"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\references\\charts.md",
+    "sha256": "60af1c2fb7d673aec45664ce9bbced7c7e1bf7121ec91dc3b640f34d77167c34"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\references\\docs.md",
+    "sha256": "9c54d8a06f697765fb24f8a170f7a0d523e075ecf2480c8b40e850e778cfaab1"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\references\\sheets.md",
+    "sha256": "86f5aea623fc8234c30394ad99b798285b31b0c151963fc14a75b171fda9a1f7"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\references\\slides.md",
+    "sha256": "00ffa114f4e06815509e613a748f8f393481e0057a20b23114a646ffd6f2be59"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\scripts\\docs_index.py",
+    "sha256": "2be5e89e862e6bb94b274c79f321dc111f1750401f7a656e34e067cef7021001"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\scripts\\render_export.py",
+    "sha256": "a27468ad1d016cd58bcb33a2b619fd31cdeea59f214948ee937232fe4b6435ba"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\scripts\\sheets_helper.py",
+    "sha256": "e5c100e8ec0e00367b7d90f5ed5290a863b894e2ca87caab50da0ca670357cd8"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-1\\scripts\\slides_helper.py",
+    "sha256": "5718fb9603a2ae78571ba1e0363594d782383237257751c3ff0de34091bce97b"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\SKILL.md",
+    "sha256": "073e4f759b4aa054be72a4f5bb9d8f51d3df3f8e02149605cf5c5dad3412bc83"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\references\\charts.md",
+    "sha256": "60af1c2fb7d673aec45664ce9bbced7c7e1bf7121ec91dc3b640f34d77167c34"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\references\\docs.md",
+    "sha256": "1a0bc6a8cbd98590aaaf2afe295d7332b0019717e7aefb85234675059d2a5554"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\references\\sheets.md",
+    "sha256": "d29f5223f3cf5e1aed270df55d4ba750d92c587e56b5f10f6755e9afdc536de8"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\references\\slides.md",
+    "sha256": "00ffa114f4e06815509e613a748f8f393481e0057a20b23114a646ffd6f2be59"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\scripts\\docs_index.py",
+    "sha256": "735b8ed4e9c292d0e0cc0af46e7b5f054fbf0bd51148a6b3318de774a4299b96"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\scripts\\render_export.py",
+    "sha256": "a27468ad1d016cd58bcb33a2b619fd31cdeea59f214948ee937232fe4b6435ba"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\scripts\\sheets_helper.py",
+    "sha256": "c6d92a87fae349b235becf6f7fad110e641b9de100a597fd26e023c3d2dacbf4"
+  },
+  {
+    "path": "global\\claude-google-workspace\\references\\variant-2\\scripts\\slides_helper.py",
+    "sha256": "40ed9169a005513347aacea800b2fda4860d7b9477e0db50dc9c46705eec1fc8"
+  },
+  {
+    "path": "global\\claude-import-memory\\SKILL.md",
+    "sha256": "03389f989868024fb27ac9f2a8683d3fd88b71ca81a9f49dba72c70d08b98f3e"
+  },
+  {
+    "path": "global\\claude-import-memory\\references\\variant-1\\SKILL.md",
+    "sha256": "5179b0780b7025c93271c181636a23acc8d05cad3b20584639cbaf1cf9c3b07a"
+  },
+  {
+    "path": "global\\claude-morning\\SKILL.md",
+    "sha256": "eaadea2b12c263840669299de86723b96b54232ed7647f6aa01e9eb384bbe32f"
+  },
+  {
+    "path": "global\\claude-morning\\references\\variant-1\\SKILL.md",
+    "sha256": "a7c4dbcb745799736991b027cceae39aae4880cc00ff43871ae5e87b38023bdd"
+  },
+  {
+    "path": "global\\claude-morning\\references\\variant-1\\assets\\fonts\\fraunces-latin-600-normal.woff2",
+    "sha256": "3a1de7711d147bad4422825045f87597fd77cca72e7c96d3b0a81735d00dda82"
+  },
+  {
+    "path": "global\\claude-morning\\references\\variant-1\\assets\\fonts\\Fraunces-OFL.txt",
+    "sha256": "0bc0daaa78b715774d4ad27d7f4ee8b436f48cef8e2f773531a8f22e27c06248"
+  },
+  {
+    "path": "global\\claude-omran-rebrand-catalog\\SKILL.md",
+    "sha256": "f76153c6815a9c74311348f60f561a5c881876fc3b48795f33b4006dfa751b46"
+  },
+  {
+    "path": "global\\claude-omran-rebrand-catalog\\references\\variant-1\\SKILL.md",
+    "sha256": "6c625a7470e774e43ff15d8422fa2bfad162046e7feb294965a5fa2f3072f69b"
+  },
+  {
+    "path": "global\\claude-online-price-calculator\\SKILL.md",
+    "sha256": "3d76a9ea73fb81568a997a4b34d3fe54e1a1ce2d211b2aa83ac057e434a6097e"
+  },
+  {
+    "path": "global\\claude-online-price-calculator\\references\\variant-1\\SKILL.md",
+    "sha256": "b343c462287460da80d112eacaa1a5a8a041bfb11b0f89cb62b006231d1771b7"
+  },
+  {
+    "path": "global\\claude-pdf\\SKILL.md",
+    "sha256": "6b9559ed8f9abb03be8a37d0e5dc0e146ddd85686c79704c78734a93b969e161"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\FORMS.md",
+    "sha256": "d5df5757e23634cd8a1a37e092af6c3b3b63afb3fd3ce86337fce9017cc3ee9f"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\REFERENCE.md",
+    "sha256": "07af9a8f59e77e88fe9b238a403348244f38a4771c54911c412716d8f88f0ea9"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\SKILL.md",
+    "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\check_bounding_boxes.py",
+    "sha256": "0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\check_fillable_fields.py",
+    "sha256": "1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\convert_pdf_to_images.py",
+    "sha256": "7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\create_validation_image.py",
+    "sha256": "8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\extract_form_field_info.py",
+    "sha256": "bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\extract_form_structure.py",
+    "sha256": "6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\fill_fillable_fields.py",
+    "sha256": "d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5"
+  },
+  {
+    "path": "global\\claude-pdf\\references\\variant-1\\scripts\\fill_pdf_form_with_annotations.py",
+    "sha256": "8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd"
+  },
+  {
+    "path": "global\\claude-pptx\\SKILL.md",
+    "sha256": "16f771217f9a25830ab88af57a4dcfee837f47a11dbca4e43582fd401abd28e5"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\SKILL.md",
+    "sha256": "c01efd471a839f2a21a4aa2d817d68220de044038ca4dde2a49282e390930822"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\add_slide.py",
+    "sha256": "23a4c66a9f43e651189cbc9f82ba0a8271d19dc8d44cf0c426dda66f7eb6a93a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\apply_theme.js",
+    "sha256": "e440b33c43f2e707076cb64b57ca926ce886564b115c19ee23ac487bdb1a6259"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\clean.py",
+    "sha256": "5c808cd4dff7e02661ef3c68b5917f4e25097cc6610c92a3a7df4a6366a5c3c1"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\slide_text.py",
+    "sha256": "0deab09d4ae494411ee893f9c69fffc19fe264a6053990a2f066334c0d88d422"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\thumbnail.py",
+    "sha256": "94ef83a84346aa2d63913de0d42bb2fe902ccdc17bfac6130096ca758381793c"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\soffice.py",
+    "sha256": "bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\validate.py",
+    "sha256": "8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\helpers\\pptx_chart.py",
+    "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\helpers\\pptx_slide.py",
+    "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\helpers\\pptx_theme.py",
+    "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\helpers\\__init__.py",
+    "sha256": "5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-contentTypes.xsd",
+    "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-coreProperties.xsd",
+    "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-digSig.xsd",
+    "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd",
+    "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+    "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd",
+    "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-diagram.xsd",
+    "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-lockedCanvas.xsd",
+    "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-main.xsd",
+    "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-picture.xsd",
+    "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-spreadsheetDrawing.xsd",
+    "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-wordprocessingDrawing.xsd",
+    "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\pml.xsd",
+    "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-additionalCharacteristics.xsd",
+    "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-bibliography.xsd",
+    "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-commonSimpleTypes.xsd",
+    "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlDataProperties.xsd",
+    "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlSchemaProperties.xsd",
+    "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesCustom.xsd",
+    "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesExtended.xsd",
+    "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesVariantTypes.xsd",
+    "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-math.xsd",
+    "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-relationshipReference.xsd",
+    "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\sml.xsd",
+    "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-main.xsd",
+    "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-officeDrawing.xsd",
+    "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-presentationDrawing.xsd",
+    "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-spreadsheetDrawing.xsd",
+    "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-wordprocessingDrawing.xsd",
+    "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\wml.xsd",
+    "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\xml.xsd",
+    "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\mce\\mc.xsd",
+    "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2010.xsd",
+    "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2012.xsd",
+    "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2018.xsd",
+    "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-cex-2018.xsd",
+    "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-cid-2016.xsd",
+    "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-sdtdatahash-2020.xsd",
+    "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-symex-2015.xsd",
+    "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\validators\\base.py",
+    "sha256": "6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\validators\\docx.py",
+    "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\validators\\pptx.py",
+    "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\validators\\redlining.py",
+    "sha256": "f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-1\\scripts\\office\\validators\\__init__.py",
+    "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\SKILL.md",
+    "sha256": "3679488c7e497c9b2f14bf026f39624d4c45b9519d845bc08650ce31598b0d6a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\add_slide.py",
+    "sha256": "23a4c66a9f43e651189cbc9f82ba0a8271d19dc8d44cf0c426dda66f7eb6a93a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\apply_theme.js",
+    "sha256": "e440b33c43f2e707076cb64b57ca926ce886564b115c19ee23ac487bdb1a6259"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\clean.py",
+    "sha256": "5c808cd4dff7e02661ef3c68b5917f4e25097cc6610c92a3a7df4a6366a5c3c1"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\slide_text.py",
+    "sha256": "0deab09d4ae494411ee893f9c69fffc19fe264a6053990a2f066334c0d88d422"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\thumbnail.py",
+    "sha256": "94ef83a84346aa2d63913de0d42bb2fe902ccdc17bfac6130096ca758381793c"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\soffice.py",
+    "sha256": "c1b83a67bf7e784ce6255d7b3a58999445f3dad19809845821f1293ab4cbf43e"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\validate.py",
+    "sha256": "21d48e4e86df93e889a01e7d03e7ca63816da3278c9cc4353b89d43246e02364"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\helpers\\pptx_chart.py",
+    "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\helpers\\pptx_slide.py",
+    "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\helpers\\pptx_theme.py",
+    "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\helpers\\__init__.py",
+    "sha256": "1804a5fc0d06bcfe54e45de7be52821f7edb2639f32a3d5c5ff1dd93c94ac5f0"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-contentTypes.xsd",
+    "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-coreProperties.xsd",
+    "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-digSig.xsd",
+    "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd",
+    "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+    "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd",
+    "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-diagram.xsd",
+    "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-lockedCanvas.xsd",
+    "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-main.xsd",
+    "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-picture.xsd",
+    "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-spreadsheetDrawing.xsd",
+    "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-wordprocessingDrawing.xsd",
+    "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\pml.xsd",
+    "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-additionalCharacteristics.xsd",
+    "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-bibliography.xsd",
+    "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-commonSimpleTypes.xsd",
+    "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlDataProperties.xsd",
+    "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlSchemaProperties.xsd",
+    "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesCustom.xsd",
+    "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesExtended.xsd",
+    "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesVariantTypes.xsd",
+    "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-math.xsd",
+    "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-relationshipReference.xsd",
+    "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\sml.xsd",
+    "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-main.xsd",
+    "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-officeDrawing.xsd",
+    "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-presentationDrawing.xsd",
+    "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-spreadsheetDrawing.xsd",
+    "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-wordprocessingDrawing.xsd",
+    "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\wml.xsd",
+    "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\xml.xsd",
+    "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\mce\\mc.xsd",
+    "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2010.xsd",
+    "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2012.xsd",
+    "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2018.xsd",
+    "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-cex-2018.xsd",
+    "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-cid-2016.xsd",
+    "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-sdtdatahash-2020.xsd",
+    "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-symex-2015.xsd",
+    "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\validators\\base.py",
+    "sha256": "a5ed6c647ceaf7f48f60386b347ea5c91071073866bdd148532e9eab04c8c347"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\validators\\docx.py",
+    "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\validators\\pptx.py",
+    "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\validators\\redlining.py",
+    "sha256": "25ff68611a7cfcfe88644fe3cf011438c9e9a544ae39bad3ae740d96d99a9d43"
+  },
+  {
+    "path": "global\\claude-pptx\\references\\variant-2\\scripts\\office\\validators\\__init__.py",
+    "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987"
+  },
+  {
+    "path": "global\\claude-product-price-research\\SKILL.md",
+    "sha256": "80c1ce69b35f43b1312b7c0cfa0476c5839d93ebcd6d940a16c9e896feddf81f"
+  },
+  {
+    "path": "global\\claude-product-price-research\\references\\variant-1\\SKILL.md",
+    "sha256": "b45c3496b37053ef4141b09871a0673f8b4f10f02009eb8707e6808c7db2332c"
+  },
+  {
+    "path": "global\\claude-setup-writing-style\\SKILL.md",
+    "sha256": "565ecd460278dd2063a0495b99d864453f7ffe2370d97c69d4b408ffd66cbc8a"
+  },
+  {
+    "path": "global\\claude-setup-writing-style\\references\\variant-1\\SKILL.md",
+    "sha256": "bf230573de994546a3729be75f44f35285cd8d149f1ab9bc456b0cb32204f7fc"
+  },
+  {
+    "path": "global\\claude-setup-writing-style\\references\\variant-1\\scripts\\stylometry.py",
+    "sha256": "ed2ad40330d5522ff1fc2c0fab175d72cae5e0915bc8a34879cdf55c496c7929"
+  },
+  {
+    "path": "global\\claude-skill-creator\\SKILL.md",
+    "sha256": "60e4c4e47697cc487d8b15ccc21f45f7a7debe8c56107ec469581a63283045e9"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\SKILL.md",
+    "sha256": "1d51c0b077c24489baa7fdb6c7072ff0c94479dab7110dad2fc6039a47a4bed4"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\agents\\analyzer.md",
+    "sha256": "e92372af8ac9254a905de7392a8d9f8dd7dccf0ea181d16e2bc58ac52ecea0a8"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\agents\\comparator.md",
+    "sha256": "fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\agents\\grader.md",
+    "sha256": "a8ab34e7e5e0ae3414c2f067a805cb1f5372f8f3ac02119e1536f0ad60c27d32"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\assets\\eval_review.html",
+    "sha256": "ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\eval-viewer\\generate_review.py",
+    "sha256": "f3764c705765da2e93799f8e2b38133eb1d009d954465bf9194204ed67bd2330"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\eval-viewer\\viewer.html",
+    "sha256": "43834bfddbffa018e8645f75a760e80a126e07cdd27fffcbf9a4ca3f70a81664"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\references\\schemas.md",
+    "sha256": "59b0ef8b7e7c469d3edb1ed44e94b8fa6afae7ee417f15f84a3bcc216f42342a"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\aggregate_benchmark.py",
+    "sha256": "61ee33ebec3ccb19743ebe5866338f4718e56021b48499b0f62ac008b099fe08"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\generate_report.py",
+    "sha256": "13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\improve_description.py",
+    "sha256": "87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\package_skill.py",
+    "sha256": "1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\quick_validate.py",
+    "sha256": "f65315971b2a723349234947062de2ffae76cad98884b7f441e453e6dbe01892"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\run_eval.py",
+    "sha256": "43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\run_loop.py",
+    "sha256": "7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\utils.py",
+    "sha256": "3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1"
+  },
+  {
+    "path": "global\\claude-skill-creator\\references\\variant-1\\scripts\\__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "global\\claude-xlsx\\SKILL.md",
+    "sha256": "12e8a0a6672ac4b576bad71862ba5b655e8073e6bc413d30a9656dea586546ed"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\SKILL.md",
+    "sha256": "f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\recalc.py",
+    "sha256": "7265aa4a41f5273596ee5694ce8a4d881c18adafb6203fece769107d08403263"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\soffice.py",
+    "sha256": "bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\validate.py",
+    "sha256": "8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\helpers\\pptx_chart.py",
+    "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\helpers\\pptx_slide.py",
+    "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\helpers\\pptx_theme.py",
+    "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\helpers\\__init__.py",
+    "sha256": "5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-contentTypes.xsd",
+    "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-coreProperties.xsd",
+    "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-digSig.xsd",
+    "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd",
+    "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+    "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd",
+    "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-diagram.xsd",
+    "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-lockedCanvas.xsd",
+    "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-main.xsd",
+    "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-picture.xsd",
+    "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-spreadsheetDrawing.xsd",
+    "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-wordprocessingDrawing.xsd",
+    "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\pml.xsd",
+    "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-additionalCharacteristics.xsd",
+    "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-bibliography.xsd",
+    "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-commonSimpleTypes.xsd",
+    "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlDataProperties.xsd",
+    "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlSchemaProperties.xsd",
+    "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesCustom.xsd",
+    "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesExtended.xsd",
+    "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesVariantTypes.xsd",
+    "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-math.xsd",
+    "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-relationshipReference.xsd",
+    "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\sml.xsd",
+    "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-main.xsd",
+    "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-officeDrawing.xsd",
+    "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-presentationDrawing.xsd",
+    "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-spreadsheetDrawing.xsd",
+    "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-wordprocessingDrawing.xsd",
+    "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\wml.xsd",
+    "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\xml.xsd",
+    "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\mce\\mc.xsd",
+    "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2010.xsd",
+    "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2012.xsd",
+    "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-2018.xsd",
+    "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-cex-2018.xsd",
+    "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-cid-2016.xsd",
+    "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-sdtdatahash-2020.xsd",
+    "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\schemas\\microsoft\\wml-symex-2015.xsd",
+    "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\validators\\base.py",
+    "sha256": "6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\validators\\docx.py",
+    "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\validators\\pptx.py",
+    "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\validators\\redlining.py",
+    "sha256": "f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-1\\scripts\\office\\validators\\__init__.py",
+    "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\LICENSE.txt",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\SKILL.md",
+    "sha256": "caa1e1c29cf974c8d874bf3d0a70838445e7342b570f856ddb3e4a21ef7c7e8b"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\recalc.py",
+    "sha256": "dcf6db896993bb103e696632440effd22097fc05711f1d5633d13faad5495056"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\soffice.py",
+    "sha256": "c1b83a67bf7e784ce6255d7b3a58999445f3dad19809845821f1293ab4cbf43e"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\validate.py",
+    "sha256": "21d48e4e86df93e889a01e7d03e7ca63816da3278c9cc4353b89d43246e02364"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\helpers\\pptx_chart.py",
+    "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\helpers\\pptx_slide.py",
+    "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\helpers\\pptx_theme.py",
+    "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\helpers\\__init__.py",
+    "sha256": "1804a5fc0d06bcfe54e45de7be52821f7edb2639f32a3d5c5ff1dd93c94ac5f0"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-contentTypes.xsd",
+    "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-coreProperties.xsd",
+    "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-digSig.xsd",
+    "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ecma\\fouth-edition\\opc-relationships.xsd",
+    "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chart.xsd",
+    "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-chartDrawing.xsd",
+    "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-diagram.xsd",
+    "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-lockedCanvas.xsd",
+    "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-main.xsd",
+    "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-picture.xsd",
+    "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-spreadsheetDrawing.xsd",
+    "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\dml-wordprocessingDrawing.xsd",
+    "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\pml.xsd",
+    "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-additionalCharacteristics.xsd",
+    "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-bibliography.xsd",
+    "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-commonSimpleTypes.xsd",
+    "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlDataProperties.xsd",
+    "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-customXmlSchemaProperties.xsd",
+    "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesCustom.xsd",
+    "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesExtended.xsd",
+    "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-documentPropertiesVariantTypes.xsd",
+    "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-math.xsd",
+    "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\shared-relationshipReference.xsd",
+    "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\sml.xsd",
+    "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-main.xsd",
+    "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-officeDrawing.xsd",
+    "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-presentationDrawing.xsd",
+    "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-spreadsheetDrawing.xsd",
+    "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\vml-wordprocessingDrawing.xsd",
+    "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\wml.xsd",
+    "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\ISO-IEC29500-4_2016\\xml.xsd",
+    "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\mce\\mc.xsd",
+    "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2010.xsd",
+    "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2012.xsd",
+    "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-2018.xsd",
+    "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-cex-2018.xsd",
+    "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-cid-2016.xsd",
+    "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-sdtdatahash-2020.xsd",
+    "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\schemas\\microsoft\\wml-symex-2015.xsd",
+    "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\validators\\base.py",
+    "sha256": "a5ed6c647ceaf7f48f60386b347ea5c91071073866bdd148532e9eab04c8c347"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\validators\\docx.py",
+    "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\validators\\pptx.py",
+    "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\validators\\redlining.py",
+    "sha256": "25ff68611a7cfcfe88644fe3cf011438c9e9a544ae39bad3ae740d96d99a9d43"
+  },
+  {
+    "path": "global\\claude-xlsx\\references\\variant-2\\scripts\\office\\validators\\__init__.py",
+    "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987"
+  },
+  {
+    "path": "global\\find-skills\\SKILL.md",
+    "sha256": "1e85f6f9686e145aca4a124e3b704b9bbea9aa87e08515c1e352eee70f6e6e7a"
+  },
+  {
+    "path": "global\\persian-writing\\persian-writing-universal-v1.3.6.md",
+    "sha256": "7d747e3cac38f959ff91a6ee15cdc56b9f0b02b36210e91b6b263b1f22207cfb"
+  },
+  {
+    "path": "global\\persian-writing\\SKILL.md",
+    "sha256": "04a5b8c28a483b3f2364bb6e240c68269c7b82b4da2d63b8f816346e475ddce0"
+  },
+  {
+    "path": "project\\AGENTS.md",
+    "sha256": "91b09691ad36ca4f0464c680a2b8c8ab5f732f6990d17760b58357a8883790e8"
+  },
+  {
+    "path": "project\\CLAUDE.md",
+    "sha256": "1f7fa4487fe082176e2abe6e6e9da5c5d1003a8ac4d579130f2c324fae5f15d7"
+  },
+  {
+    "path": "project\\README.md",
+    "sha256": "d709bbf5fe5c1f098b89103f9320a4675bc28d7c79e5a062fa1f99a7531f362b"
+  },
+  {
+    "path": "project\\.agents\\INSTRUCTIONS.md",
+    "sha256": "7a82f36cfbc13401172f5f65f5410728a4a675bc56d6a51687b637413b577824"
+  },
+  {
+    "path": "project\\.agents\\RTK.md",
+    "sha256": "4a00e0ced3a66930b40a3800a366e6389bde32983cbd9147fcb8b23b78c5153c"
+  },
+  {
+    "path": "project\\.agents\\SETUP_REPORT.md",
+    "sha256": "fd15a42f680463d2bae6e54ebbaf008a6306626bc655811e641594559205b2f1"
+  },
+  {
+    "path": "project\\.agents\\skill-audit.json",
+    "sha256": "5e5dae1f4a2cfad092093149fd60846c54ee6bbc11df5efd33f5c6e019ba8122"
+  },
+  {
+    "path": "project\\.agents\\SKILLS.md",
+    "sha256": "565a3642fc97427e50a1bfa1510026aa0716b18815765f4b9e8fc91e3c36c692"
+  },
+  {
+    "path": "project\\.agents\\rules\\01-identity.md",
+    "sha256": "73682a10d3cc9cfe9e4aad43b30ddc47324bcf04c0a68bdd097fd0a7761dd205"
+  },
+  {
+    "path": "project\\.agents\\rules\\02-formulation.md",
+    "sha256": "f0381baf3ba25a6fd1e3ce82f90071d269993e93ef1323d85c55e65e43a5c009"
+  },
+  {
+    "path": "project\\.agents\\rules\\03-project-and-structure.md",
+    "sha256": "07928733f0d341cb2477b453153719451da71d217df3656b3c4bd55194155695"
+  },
+  {
+    "path": "project\\.agents\\rules\\04-python-standards.md",
+    "sha256": "2d768cfd9061ec7db26cf7e4c633a88472d16eaa5edd76e27f158332306dabcb"
+  },
+  {
+    "path": "project\\.agents\\rules\\05-latex-standards.md",
+    "sha256": "2a2017c94aaf1d3b99ba00cfded87d3f84f5c2f95513ef4b42dc4a3c5e333b41"
+  },
+  {
+    "path": "project\\.agents\\rules\\06-vault-notes.md",
+    "sha256": "223f59c57b78eb027b32595dccddbfb878c34edd2ab03de46b298ab4e314b5bd"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\.graphify_version",
+    "sha256": "7f4a9885c740affb44559fc11d6a905571bf922322ea424238addbb22c811d69"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\SKILL.md",
+    "sha256": "3898b1042721cad27d6f87ca44f638415a7f763203aefd86b90f9358ffea3a43"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\add-watch.md",
+    "sha256": "b3f67570240582689c2834b4831917550c2d1aaf042148868c39dcbf387ce3fd"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\exports.md",
+    "sha256": "ee47fae477f106d8aed38798c58493b5a7f060a0d9d2581ce6132302827bc14b"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\extraction-spec.md",
+    "sha256": "32d7decad42d58129c6694ea4e4ce1f72a531bc5161827d2095787e9448735e9"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\github-and-merge.md",
+    "sha256": "e5ebd90c7686f50363ff7a535556bc2f596d4c47ec1e6c8b95e11e36a0dfea2b"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\hooks.md",
+    "sha256": "b9a4e9f66813c6fc720589f1071d1a03c95756ab7101447e14e57291fe7844e5"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\query.md",
+    "sha256": "e563ddcb1e155aa230f107e5ef9380bc1249c5cd8241128de7ed8a7bd9c20cf5"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\transcribe.md",
+    "sha256": "676a1e39aa6d43cdfcc416ec56616e36f7bad74066a82bd33a9485515b9a865c"
+  },
+  {
+    "path": "project\\.agents\\skills\\graphify\\references\\update.md",
+    "sha256": "661f559b3ff4f3db7ba47bc2ba1c7e19f1c1d66a36f647e49221eecb174f2228"
+  },
+  {
+    "path": "project\\.claude\\CLAUDE.md",
+    "sha256": "70b323976f43beceb43b3d6b09274d4217762dd414d8858c7ae0882a7f1e8209"
+  },
+  {
+    "path": "project\\docs\\PROJECT_STATUS.md",
+    "sha256": "c0a0fac5473a2a0f8b278de8ede3b2dd22fe305708677438c975bedec801839c"
+  },
+  {
+    "path": "reference\\graphify\\.graphify_version",
+    "sha256": "7f4a9885c740affb44559fc11d6a905571bf922322ea424238addbb22c811d69"
+  },
+  {
+    "path": "reference\\graphify\\SKILL.md",
+    "sha256": "3e4d30df5a936965acaa25117230a6f3ff44353c137e63030e85e3bc3a391fb7"
+  },
+  {
+    "path": "reference\\graphify\\references\\add-watch.md",
+    "sha256": "b3f67570240582689c2834b4831917550c2d1aaf042148868c39dcbf387ce3fd"
+  },
+  {
+    "path": "reference\\graphify\\references\\exports.md",
+    "sha256": "ee47fae477f106d8aed38798c58493b5a7f060a0d9d2581ce6132302827bc14b"
+  },
+  {
+    "path": "reference\\graphify\\references\\extraction-spec.md",
+    "sha256": "f72a6d2dfa67446f06f27a8f0053af1adc8d53b02e393c8472045f6740c6183e"
+  },
+  {
+    "path": "reference\\graphify\\references\\github-and-merge.md",
+    "sha256": "e5ebd90c7686f50363ff7a535556bc2f596d4c47ec1e6c8b95e11e36a0dfea2b"
+  },
+  {
+    "path": "reference\\graphify\\references\\hooks.md",
+    "sha256": "b9a4e9f66813c6fc720589f1071d1a03c95756ab7101447e14e57291fe7844e5"
+  },
+  {
+    "path": "reference\\graphify\\references\\query.md",
+    "sha256": "e563ddcb1e155aa230f107e5ef9380bc1249c5cd8241128de7ed8a7bd9c20cf5"
+  },
+  {
+    "path": "reference\\graphify\\references\\transcribe.md",
+    "sha256": "676a1e39aa6d43cdfcc416ec56616e36f7bad74066a82bd33a9485515b9a865c"
+  },
+  {
+    "path": "reference\\graphify\\references\\update.md",
+    "sha256": "661f559b3ff4f3db7ba47bc2ba1c7e19f1c1d66a36f647e49221eecb174f2228"
+  }
+]

@@ -1,0 +1,686 @@
+\documentclass[12pt, a4paper]{article}
+
+% -- Packages: unchanged project convention --
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+
+% -- Custom Commands: unchanged project convention --
+\newcommand{\set}[1]{\mathcal{#1}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\obj}[1]{\text{(Obj.#1)}}
+\newcommand{\con}[1]{\text{(C#1)}}
+\hypersetup{hypertexnames=false}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\title{Mathematical Formulation: Multi-Objective Optimization of
+       Prefabricated Steel Gridshell Construction}
+\author{}
+\date{Review draft --- 4 December 2026}
+\maketitle
+
+\noindent\textbf{Review boundary.} This document specifies a deterministic,
+bounded, integer CP-SAT model. It is a mathematical review draft, not an
+implemented or empirically validated solver. Both total cost and structural
+completion time are minimized. No novelty claim is made.
+
+% [ASSUMPTION] Accepted daily segment restriction enables compact exact intervals.
+\paragraph{Confirmed in this review session.}
+Welding and assembly each use at most one continuous segment per module per
+active day, with a constant integer crew in that segment. Crew size may
+change between days. Core staff are paid every calendar day from the fixed
+project origin through the day containing completion, including idle days.
+Storage capacity applies at all times; holding is charged on overnight stock.
+Several indivisible modules can share a truck: each trip must respect its
+minimum and maximum total volume. These decisions supersede any conflicting
+historical daily-aggregate assumptions.
+
+% [ASSUMPTION] Provisional physical assumptions, not accepted decisions.
+\paragraph{Provisional assumptions requiring review.}
+All plates required by a module must be cut before its first welding segment;
+they are consumed together then. Factory capacity is shared by cut plates
+and full module footprints, including welding work in progress. Site space
+includes unfinished assembly until completion. Raw steel is available;
+nesting, scrap, rework, workstations and handling crews are not separately
+limited. Cutting a piece and its immediately preceding setup form one
+uninterrupted block in one day; there is no advance setup on a previous day.
+Every transport trip serves one route, starts and ends at the vehicle's
+specified depot, and includes loading, delivery/unloading and return time.
+Depot positioning times are input, never assumed zero implicitly. These are
+explicit scope choices, not consequences of CP-SAT.
+
+\paragraph{Time and pauses.}
+The time origin is midnight of the first paid calendar day. Operational
+events occur at integer minutes. Daily calendar windows have a configurable
+regular length (normally 480 minutes) and a bounded extension for overtime.
+Windows may be closed on holidays. Overnight pauses release labour and
+cranes; unfinished modules have safe support. Days without work are allowed.
+There is no intra-day pause inside an active daily segment. A crane is held
+throughout that segment; reassignment on a later day is provisionally
+permitted. Nothing requires a stage transition to wait for the next day.
+
+\section{Mathematical Formulation}
+\subsection{Sets and Indices}
+% [STANDARD] Arbitrary physical instances and explicitly constructed precedence.
+\begin{longtable}{p{2.5cm} p{8cm} p{2.5cm}}
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\set M,m$ & Module types; arbitrary input set. & [-] \\
+$\set K,k$ & Physical module instances; each has an input type $m(k)$. & [-] \\
+$\set P,p$ & Plate types. & [-] \\
+$\set J,j$ & Individual required cut pieces. Each has type $p(j)$ and consuming module $k(j)$. & [-] \\
+$\set J_k$ & Pieces consumed by module $k$; multiplicities are unrestricted input counts. & [-] \\
+$\set J^0$ & $\set J\cup\{0\}$, with artificial cutting-sequence depot node $0$. & [-] \\
+$\set L,l$ & Candidate cutting lines. & [-] \\
+$\set C,c$ & Candidate cranes. & [-] \\
+$\set V,v$ & Available physical vehicles; no unbounded extra fleet. & [-] \\
+$\set O,o$ & Operations $\{w,a\}$: welding and assembly; also the two homogeneous skill pools. & [-] \\
+$\set E,e$ & Tagged disjoint union of lines and cranes, for equipment accounting. & [-] \\
+$\set S,s$ & Locations $\{F,W,S\}$: factory, external warehouse, site. & [-] \\
+$\set R,r$ & Cargo routes $\{FW,WS,FS\}$; route symbols denote ordered locations. & [-] \\
+$\set Q,q$ & Candidate trip slots $\{1,\ldots,2|\set K|\}$; every used trip carries at least one module. & [-] \\
+$\set I,i$ & Slices, with input instance subsets $\set K_i$. & [-] \\
+$\set G,g$ & Input installation levels; subsets $\set K_{ig}$ partition $\set K_i$ by level, ordered within each slice. & [-] \\
+$\set A$ & Directed module assembly predecessor pairs $(k,k')$, constructed below from input policy. & [-] \\
+$\set D,t$ & Calendar days $\{0,\ldots,n-1\}$. & day index \\
+$\set T,\tau$ & Minute slots $\{0,\ldots,h-1\}$; their boundaries are $\{0,\ldots,h\}$. & minute index \\
+$\set U_{rv}$ & Allowed integer trip-start times for route $r$, vehicle $v$, already respecting its calendar and horizon. & min \\
+$\set B_s,b$ & Storage records at location $s$: one per plate at $F$, one per module at $F,S$, one optional per module at $W$. & [-] \\
+\end{longtable}
+
+The slice sets partition the physical instances. Piece subsets partition
+the required pieces, with the input multiplicity of each required type.
+The instance sets need not be identical across slices or types. Construct
+$\set A$ as the union of generic input predecessors and all lower-level to
+higher-level pairs within each slice. In sequential-slice mode, also add all
+pairs from each slice to the next slice in the input slice order. In parallel
+mode omit those cross-slice pairs. Validate that the resulting graph is
+acyclic. Thus sequential mode finishes the entire previous slice, while
+parallel mode retains within-slice level precedence and the same resources.
+The strong all-lower-level interpretation is explicit; if the engineering
+input instead specifies local support predecessors, that policy needs review.
+
+\subsection{Parameters}
+All data are deterministic. The module set is nonempty and the horizon has
+at least one day. Bounds and calendars are inputs, not inferred
+from historical case-study constants. A ``volume unit'' (vu) is a declared
+volume quantum in cubic metres; a ``currency unit'' (cu) is a declared
+integer monetary quantum. Every price below is a nonnegative integer after
+common rational scaling. Rates use the same volume basis as their capacity.
+
+\begin{longtable}{p{2.5cm} p{8cm} p{2.5cm}}
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$n,B,h$ & Horizon in days, minutes per calendar day ($B=1440$), and $h=nB$. & day; min/day; min \\
+$d_{kp}$ & Required count of type-$p$ pieces for instance $k$; defines $\set J_k$. & piece \\
+$\nu_j,\nu_k$ & Cut-piece storage volume and module storage/transport/lift volume. Positive integers. & vu \\
+$\epsilon_{ko}$ & Required productive labour effort, strictly positive. Welding may use precomputed volume classes; assembly may include level effects. & person-min \\
+$\bar u_{ko}$ & Maximum useful simultaneous crew on module $k$, operation $o$. & person \\
+$\bar n_o,\bar z_{ot}$ & Maximum core staff and daily temporary staff. Finite, including zero if unavailable. & person \\
+$\alpha_{ot},\rho_{ot},\omega_{ot}$ & Absolute start, regular end and latest overtime end of labour window on day $t$; $tB\leq\alpha\leq\rho\leq\omega\leq(t+1)B$. & min \\
+$\alpha_{et},\rho_{et},\omega_{et}$ & Corresponding equipment calendar boundaries, including closures. & min \\
+$p_{jl}$ & Positive cutting duration of piece $j$ on eligible line $l$. & min \\
+$\eta_{jl}$ & Whether line $l$ can cut piece $j$. & [-] binary \\
+$\sigma_{lpp'},\sigma^0_{lp}$ & Setup duration from type $p$ to $p'$ on $l$, and from the input initial line state to $p$. Same-type switch is zero. & min \\
+$\bar\sigma$ & Maximum of all supplied setup durations (zero if none). & min \\
+$q_c,\gamma_c$ & Crane maximum volume per lift and eligibility for contracting. & vu; [-] binary \\
+$\bar c$ & Upper bound on contracted crane count; fixed mode additionally supplies the individual availability flags. & crane \\
+$q^-_{rv},q^+_{rv}$ & Minimum and maximum cargo volume per trip on route $r$ by $v$; $0\leq q^-\leq q^+$, finite. & vu \\
+$a_{rv},b_{rv},d_{rv}$ & Depot-to-cargo-departure time including loading; departure-to-available-at-destination time including unloading; destination-to-depot return time. & min \\
+$\lambda_{rv}$ & Loading duration within $a_{rv}$, with $0\leq\lambda_{rv}\leq a_{rv}$. Loading starts at cargo departure minus this duration. & min \\
+$\theta$ & Exogenous site handover instant; no site arrival before this time. & min \\
+$\kappa_s$ & All-time storage capacity at location $s$. Zero warehouse capacity allows only zero-dwell passage; disable its routes to forbid passage. & vu \\
+$c^H_o,c^R_o$ & One-time core hiring cost and core regular daily wage. & cu/person; cu/(person-day) \\
+$c^T_o,c^{OT}_o$ & Temporary regular daily wage (including any daily hiring fee), and additional overtime labour rate, covering core and temporary workers. & cu/(person-day); cu/(person-min) \\
+$c^C_c$ & One-time crane contracting cost. & cu/crane \\
+$c^D_e,c^P_e$ & Equipment active-day fixed cost and operating rate for occupied minutes, including cutting setup. & cu/day; cu/min \\
+$c^{OT}_e$ & Additional equipment overtime premium, on top of $c^P_e$. & cu/min \\
+$c^V_{rv}$ & Per-trip cost including the specified depot positioning, delivery and return. & cu/trip \\
+$c^I_s$ & Overnight holding rate at location $s$. & cu/(vu-night) \\
+$\nu_b$ & Volume of storage record $b$, derived from its piece or module. & vu \\
+$\bar f$ & Finite upper bound on total cost, computed by summing the upper bounds of all nonnegative terms in Obj.1. & cu \\
+\end{longtable}
+
+% [ASSUMPTION] Scaling rules preserve, or conservatively approximate, physical data.
+\paragraph{Units, rounding and finite bounds.}
+Prefer exact rational conversion of supplied volumes, efforts and costs to
+common integer units. If exact minute durations are unavailable, round
+required cutting/setup/travel durations and person-minute efforts up;
+round earliest feasible starts up and latest feasible ends down. For
+approximate volume scaling round item volumes
+up and maximum capacities down. A strict minimum-load threshold needs a
+separate conservative lower-volume evaluation or exact scaling; testing an
+up-rounded load against a minimum could falsely certify it. Therefore this
+draft requires exact scaled volumes whenever positive minimum loads apply.
+Effort is in whole person-minutes, with one worker contributing one
+person-minute per elapsed minute. Constant daily crews can make some
+duration/effort combinations indivisible; the model does not silently allow
+fractional workers or a fractional final minute. All derived sums, products
+and cost bounds must be checked against signed 64-bit limits before later
+implementation. A finite horizon is a planning restriction, not a proven
+upper bound on the unconstrained optimum.
+
+\subsection{Decision Variables}
+All scalar variables are integer; every binary variable has domain
+$\{0,1\}$. Interval objects below are CP scheduling objects with integer
+endpoints, not continuous variables. Quantities defined as expressions are
+listed here so that no symbols first appear in objective equations.
+
+\begin{longtable}{p{2.5cm} p{8cm} p{2.5cm}}
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$n_o,z_{ot}$ & Core staff $[0,\bar n_o]$ and temporary staff $[0,\bar z_{ot}]$. & person \\
+$v_{ot}$ & Available staff $n_o+z_{ot}$, domain $[0,\bar n_o+\bar z_{ot}]$. & person \\
+$y_t,\pi_{ot}$ & Paid-project-day flag and billed core headcount $n_oy_t\in[0,\bar n_o]$. & [-] binary; person \\
+$b_{kot}$ & Presence of module $k$'s operation-$o$ segment on day $t$. & [-] binary \\
+$s_{kot},f_{kot}$ & Daily segment start/end, each in $[0,h]$; zero when absent. & min \\
+$\delta_{kot},u_{kot}$ & Segment duration $[0,B]$, constant crew $[0,\bar u_{ko}]$; both zero if absent. & min; person \\
+$x_{kot}$ & Segment effort $u_{kot}\delta_{kot}$ in $[0,\bar u_{ko}B]$. & person-min \\
+$\tilde s_{kot}$ & Start if present, $h$ if absent, in $[0,h]$. & min \\
+$s_{ko},f_{ko}$ & First start and final completion of operation $o$ on module $k$, in $[0,h]$. & min \\
+$I_{kot}$ & Optional interval $[s_{kot},f_{kot})$ of duration $\delta_{kot}$, present iff $b_{kot}$. & min interval \\
+$\delta^{OT}_{kot}$ & Segment duration after regular labour end, in $[0,B]$. & min \\
+$x^{OT}_{kot}$ & Overtime effort $u_{kot}\delta^{OT}_{kot}\in[0,\bar u_{ko}B]$. & person-min \\
+$g_c,b^C_{kct}$ & Contracted crane flag; crane-$c$ assignment to assembly segment $(k,a,t)$. & [-] binary \\
+$I^C_{kct}$ & Copy of $I_{kat}$, present iff $b^C_{kct}$. & min interval \\
+$a_{jlt},a_{jl}$ & Piece assignment to line/day and line; $a_{jl}=\sum_t a_{jlt}$. & [-] binary \\
+$s_j,f_j,\delta_j$ & Cutting block start/end in $[0,h]$ and duration in $[1,B]$. Block includes setup then cutting. & min \\
+$\sigma_j$ & Setup duration of piece $j$, in $[0,\bar\sigma]$. & min \\
+$z_{lj'j}$ & Cutting-sequence arc from $j'$ to $j$ on $l$, with $j',j\in\set J^0$ (including node $0$). & [-] binary \\
+$I^L_{jlt}$ & Cutting block $[s_j,f_j)$ present iff $a_{jlt}$. & min interval \\
+$w_k$ & Module uses warehouse route iff 1; otherwise direct $FS$. & [-] binary \\
+$h_{qr},h_{qrv}$ & Trip uses route $r$; trip uses route $r$ and vehicle $v$. & [-] binary \\
+$z^V_{kqr}$ & Module $k$ is on trip $q$ along route $r$. & [-] binary \\
+$\ell_q$ & Trip load in $[0,\sum_k\nu_k]$. & vu \\
+$s^V_q,d^V_q$ & Trip start at depot and cargo departure, each in $[0,h]$. Zero for unused trips. & min \\
+$a^V_q,f^V_q$ & Cargo availability at destination and vehicle return, each in $[0,h]$. Zero for unused trips. & min \\
+$I^V_{qrv}$ & Optional vehicle interval $[s^V_q,f^V_q)$, present iff $h_{qrv}$. & min interval \\
+$d_{kr},a_{kr}$ & Module cargo departure/arrival on route $r$, in $[0,h]$; zero when unused. & min \\
+$d^F_k,a^S_k$ & Module departure from factory and arrival at site, in $[0,h]$. & min \\
+$p_b,s_b,f_b$ & Storage presence flag and start/end in $[0,h]$; absent record endpoints are zero. & [-] binary; min \\
+$I^B_b$ & Optional storage interval $[s_b,f_b)$ with volume $\nu_b$, present iff $p_b$. & min interval \\
+$i_{bt}$ & Record $b$ occupies storage at midnight boundary $(t+1)B$. & [-] binary \\
+$i_{st}$ & Overnight inventory at $s$, $[0,\kappa_s]$, derived from records. & vu \\
+$y^E_{et}$ & Equipment $e$ active on day $t$ iff at least one assigned block/segment exists. & [-] binary \\
+$d^E_{et},d^{OT}_{et}$ & Total occupied and overtime occupied equipment minutes, each in $[0,B]$. & min \\
+$F_1,F_2$ & Total cost in $[0,\bar f]$ and completion time in $[1,h]$. & cu; min \\
+\end{longtable}
+
+The cutting arc notation uses $j'$ for a predecessor piece and node $0$
+explicitly. All indexing follows the tables. Auxiliary variables
+introduced by a CP encoding of a displayed expression inherit its finite
+range; no unconstrained or real-valued auxiliary is needed.
+
+\subsection{Objective Functions}
+% [STANDARD] Separate bi-objective cost/time model; no weighted-sum assertion.
+Core wages are paid on idle project days. Temporary wages guarantee the
+regular day; overtime is additional actual person-minutes. Equipment
+operating cost is charged on all occupied minutes; its overtime rate is an
+additional premium, not a second full operating charge. Cutting labour is
+included in the line tariff. Transport tariffs include vehicle operation.
+No separate plate-type switching fee is introduced.
+\begin{align}
+\min\quad F_1={}&
+ \sum_{o\in\set O}c^H_o n_o
+ +\sum_{o\in\set O}\sum_{t\in\set D}
+       (c^R_o\pi_{ot}+c^T_o z_{ot}) \notag\\
+&+\sum_{k\in\set K}\sum_{o\in\set O}\sum_{t\in\set D}
+       c^{OT}_o x^{OT}_{kot}
+ +\sum_{c\in\set C}c^C_c g_c \notag\\
+&+\sum_{e\in\set E}\sum_{t\in\set D}
+ (c^D_e y^E_{et}+c^P_e d^E_{et}+c^{OT}_e d^{OT}_{et}) \notag\\
+&+\sum_{q\in\set Q}\sum_{r\in\set R}\sum_{v\in\set V}
+ c^V_{rv}h_{qrv}
+ +\sum_{s\in\set S}\sum_{t\in\set D}c^I_s i_{st}.
+ \tag{Obj.1}\label{eq:obj1}
+\end{align}
+\begin{equation}
+ \min\quad F_2=\max_{k\in\set K} f_{ka}.
+ \tag{Obj.2}\label{eq:obj2}
+\end{equation}
+Both are bounded below by zero and above by their declared domains.
+Completion means all structural assembly is complete; a final truck return
+may be later, within the horizon, and is already paid by its trip tariff.
+No wages are charged before time zero or after the completion day.
+
+For a later Pareto study, minimize $F_1$ under an externally supplied
+completion limit, then minimize $F_2$ at that attained cost. If the cost
+solve is not proved optimal, this is only a tie-break at the incumbent cost,
+not a certified Pareto point. Fixed raw-material costs may be reported
+separately; adding them cannot create a cost--time trade-off.
+
+\subsection{Constraints}
+Unless restricted explicitly, module, operation and day equations range
+over $k\in\set K$, $o\in\set O$, $t\in\set D$. Piece, line, crane, trip,
+route and vehicle equations range over their defined finite sets. Empty
+resource sets make the corresponding required operation infeasible, rather
+than creating unlimited capacity.
+
+\subsubsection{Divisible work with one segment per active day}
+% [STANDARD] [C1] Presence and bounded daily interval domains.
+\paragraph{C1. A present daily segment is continuous and has a positive crew.}
+\begin{align}
+ f_{kot}&=s_{kot}+\delta_{kot}, &
+ b_{kot}\leq\delta_{kot}&\leq B b_{kot}, \notag\\
+ b_{kot}\leq u_{kot}&\leq\bar u_{ko}b_{kot}, &
+ \neg b_{kot}&\Rightarrow s_{kot}=f_{kot}=0.
+ \tag{C1}\label{eq:c1}
+\end{align}
+\textit{CP-SAT:} bounded integers, linear constraints and reification;
+$I_{kot}$ is an optional interval. Exactly one interval is available for
+each module/operation/day, so an intra-day split cannot occur.
+
+% [STANDARD] [C2] Exact crew-duration work, not an unencoded bilinear expression.
+\paragraph{C2. Work accumulates across days at the crew's proportional rate.}
+\begin{align}
+ x_{kot}&=u_{kot}\delta_{kot}, &
+ \sum_{t\in\set D}x_{kot}&=\epsilon_{ko}
+ \qquad(k\in\set K,o\in\set O).
+ \tag{C2}\label{eq:c2}
+\end{align}
+\textit{CP-SAT:} multiplication equality with the declared bounds, then a
+linear sum. A table of allowed $(u,\delta,x)$ triples is an alternative.
+This is person-minutes = persons $\times$ elapsed minutes. It is not treated
+as a linear product. No second lift duration is added to assembly effort.
+
+% [STANDARD] [C3] First start and actual final completion of segmented work.
+\paragraph{C3. Stage events are the first active start and last active end.}
+\begin{align}
+ b_{kot}&\Rightarrow\tilde s_{kot}=s_{kot}, &
+ \neg b_{kot}&\Rightarrow\tilde s_{kot}=h, \notag\\
+ s_{ko}&=\min_{t\in\set D}\tilde s_{kot}, &
+ f_{ko}&=\max_{t\in\set D}f_{kot}.
+ \tag{C3}\label{eq:c3}
+\end{align}
+\textit{CP-SAT:} reified equalities, MinEquality and MaxEquality.
+Positive effort guarantees at least one present segment. Pauses between
+days consume no labour and no crane; completion is not an assigned due date.
+
+% [STANDARD] [C4] Daily labour calendars and pointwise shared staffing.
+\paragraph{C4. Every active minute must fit the shared labour calendar and pool.}
+\begin{align}
+ b_{kot}&\Rightarrow
+   \alpha_{ot}\leq s_{kot}<f_{kot}\leq\omega_{ot}, \notag\\
+ v_{ot}&=n_o+z_{ot},\qquad
+ \operatorname{Cumulative}\bigl(
+    (I_{kot},u_{kot}):k\in\set K;\ v_{ot}\bigr).
+ \tag{C4}\label{eq:c4}
+\end{align}
+\textit{CP-SAT:} one Cumulative per skill/day, with variable integer
+demands and a single capacity variable $v_{ot}$. This enforces simultaneous
+crews at every instant, including overtime. Daily total person-minutes alone
+would not establish feasibility. Closed windows admit no positive segment.
+
+% [STANDARD] [C5] Exact calendar-day core payroll and bounded daily hiring.
+\paragraph{C5. Project-long core employment includes idle calendar days.}
+\begin{align}
+ y_t&\Leftrightarrow tB<F_2, &
+ z_{ot}&\leq\bar z_{ot}y_t, &
+ \pi_{ot}&=n_o y_t.
+ \tag{C5}\label{eq:c5}
+\end{align}
+\textit{CP-SAT:} two implications ($F_2\geq tB+1$ versus $F_2\leq tB$),
+and multiplication equality for billed headcount. Completion exactly at
+midnight does not pay the next day. Time zero is fixed; postponing the first
+operation does not postpone the payroll origin.
+
+% [STANDARD] [C6] Overtime is actual segment intersection with overtime window.
+\paragraph{C6. Labour overtime is the actual crew-weighted window overlap.}
+\begin{align}
+ \delta^{OT}_{kot}
+  &=\max\{0,f_{kot}-\max(s_{kot},\rho_{ot})\}, &
+ x^{OT}_{kot}&=u_{kot}\delta^{OT}_{kot}.
+ \tag{C6}\label{eq:c6}
+\end{align}
+\textit{CP-SAT:} nested MaxEquality with bounded intermediate variables,
+then multiplication equality. The latest endpoint in C4 imposes the bounded
+overtime extension. Staff are homogeneous within skill, with no additional
+individual roster or weekly hour limit in this draft.
+
+\subsubsection{Crane capacity and simultaneous assembly}
+% [STANDARD] [C7] One eligible contracted crane throughout each assembly segment.
+\paragraph{C7. Each active assembly segment occupies exactly one eligible crane.}
+\begin{align}
+ \sum_{c\in\set C}b^C_{kct}&=b_{kat}, &
+ b^C_{kct}&\leq g_c\leq\gamma_c, \notag\\
+ b^C_{kct}&=0\quad\text{if }\nu_k>q_c, &
+ \sum_{c\in\set C}g_c&\leq\bar c.
+ \tag{C7}\label{eq:c7}
+\end{align}
+\textit{CP-SAT:} linear assignment and precomputed eligibility. Fixed-crane
+configuration fixes each $g_c$ to its input value instead of choosing it.
+The volume test is per module per lift; it is never a daily volume budget.
+
+% [STANDARD] [C8] Crane intervals share real daily windows and cannot overlap.
+\paragraph{C8. Crane and assembler calendars apply to the same segment.}
+\begin{align}
+ b^C_{kct}&\Rightarrow
+ \alpha_{ct}\leq s_{kat}<f_{kat}\leq\omega_{ct}, \notag\\
+ &\operatorname{NoOverlap}\bigl(I^C_{kct}:k\in\set K,t\in\set D\bigr)
+ \qquad(c\in\set C).
+ \tag{C8}\label{eq:c8}
+\end{align}
+\textit{CP-SAT:} optional copies of the assembly interval and NoOverlap.
+There is no crane occupancy through the overnight pause. A single segment
+cannot exchange cranes; changing cranes between active days is provisional.
+
+\subsubsection{Cutting sequence, setup carryover and calendars}
+% [STANDARD] [C9] Assign individual required pieces without fixed multiplicity.
+\paragraph{C9. Each required piece is cut once on an eligible line and day.}
+\begin{align}
+ \sum_{l\in\set L}\sum_{t\in\set D}a_{jlt}&=1, &
+ a_{jl}&=\sum_{t\in\set D}a_{jlt}\leq\eta_{jl}, \notag\\
+ f_j&=s_j+\delta_j, &
+ a_{jlt}&\Rightarrow
+ \begin{cases}
+ \delta_j=\sigma_j+p_{jl},\\
+ \alpha_{lt}\leq s_j<f_j\leq\omega_{lt}.
+ \end{cases}
+ \tag{C9}\label{eq:c9}
+\end{align}
+\textit{CP-SAT:} ExactlyOne/linear sums, optional intervals $I^L_{jlt}$,
+and conditional equalities. Piece identities are bookkeeping copies of
+arbitrary type counts, not an assumption of four pieces per module.
+
+% [STANDARD] [C10] Circuit path gives actual predecessor including initial setup.
+\paragraph{C10. Each line has one ordered path through all assigned pieces.}
+For each line use a Circuit on $\set J^0$. The self-loop at piece $j$ has
+literal $1-a_{jl}$; all non-self arcs have literals $z_{lj'j}$, including
+arcs from and to node $0$. The self-loop $z_{l00}$ is true iff no piece is
+assigned. Require the following relations for distinct real pieces:
+\begin{align}
+ z_{lj'j}&\Rightarrow
+   \bigl(s_j\geq f_{j'},\ \sigma_j=\sigma_{l,p(j'),p(j)}\bigr), \notag\\
+ z_{l0j}&\Rightarrow\sigma_j=\sigma^0_{l,p(j)},\qquad
+ z_{l00}\Leftrightarrow\sum_{j\in\set J}a_{jl}=0.
+ \tag{C10}\label{eq:c10}
+\end{align}
+\textit{CP-SAT:} AddCircuit, reified linear timing/setup equalities; no
+temporal inequality is imposed on the return arc to node $0$. The dummy
+must lie in the nonempty circuit (its self-loop is false then), eliminating
+disconnected paths. Setup is based on the last actual cut even after idle
+days. It is not reset at midnight. The input initial state handles the first
+cut; a same-type predecessor incurs zero switch time. Non-overlap follows
+from the path inequalities, so a duplicate line NoOverlap is unnecessary.
+Setup occupies the line inside the cutting block, incurs operating/overtime
+minutes, and has no separate switching cost.
+
+\subsubsection{Consolidated transport and route choice}
+% [STANDARD] [C11] Optional warehouse, indivisible consolidated route trips.
+\paragraph{C11. Every module chooses either the two warehouse legs or the direct leg.}
+\begin{align}
+ \sum_{q\in\set Q}z^V_{kq,FW}
+ &=\sum_{q\in\set Q}z^V_{kq,WS}=w_k, &
+ \sum_{q\in\set Q}z^V_{kq,FS}&=1-w_k, \notag\\
+ \sum_{r\in\set R}\sum_{v\in\set V}h_{qrv}&\leq1, &
+ h_{qr}&=\sum_{v\in\set V}h_{qrv}, \notag\\
+ z^V_{kqr}&\leq h_{qr}, &
+ h_{qr}&\leq\sum_{k\in\set K}z^V_{kqr}.
+ \tag{C11}\label{eq:c11}
+\end{align}
+\textit{CP-SAT:} linear binary assignment. A module is indivisible and
+cannot split between trucks. A used trip carries at least one module and
+serves one route. At most $2|\set K|$ module-leg movements exist, so this
+many nonempty trip slots is a valid bound without fixing fleet size.
+
+% [STANDARD] [C12] Minimum and maximum are checked for each physical trip.
+\paragraph{C12. Consolidated load respects that trip's minimum and maximum.}
+\begin{align}
+ \ell_q&=\sum_{k\in\set K}\sum_{r\in\set R}\nu_k z^V_{kqr}, &
+ h_{qrv}&\Rightarrow q^-_{rv}\leq\ell_q\leq q^+_{rv}.
+ \tag{C12}\label{eq:c12}
+\end{align}
+\textit{CP-SAT:} linear load and reified bounds. Several modules can
+share a truck; no daily average load substitutes for trip packing. Positive
+minimums are strict: a final underfilled trip is infeasible unless the input
+explicitly allows an exception in a revised formulation.
+
+% [ASSUMPTION] [C13] Round trips to a specified depot prevent vehicle teleportation.
+\paragraph{C13. A vehicle remains occupied through its complete depot round trip.}
+\begin{align}
+ h_{qrv}&\Rightarrow
+ \begin{cases}
+ s^V_q\in\set U_{rv},\\
+ d^V_q=s^V_q+a_{rv},\\
+ a^V_q=d^V_q+b_{rv},\\
+ f^V_q=a^V_q+d_{rv},
+ \end{cases} \notag\\
+ \sum_{r,v}h_{qrv}=0&\Rightarrow
+ s^V_q=d^V_q=a^V_q=f^V_q=0, \notag\\
+ &\operatorname{NoOverlap}\bigl(I^V_{qrv}:q\in\set Q,r\in\set R\bigr)
+ \quad(v\in\set V).
+ \tag{C13}\label{eq:c13}
+\end{align}
+\textit{CP-SAT:} allowed start domains reified by interval-domain membership
+or an allowed-assignment construction, linear offsets, optional intervals
+and NoOverlap. The supplied allowed starts include travel/driver calendars,
+closures and the requirement to return by $h$. Routes unavailable to $v$
+have an empty allowed-start set and $h_{qrv}=0$. Every eligible round trip
+has positive total duration, even if one of its component times is zero.
+Shared fleets are represented
+by a vehicle being eligible for multiple routes; separate fleets by disjoint
+eligibility. Complete depot returns prevent free repositioning between
+factory and warehouse. Dedicated loading docks are not separately constrained.
+
+% [STANDARD] [C14] Cargo timings synchronize every module on the same trip.
+\paragraph{C14. Module events equal the common trip's departure and arrival.}
+\begin{align}
+ z^V_{kqr}&\Rightarrow(d_{kr}=d^V_q,\ a_{kr}=a^V_q), \notag\\
+ w_k=0&\Rightarrow
+ d_{k,FW}=a_{k,FW}=d_{k,WS}=a_{k,WS}=0, \notag\\
+ w_k=1&\Rightarrow d_{k,FS}=a_{k,FS}=0, \notag\\
+ d^F_k&=d_{k,FW}+d_{k,FS}, &
+ a^S_k&=a_{k,WS}+a_{k,FS}.
+ \tag{C14}\label{eq:c14}
+\end{align}
+\textit{CP-SAT:} reified equalities and linear sums. Unused routes are
+zeroed, making the sums exact rather than double-counting alternatives.
+
+\subsubsection{Material and construction precedence}
+% [ASSUMPTION] [C15] Kit release and complete load availability before loading.
+\paragraph{C15. All required plates precede welding; all cargo is ready before loading.}
+\begin{align}
+ f_j&\leq s_{k(j),w} \qquad(j\in\set J), \notag\\
+ (z^V_{kqr}\land h_{qrv})&\Rightarrow
+ \begin{cases}
+ f_{kw}\leq d^V_q-\lambda_{rv}, & r\in\{FW,FS\},\\
+ a_{k,FW}\leq d^V_q-\lambda_{rv}, & r=WS,
+ \end{cases}\notag\\
+ a^S_k&\geq\theta, & a^S_k&\leq s_{ka}, \notag\\
+ f_{ka}&\leq s_{k'a}\qquad((k,k')\in\set A).
+ \tag{C15}\label{eq:c15}
+\end{align}
+\textit{CP-SAT:} linear precedences and conjunction-enforced cargo
+readiness for each $(k,q,r,v)$. Cargo is ready before loading starts, while
+depot-to-origin positioning may overlap its manufacture. Site
+handover restricts both warehouse-to-site and direct deliveries. No
+minimum warehouse dwell or warehouse-use share is imposed. Equality of
+predecessor finish and successor start permits same-day transitions.
+
+\subsubsection{All-time storage and overnight holding}
+% [ASSUMPTION] [C16] Full footprints include unfinished welding and assembly.
+\paragraph{C16. Storage intervals explicitly track plates and work in progress.}
+For each record, use the following endpoints and presence. They are
+definitions of the previously declared storage variables.
+\begin{align}
+ (s_b,f_b,p_b)&=
+ \begin{cases}
+ (f_j,s_{k(j),w},1), & b=\text{factory piece }j,\\
+ (s_{kw},d^F_k,1), & b=\text{factory module }k,\\
+ (a_{k,FW},d_{k,WS},w_k), & b=\text{warehouse module }k,\\
+ (a^S_k,f_{ka},1), & b=\text{site module }k.
+ \end{cases}
+ \tag{C16}\label{eq:c16}
+\end{align}
+\textit{CP-SAT:} linear endpoint equalities, optional storage intervals.
+Factory plates leave together at welding initiation. A full module footprint
+then persists throughout welding and waiting, including pauses. Site
+footprint persists throughout assembly; completed installed structure no
+longer consumes buffer space. In-transit cargo uses truck capacity and no
+store. Raw stock and empty trucks use no modeled storage. Loaded cargo
+remains conservatively charged to its origin until cargo departure.
+
+% [STANDARD] [C17] Cumulative enforces capacity at all event boundaries, not EOD only.
+\paragraph{C17. Each location's storage capacity applies at every instant.}
+\begin{equation}
+ \operatorname{Cumulative}\bigl((I^B_b,\nu_b):b\in\set B_s;\ \kappa_s\bigr)
+ \qquad(s\in\set S).
+ \tag{C17}\label{eq:c17}
+\end{equation}
+\textit{CP-SAT:} Cumulative with constant volume demands. All intervals
+are half open. A departure/consumption at an instant releases capacity for
+an arrival at that same instant. This permits zero-dwell cross-docking;
+positive handling time belongs in the corresponding input lead time.
+Zero-length storage intervals occupy no capacity. No unnoticed within-day
+storage peak is permitted.
+
+% [STANDARD] [C18] Holding samples midnight stock after simultaneous boundary events.
+\paragraph{C18. Only inventory remaining across the midnight boundary is billed.}
+\begin{align}
+ i_{bt}&\Leftrightarrow
+   \bigl(p_b=1\ \land\ s_b\leq(t+1)B<f_b\bigr), \notag\\
+ i_{st}&=\sum_{b\in\set B_s}\nu_b i_{bt}
+ \qquad(s\in\set S,t\in\set D).
+ \tag{C18}\label{eq:c18}
+\end{align}
+\textit{CP-SAT:} fully reified comparisons and Boolean conjunctions,
+then linear sums. Stock arriving exactly at midnight is charged once at
+that boundary; stock leaving exactly then is not.
+The boundary at $h$ has zero inventory since all record ends are at most
+$h$. Same-day arrivals/departures can cost zero holding while still using
+all-time capacity. The charged stock includes supported unfinished modules.
+
+\subsubsection{Equipment activation and overtime accounting}
+% [STANDARD] [C19] Exact active-day flags avoid phantom activations even at zero tariffs.
+\paragraph{C19. Fixed equipment costs follow actual active days.}
+\begin{align}
+ y^E_{lt}&=\max_{j\in\set J}a_{jlt}, &
+ y^E_{ct}&=\max_{k\in\set K}b^C_{kct}, \notag\\
+ d^E_{lt}&=\sum_{j\in\set J}a_{jlt}\delta_j, &
+ d^E_{ct}&=\sum_{k\in\set K}b^C_{kct}\delta_{kat}.
+ \tag{C19}\label{eq:c19}
+\end{align}
+\textit{CP-SAT:} Boolean OR/MaxEquality for flags (zero for an empty
+set); each binary-times-duration term is a bounded product or a conditional
+copy that is zero when absent. Line setup is paid occupied time. Crane
+contracting $g_c$ is separate from daily use $y^E_{ct}$.
+
+% [STANDARD] [C20] Overtime intersection depends on the assigned equipment's window.
+\paragraph{C20. Equipment overtime uses the same real occupied intervals.}
+\begin{align}
+ d^{OT}_{lt}&=\sum_{j\in\set J}a_{jlt}
+    \max\{0,f_j-\max(s_j,\rho_{lt})\}, \notag\\
+ d^{OT}_{ct}&=\sum_{k\in\set K}b^C_{kct}
+    \max\{0,f_{kat}-\max(s_{kat},\rho_{ct})\}.
+ \tag{C20}\label{eq:c20}
+\end{align}
+\textit{CP-SAT:} bounded MaxEquality auxiliaries and conditional copies.
+Line and crane latest-end windows bound overtime separately from labour.
+No equation permits a crane to work outside its calendar just because
+assemblers still have overtime available, or conversely.
+
+\subsection{Review Items and Validation Boundary}
+% [OPEN QUESTION] Remaining physical assumptions must be reviewed before coding.
+The main structure is fully specified under the stated provisional
+assumptions. The following choices still materially affect the feasible set
+or costs and should be reviewed before implementation:
+\begin{enumerate}
+\item \textbf{Material and space:} accept full-kit consumption at first
+welding start, shared factory plate/module space, and full module footprints
+through welding and unfinished site assembly? Are separate workstation or
+support-space capacities required?
+\item \textbf{Crane continuation:} may a safely supported module use a
+different eligible crane on a later day, or must one contracted crane be
+reserved as its assignment across all active days? The latter adds
+module-level crane assignment, but still releases the crane overnight.
+\item \textbf{Cutting setup:} accept a nonpreemptive setup-plus-piece block
+within one day, or must advance setup and overnight continuation of a
+single cut be allowed? Last-type carryover itself is already modeled.
+\item \textbf{Transport operations:} accept route-pure consolidated trips
+with depot return and readiness before loading? Confirm actual depot
+locations, return/positioning times, shared versus separate fleets, driver
+calendars, and whether minimum load has a final-trip exception. Minimum and
+maximum loads are per trip as requested, not per day.
+\item \textbf{Engineering data:} supply the horizon, calendars, handover,
+efforts/classes, per-module crew caps, capacities and distinct cost rates.
+Confirm whether all lower levels must finish before the next level starts,
+or only explicitly listed support predecessors. Historical inputs are
+placeholders and their old fixed multiplicities must not be reused silently.
+\end{enumerate}
+
+\paragraph{Dimensional and boundedness audit.}
+Crew times segment length is person-minutes (C2, C6); all precedence and
+window expressions are minutes. Cumulative labour has person demands and
+person capacity; storage has volume demands and volume capacity. Trip load
+and crane eligibility compare volumes on the same basis. Obj.1 contains
+only currency terms; Obj.2 is elapsed minutes. Every decision domain is
+finite. A capacity/workflow inconsistency correctly gives infeasibility;
+neither extra workers, cranes nor trucks can appear without input bounds.
+No redundant inequalities are added for an unmeasured performance benefit.
+
+\paragraph{Representability and remaining verification.}
+This compact specification uses one daily interval per module/operation,
+variable-demand Cumulative, crane/vehicle NoOverlap, cutting Circuit,
+reification, integer products, MinEquality and MaxEquality. It does not use
+daily workload totals as a proxy for a schedule, and does not require one
+binary per operational minute. Its cutting arcs are quadratic in the number
+of pieces per line, and cargo assignment grows with modules times trip
+slots; tractability has not been measured. Sparse eligible assignments and
+valid time bounds can later reduce size without changing semantics.
+
+The named constructions are documented in the official OR-Tools Python
+CP-SAT API (\href{https://or-tools.github.io/docs/pdoc/ortools/sat/python/cp_model.html}{API reference},
+consulted 4 December 2026). The installed solver version has not been
+exercised: API/version checks and independent feasibility tests belong to
+implementation after formulation review. This document contains no
+optimization results or literature-based novelty assertion.
+
+\paragraph{Discriminating examples for the later implementation.}
+Check an executable same-day cut--weld--ship--assemble chain; a multi-day
+module with overnight crane release; two modules competing for the same
+crew and crane during overlapping minutes; setup carryover through an idle
+day and several types on one line/day; a midnight completion payroll edge;
+a storage peak hidden by an end-of-day balance; an optional warehouse
+cross-dock and a fully direct solution; a consolidated trip meeting both
+load bounds; and an unavailable returning vehicle that cannot be dispatched
+again early. Compare costs read directly from model variables with an
+independent schedule reconstruction. These are planned checks, not tests
+already run. Review of this formulation is required before any optimization
+model or solver code is written.
+\end{document}

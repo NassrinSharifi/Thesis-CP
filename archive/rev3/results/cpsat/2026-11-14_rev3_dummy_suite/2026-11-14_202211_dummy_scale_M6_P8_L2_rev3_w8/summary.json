@@ -1,0 +1,172 @@
+{
+  "instance": "dummy_scale_M6_P8_L2",
+  "model": "CP-formulation.tex revision 3",
+  "parameters": {
+    "kappa": 50,
+    "L_bar": 2,
+    "Q_fac": 2.0,
+    "e_fac": 0.125,
+    "W_bar": 4,
+    "q_A": 1.3,
+    "mu_A": 0.09,
+    "N_bar_A": 3,
+    "L_A": 0,
+    "q_B": 1.3,
+    "mu_B": 0.09,
+    "N_bar_B": 3,
+    "L_B": 0,
+    "Q_wh": 2.0,
+    "Q_st": 2.0,
+    "e_site": 0.25,
+    "C_bar": 4,
+    "delta_level": 1,
+    "delta_slice": 1,
+    "sequential_slices": true,
+    "c_L": 200,
+    "c_in": 150,
+    "c_sw": 100,
+    "c_W": 300,
+    "c_A": 150,
+    "c_B": 200,
+    "c_C": 250,
+    "c_cr": 500,
+    "h_fac": 5,
+    "h_wh": 3,
+    "h_st": 4,
+    "T_max": 30
+  },
+  "settings": {
+    "num_workers": 8,
+    "time_f2_s": 120,
+    "time_f1_s": 300,
+    "time_polish_s": 60,
+    "f1_gap": 0.0,
+    "f2_gap": 0.0,
+    "max_front_points": 40,
+    "total_time_s": null,
+    "random_seed": 42,
+    "log_search": false
+  },
+  "machine": {
+    "host": "DESKTOP-HP135HF",
+    "python": "3.11.15",
+    "ortools": "9.15.6755",
+    "logical_cores": 8,
+    "processor": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    "system": "Windows 11 (build 10.0.22621)",
+    "physical_cores": 4,
+    "ram_gb": 7.9
+  },
+  "analytic_bounds": {
+    "makespan_days": 4,
+    "cost": {
+      "lines": 200.0,
+      "line start-ups": 150.0,
+      "switches": 800.0,
+      "welders": 600.0,
+      "trucks A": 600.0,
+      "trucks B": 800.0,
+      "crew": 1000.0,
+      "crane": 2000.0,
+      "holding": 0.0,
+      "total": 6150.0
+    }
+  },
+  "run_timing": {
+    "load_instance_s": 0.017,
+    "warm_start_construction_s": 0.012,
+    "total_run_s": 1.161
+  },
+  "solves": [
+    {
+      "label": "complete_warm_start",
+      "objective": "F1",
+      "status": "OPTIMAL",
+      "value": 6515576930,
+      "bound": 6515576930.0,
+      "build_s": 0.02,
+      "presolve_s": 0.02,
+      "solve_s": 0.04,
+      "first_solution_s": 0.0248127,
+      "best_solution_s": 0.0248127
+    },
+    {
+      "label": "min_F2",
+      "objective": "F2",
+      "status": "OPTIMAL",
+      "value": 4,
+      "bound": 4.0,
+      "build_s": 0.03,
+      "presolve_s": 0.06,
+      "solve_s": 0.06,
+      "first_solution_s": 0.06070180000000001,
+      "best_solution_s": 0.06070180000000001
+    },
+    {
+      "label": "min_F1_at_min_F2",
+      "objective": "F1",
+      "status": "OPTIMAL",
+      "value": 6161832090,
+      "bound": 6161832090.0,
+      "build_s": 0.03,
+      "presolve_s": 0.08,
+      "solve_s": 0.2,
+      "first_solution_s": 0.0813755,
+      "best_solution_s": 0.1760123
+    },
+    {
+      "label": "min_F1",
+      "objective": "F1",
+      "status": "OPTIMAL",
+      "value": 6161832090,
+      "bound": 6161832090.0,
+      "build_s": 0.03,
+      "presolve_s": 0.07,
+      "solve_s": 0.47,
+      "first_solution_s": 0.0704,
+      "best_solution_s": 0.26032520000000003
+    },
+    {
+      "label": "min_F2_at_min_F1",
+      "objective": "F2",
+      "status": "OPTIMAL",
+      "value": 4,
+      "bound": 4.0,
+      "build_s": 0.03,
+      "presolve_s": 0.09,
+      "solve_s": 0.09,
+      "first_solution_s": 0.0850413,
+      "best_solution_s": 0.0850413
+    }
+  ],
+  "points": [
+    {
+      "name": "min_cost",
+      "cost": 6161.83209,
+      "makespan_days": 4,
+      "cost_lower_bound": 6161.83209,
+      "certified": true,
+      "f1_status": "OPTIMAL",
+      "f2_status": "OPTIMAL",
+      "site_span": [
+        1,
+        4
+      ],
+      "batches": 8,
+      "costs": {
+        "Production lines": 200.0,
+        "Line start-ups": 150.0,
+        "Plate-type switches": 800.0,
+        "Welders": 600.0,
+        "Trucks, path A": 600.0,
+        "Trucks, path B": 800.0,
+        "Assembly crew": 1000.0,
+        "Crane": 2000.0,
+        "Holding, factory": 0.90009,
+        "Holding, warehouse": 7.236,
+        "Holding, site": 3.696
+      },
+      "violations": []
+    }
+  ]
+}

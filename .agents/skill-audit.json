@@ -1,0 +1,710 @@
+[
+  {
+    "name": "aeon",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\aeon",
+    "sha256": "0dfa1c02da8b84ecf603a482cf44d491f2bdae26ef29d3b7cd9d53850bb5f315",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "analytical-method-validation",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\analytical-method-validation",
+    "sha256": "f21c015501d864262b1d78746d81d34cc79a0aedb0b9e73ffcf6b7a8cfc68b16",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "arbor",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\arbor",
+    "sha256": "bbfc4d9da4d07e23ebda7d3fc66d5ab9bfb1f55330c51180cc116aa6a72bfd87",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "autoskill",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\autoskill",
+    "sha256": "03b13ccf96d4b8b1b34cceebcfd7a776bb7f3ee9cc64f1f643dbd6d1bf3591ce",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "citation-management",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\citation-management",
+    "sha256": "ca1b473108c4b49843538f49ea1219668472a9ddec9624d1da41383a8aab2a05",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "exa-search",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\exa-search",
+    "sha256": "7955e2a7e4ad6d0a40a58cce9d67d28d4bfc311fbfca064403e93e0680bee6bf",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "exploratory-data-analysis",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\exploratory-data-analysis",
+    "sha256": "2175aaef4df75502b334b075f5ffe8fa5623e7441fab7fea6b4ea910d187b04c",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "find-skills",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\find-skills",
+    "sha256": "1e85f6f9686e145aca4a124e3b704b9bbea9aa87e08515c1e352eee70f6e6e7a",
+    "status": "new direct Codex installation"
+  },
+  {
+    "name": "geopandas",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\geopandas",
+    "sha256": "4272589eb03be67a057ad8f31cb58ce5c82f811f0e39821dd04bbf9a8b60b4d0",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "get-available-resources",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\get-available-resources",
+    "sha256": "87c63992ff82b272766a01d58c070812433a70aeaaaefe0f9ac51c8c86686932",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "graphify",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\graphify",
+    "sha256": "3e4d30df5a936965acaa25117230a6f3ff44353c137e63030e85e3bc3a391fb7",
+    "status": "existing Codex version retained; Claude variant preserved"
+  },
+  {
+    "name": "hypothesis-generation",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\hypothesis-generation",
+    "sha256": "687f107710a8f4ff5991458b26bccd0743325d35b828d8ecb431eb22677f5e52",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "improve-codebase-architecture",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\improve-codebase-architecture",
+    "sha256": "ab67dc77f7fb0e82ac2ce45e3680c4f90bd68f638c86522996cdf03426084ac7",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "infographics",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\infographics",
+    "sha256": "5c4e8f4b5c82b082edb170401ec1434b47c22451485cec3b4f081223e0c22b13",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "latex-posters",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\latex-posters",
+    "sha256": "2f4b3d3c35e5090fc98784341071c378dd2c278df2174d66563f94440b2795cf",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "liteparse",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\liteparse",
+    "sha256": "a4ef92090e49d8e7fca8b9d8bee27a9be595800add4d8ac6800823169888841d",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "literature-review",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\literature-review",
+    "sha256": "20ce73246d4b60038638b221ab1b6fea43e0eb81dd920dcc3ad4df4a2716730b",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "markdown-mermaid-writing",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\markdown-mermaid-writing",
+    "sha256": "a0d7b7cb750df657c96aef7ec443e6a7cf1442984fbd27fd569a9234622c975e",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "markitdown",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\markitdown",
+    "sha256": "e4b340fc80270bc86275975e83a8515a27de3a4dd9ca21b091662310a95c81f6",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "matplotlib",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\matplotlib",
+    "sha256": "954b3941c199f150ae2dddce04ce1351fdabf178b0167f0d4171a6a5cf340f86",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "modal",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\modal",
+    "sha256": "56ca656ac4888d705bc92bbcad913369ef6df778e39b0c4df2912d8099b14c6b",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "networkx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\networkx",
+    "sha256": "bbac9bdad7c9d3e6a896bb855b68ce4eb8140bd9eb3312b3db1a35b690b4feea",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "open-notebook",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\open-notebook",
+    "sha256": "6fa84844360f5fbe1368d05426f4197dbf41e47d7c8ddb9e6c16c6ba3873368c",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "optimize-for-gpu",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\optimize-for-gpu",
+    "sha256": "5111a5cc2716375f6c0204293024f086ed97d3a07dc6446698da1bb010f9ac5d",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "paper-lookup",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\paper-lookup",
+    "sha256": "567d6e3f512ddf94406cf86ba10dbd14e547f2ec01446b811e86f031c337440d",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "pptx-posters",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\pptx-posters",
+    "sha256": "d2a60e91cd41f1a2c19580c620b50abaa238fb26636d279df7d609fae56652fa",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "pymoo",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\pymoo",
+    "sha256": "1cd37c2eaf4fa1806d9c80c235982ae0b8669b731c2d57cc144cb5cbc0b1bba7",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "pytorch-lightning",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\pytorch-lightning",
+    "sha256": "ec6b4caefcf0f300906d635f7b71d2f4af5300249c855d3a75aeed1ed4d80492",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "pyzotero",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\pyzotero",
+    "sha256": "ace043fdb36eb89c3754a4ab8bfb741dfd2d969d02b5a6fe35111189ca6bc2c0",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "research-lookup",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\research-lookup",
+    "sha256": "61119512c1558198fd4a10d6b53b36dd0bdc985a3acc02a27f7920a4e1b1a116",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "scientific-brainstorming",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\scientific-brainstorming",
+    "sha256": "4442ad43bdf61804ee4426a41c6770e4ac5059616a44b1f9e5204614bdc87605",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "scientific-critical-thinking",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\scientific-critical-thinking",
+    "sha256": "cd80217c03ac740b6c835b826f8d98d016b157e8cedd96419c84072b7225fa43",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "scientific-schematics",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\scientific-schematics",
+    "sha256": "a228d9b7e13f8f33d375a84c77cd98d8e111af70459d1bd14e6950673eeb724a",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "scientific-slides",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\scientific-slides",
+    "sha256": "4a06bb2843b82efc5d43cc2b5ce90cc398f8111d49fc99b929644b9151047728",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "scientific-visualization",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\scientific-visualization",
+    "sha256": "bddc46cb5e027db1a0ddf7e9674cefe4f54bb259f78e77cf2960fe0368f0e5ae",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "scientific-writing",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\scientific-writing",
+    "sha256": "234b312260c19946fbe0975304ca20d76ed624f704569f763b94d0d1f35a2d74",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "scikit-learn",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\scikit-learn",
+    "sha256": "fe68d54967aab64ee46533bd4efa749e748f6787b4096a2400e0968a52aaf562",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "seaborn",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\seaborn",
+    "sha256": "b03265ec902bef1a56a1564cfb021a22d90c01e85b1699ca66a727d903741077",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "shap",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\shap",
+    "sha256": "d51c398d3503c62c5b1b4ae85c04279c94b563fe0249f0d3d9392d83a5b99c40",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "simpy",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\simpy",
+    "sha256": "ed6eb367a1927e12756807f9fb62b66f61febaa6a5716ac4e04fb6cc6863d2c7",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "statistical-analysis",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\statistical-analysis",
+    "sha256": "c5db9b7dd0735ef56354cecc3f23469bdac7395e9416497ed767ce5643a6fdc8",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "sympy",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\sympy",
+    "sha256": "74540d16a2c4e920a62685635822aeaa9eb0df4b6ecee8e96df9f65e590d8b8e",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "timesfm-forecasting",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\timesfm-forecasting",
+    "sha256": "f1858b579d1abb88b984ed4e8d536eae497024f090595f079a5bd54ad8c5a7d3",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "torch-geometric",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\torch-geometric",
+    "sha256": "0d87a75e7547dce97904d6b6b92b0729054e2031096cb38c3c187614e46af1b1",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "transformers",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\transformers",
+    "sha256": "111cc21b9aa58f2c99cdef743d33d1a7e7d5bea61468f95d7bd8c1dfe11376c3",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "venue-templates",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\venue-templates",
+    "sha256": "913a9211e07ea13ae585943516e4d10be23ccb14bab02a9bec2b28f8ae3de50f",
+    "status": "shared-identical; Codex folder junction planned"
+  },
+  {
+    "name": "built-in-browser",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\built-in-browser",
+    "sha256": "2b6a33da0ff4e041c1bcced2b5d2bd39efc5bfde8f5269cadcc4416ad7df4626",
+    "status": "preserved in claude-built-in-browser; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "chrome-browser",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\chrome-browser",
+    "sha256": "c8b0afeee246f333529be3c73c49efaf7d9d10a46d8948b4b736cc758cb4e885",
+    "status": "preserved in claude-chrome-browser; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "computer-use",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\computer-use",
+    "sha256": "135b675595c6201e1a50cc1b85bb2722ac370d1e4a757f9a9bff6112a2287078",
+    "status": "preserved in claude-computer-use; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "deep-research",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\deep-research",
+    "sha256": "46ae8d5a0b95efad0329ac287ea5248c19fbbe195d8270231c4a78ba6217c024",
+    "status": "preserved in claude-deep-research; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "docs",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\docs",
+    "sha256": "98e4fb5934042152d57bc9cb8c0736d5d8e31c6c0122b13ff5836f4c2411fa3e",
+    "status": "preserved in claude-docs; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "docs",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\docs",
+    "sha256": "98e4fb5934042152d57bc9cb8c0736d5d8e31c6c0122b13ff5836f4c2411fa3e",
+    "status": "preserved in claude-docs; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "docx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\docx",
+    "sha256": "00d4c61b57602f42fb99a282e5f6b9b2b9c022e7c5b2b1a368271f316addf32e",
+    "status": "preserved in claude-docx; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "docx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\docx",
+    "sha256": "b555a732276bba637440d124c1e1a3f8a322ad0441ae885a611c82083441cab7",
+    "status": "preserved in claude-docx; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "google-workspace",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\google-workspace",
+    "sha256": "89b742391273e8c06fe12df59b86f0a191ee5a77cddf2fd5270297bcf0941f2e",
+    "status": "preserved in claude-google-workspace; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "google-workspace",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\google-workspace",
+    "sha256": "073e4f759b4aa054be72a4f5bb9d8f51d3df3f8e02149605cf5c5dad3412bc83",
+    "status": "preserved in claude-google-workspace; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "import-memory",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\import-memory",
+    "sha256": "5179b0780b7025c93271c181636a23acc8d05cad3b20584639cbaf1cf9c3b07a",
+    "status": "preserved in claude-import-memory; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "import-memory",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\import-memory",
+    "sha256": "5179b0780b7025c93271c181636a23acc8d05cad3b20584639cbaf1cf9c3b07a",
+    "status": "preserved in claude-import-memory; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "morning",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\morning",
+    "sha256": "a7c4dbcb745799736991b027cceae39aae4880cc00ff43871ae5e87b38023bdd",
+    "status": "preserved in claude-morning; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "morning",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\morning",
+    "sha256": "a7c4dbcb745799736991b027cceae39aae4880cc00ff43871ae5e87b38023bdd",
+    "status": "preserved in claude-morning; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "pdf",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\pdf",
+    "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+    "status": "preserved in claude-pdf; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "pdf",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\pdf",
+    "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+    "status": "preserved in claude-pdf; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "pptx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\pptx",
+    "sha256": "c01efd471a839f2a21a4aa2d817d68220de044038ca4dde2a49282e390930822",
+    "status": "preserved in claude-pptx; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "pptx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\pptx",
+    "sha256": "3679488c7e497c9b2f14bf026f39624d4c45b9519d845bc08650ce31598b0d6a",
+    "status": "preserved in claude-pptx; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "setup-writing-style",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\setup-writing-style",
+    "sha256": "bf230573de994546a3729be75f44f35285cd8d149f1ab9bc456b0cb32204f7fc",
+    "status": "preserved in claude-setup-writing-style; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "skill-creator",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\skill-creator",
+    "sha256": "1d51c0b077c24489baa7fdb6c7072ff0c94479dab7110dad2fc6039a47a4bed4",
+    "status": "preserved in claude-skill-creator; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "skill-creator",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\skill-creator",
+    "sha256": "1d51c0b077c24489baa7fdb6c7072ff0c94479dab7110dad2fc6039a47a4bed4",
+    "status": "preserved in claude-skill-creator; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "xlsx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\2ce4c30f-0b27-47bd-816c-ec9bcb9381cf_383c354c-4410-4f97-8dcb-db5812652594\\xlsx",
+    "sha256": "f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6",
+    "status": "preserved in claude-xlsx; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "xlsx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\xlsx",
+    "sha256": "caa1e1c29cf974c8d874bf3d0a70838445e7342b570f856ddb3e4a21ef7c7e8b",
+    "status": "preserved in claude-xlsx; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "call-prep-checklist",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\call-prep-checklist",
+    "sha256": "09a39fa08c077e83824f3dca5bebc2be683a9e6efa875581196f24ee0c820440",
+    "status": "preserved in claude-call-prep-checklist; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "omran-rebrand-catalog",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\omran-rebrand-catalog",
+    "sha256": "6c625a7470e774e43ff15d8422fa2bfad162046e7feb294965a5fa2f3072f69b",
+    "status": "preserved in claude-omran-rebrand-catalog; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "online-price-calculator",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\online-price-calculator",
+    "sha256": "b343c462287460da80d112eacaa1a5a8a041bfb11b0f89cb62b006231d1771b7",
+    "status": "preserved in claude-online-price-calculator; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "product-price-research",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\synced\\70ff2f7c-3714-4f7e-a7b4-bdf32ea9bb97_35051041-4430-458f-a267-196e5c232acb\\product-price-research",
+    "sha256": "b45c3496b37053ef4141b09871a0673f8b4f10f02009eb8707e6808c7db2332c",
+    "status": "preserved in claude-product-price-research; Claude-tool compatibility adapter"
+  },
+  {
+    "name": "persian-writing",
+    "source": "C:\\Users\\Nassrin Sharifi\\.claude\\skills\\persian-writing\\persian-writing-universal-v1.3.6.md",
+    "sha256": "7d747e3cac38f959ff91a6ee15cdc56b9f0b02b36210e91b6b263b1f22207cfb",
+    "status": "original guide preserved with new discoverable SKILL.md"
+  },
+  {
+    "name": "aeon",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\aeon",
+    "sha256": "0dfa1c02da8b84ecf603a482cf44d491f2bdae26ef29d3b7cd9d53850bb5f315",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "analytical-method-validation",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\analytical-method-validation",
+    "sha256": "f21c015501d864262b1d78746d81d34cc79a0aedb0b9e73ffcf6b7a8cfc68b16",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "arbor",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\arbor",
+    "sha256": "bbfc4d9da4d07e23ebda7d3fc66d5ab9bfb1f55330c51180cc116aa6a72bfd87",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "autoskill",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\autoskill",
+    "sha256": "03b13ccf96d4b8b1b34cceebcfd7a776bb7f3ee9cc64f1f643dbd6d1bf3591ce",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "citation-management",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\citation-management",
+    "sha256": "ca1b473108c4b49843538f49ea1219668472a9ddec9624d1da41383a8aab2a05",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "exa-search",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\exa-search",
+    "sha256": "7955e2a7e4ad6d0a40a58cce9d67d28d4bfc311fbfca064403e93e0680bee6bf",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "exploratory-data-analysis",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\exploratory-data-analysis",
+    "sha256": "2175aaef4df75502b334b075f5ffe8fa5623e7441fab7fea6b4ea910d187b04c",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "geopandas",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\geopandas",
+    "sha256": "4272589eb03be67a057ad8f31cb58ce5c82f811f0e39821dd04bbf9a8b60b4d0",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "get-available-resources",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\get-available-resources",
+    "sha256": "87c63992ff82b272766a01d58c070812433a70aeaaaefe0f9ac51c8c86686932",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "hypothesis-generation",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\hypothesis-generation",
+    "sha256": "687f107710a8f4ff5991458b26bccd0743325d35b828d8ecb431eb22677f5e52",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "improve-codebase-architecture",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\improve-codebase-architecture",
+    "sha256": "ab67dc77f7fb0e82ac2ce45e3680c4f90bd68f638c86522996cdf03426084ac7",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "infographics",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\infographics",
+    "sha256": "5c4e8f4b5c82b082edb170401ec1434b47c22451485cec3b4f081223e0c22b13",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "latex-posters",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\latex-posters",
+    "sha256": "2f4b3d3c35e5090fc98784341071c378dd2c278df2174d66563f94440b2795cf",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "liteparse",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\liteparse",
+    "sha256": "a4ef92090e49d8e7fca8b9d8bee27a9be595800add4d8ac6800823169888841d",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "literature-review",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\literature-review",
+    "sha256": "20ce73246d4b60038638b221ab1b6fea43e0eb81dd920dcc3ad4df4a2716730b",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "markdown-mermaid-writing",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\markdown-mermaid-writing",
+    "sha256": "a0d7b7cb750df657c96aef7ec443e6a7cf1442984fbd27fd569a9234622c975e",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "markitdown",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\markitdown",
+    "sha256": "e4b340fc80270bc86275975e83a8515a27de3a4dd9ca21b091662310a95c81f6",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "matplotlib",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\matplotlib",
+    "sha256": "954b3941c199f150ae2dddce04ce1351fdabf178b0167f0d4171a6a5cf340f86",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "modal",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\modal",
+    "sha256": "56ca656ac4888d705bc92bbcad913369ef6df778e39b0c4df2912d8099b14c6b",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "networkx",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\networkx",
+    "sha256": "bbac9bdad7c9d3e6a896bb855b68ce4eb8140bd9eb3312b3db1a35b690b4feea",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "open-notebook",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\open-notebook",
+    "sha256": "6fa84844360f5fbe1368d05426f4197dbf41e47d7c8ddb9e6c16c6ba3873368c",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "optimize-for-gpu",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\optimize-for-gpu",
+    "sha256": "5111a5cc2716375f6c0204293024f086ed97d3a07dc6446698da1bb010f9ac5d",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "paper-lookup",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\paper-lookup",
+    "sha256": "567d6e3f512ddf94406cf86ba10dbd14e547f2ec01446b811e86f031c337440d",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "pptx-posters",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\pptx-posters",
+    "sha256": "d2a60e91cd41f1a2c19580c620b50abaa238fb26636d279df7d609fae56652fa",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "pymoo",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\pymoo",
+    "sha256": "1cd37c2eaf4fa1806d9c80c235982ae0b8669b731c2d57cc144cb5cbc0b1bba7",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "pytorch-lightning",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\pytorch-lightning",
+    "sha256": "ec6b4caefcf0f300906d635f7b71d2f4af5300249c855d3a75aeed1ed4d80492",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "pyzotero",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\pyzotero",
+    "sha256": "ace043fdb36eb89c3754a4ab8bfb741dfd2d969d02b5a6fe35111189ca6bc2c0",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "research-lookup",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\research-lookup",
+    "sha256": "61119512c1558198fd4a10d6b53b36dd0bdc985a3acc02a27f7920a4e1b1a116",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "scientific-brainstorming",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\scientific-brainstorming",
+    "sha256": "4442ad43bdf61804ee4426a41c6770e4ac5059616a44b1f9e5204614bdc87605",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "scientific-critical-thinking",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\scientific-critical-thinking",
+    "sha256": "cd80217c03ac740b6c835b826f8d98d016b157e8cedd96419c84072b7225fa43",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "scientific-schematics",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\scientific-schematics",
+    "sha256": "a228d9b7e13f8f33d375a84c77cd98d8e111af70459d1bd14e6950673eeb724a",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "scientific-slides",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\scientific-slides",
+    "sha256": "4a06bb2843b82efc5d43cc2b5ce90cc398f8111d49fc99b929644b9151047728",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "scientific-visualization",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\scientific-visualization",
+    "sha256": "bddc46cb5e027db1a0ddf7e9674cefe4f54bb259f78e77cf2960fe0368f0e5ae",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "scientific-writing",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\scientific-writing",
+    "sha256": "234b312260c19946fbe0975304ca20d76ed624f704569f763b94d0d1f35a2d74",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "scikit-learn",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\scikit-learn",
+    "sha256": "fe68d54967aab64ee46533bd4efa749e748f6787b4096a2400e0968a52aaf562",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "seaborn",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\seaborn",
+    "sha256": "b03265ec902bef1a56a1564cfb021a22d90c01e85b1699ca66a727d903741077",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "shap",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\shap",
+    "sha256": "d51c398d3503c62c5b1b4ae85c04279c94b563fe0249f0d3d9392d83a5b99c40",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "simpy",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\simpy",
+    "sha256": "ed6eb367a1927e12756807f9fb62b66f61febaa6a5716ac4e04fb6cc6863d2c7",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "statistical-analysis",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\statistical-analysis",
+    "sha256": "c5db9b7dd0735ef56354cecc3f23469bdac7395e9416497ed767ce5643a6fdc8",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "sympy",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\sympy",
+    "sha256": "74540d16a2c4e920a62685635822aeaa9eb0df4b6ecee8e96df9f65e590d8b8e",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "timesfm-forecasting",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\timesfm-forecasting",
+    "sha256": "f1858b579d1abb88b984ed4e8d536eae497024f090595f079a5bd54ad8c5a7d3",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "torch-geometric",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\torch-geometric",
+    "sha256": "0d87a75e7547dce97904d6b6b92b0729054e2031096cb38c3c187614e46af1b1",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "transformers",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\transformers",
+    "sha256": "111cc21b9aa58f2c99cdef743d33d1a7e7d5bea61468f95d7bd8c1dfe11376c3",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  },
+  {
+    "name": "venue-templates",
+    "source": "C:\\Users\\Nassrin Sharifi\\.agents\\skills\\venue-templates",
+    "sha256": "913a9211e07ea13ae585943516e4d10be23ccb14bab02a9bec2b28f8ae3de50f",
+    "status": "existing shared skill; junction planned in .codex/skills"
+  }
+]

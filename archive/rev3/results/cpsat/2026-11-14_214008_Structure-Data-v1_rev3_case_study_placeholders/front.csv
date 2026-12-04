@@ -1,0 +1,3 @@
+point,cost,makespan_days,cost_lower_bound,certified,violations
+min_makespan,2764225574.104,75,2722755698.966,False,0
+min_cost,2728640274.685,76,2722755698.966,False,0
