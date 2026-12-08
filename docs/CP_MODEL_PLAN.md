@@ -1,8 +1,7 @@
 # Agreed CP-SAT modeling plan
 
-Date: 2026-12-04. Status: planning decisions accepted by the user;
-mathematical review draft written in `formulation/main.tex`. Implementation
-remains gated on the user's formulation review.
+Updated: 2026-12-05. The annotated mathematical review is incorporated in
+`formulation/main.tex`. Implementation awaits review of the revision.
 
 ## Purpose and scope
 
@@ -16,18 +15,19 @@ constraints. Arithmetic lower bounds remain useful benchmarks.
 ## Physical flow and reusable inputs
 
 Plate cutting -> factory welding -> storage/transport -> site assembly.
-Support factory -> external warehouse -> site, and optional factory -> site
-after an exogenous site-handover date. Warehouse use is fully optional; impose
+Support factory -> external warehouse -> site and optional direct factory
+-> site. The site start day is the day of the first delivery to the site.
+Warehouse use is fully optional; impose
 no artificial minimum routing share. Distinguish passing through a location
 from overnight storage. Model factory, warehouse, and site storage capacities
 and holding costs separately. Preserve transport costs, lead times, and
 bounded transport resources, with their exact representation to be reviewed.
 
-Input data must define arbitrary module instances, plate-type quantities,
-module volumes, levels, slice membership, and generic assembly predecessors.
-Do not assume four plates per module, identical slices, two slices, fixed
-demand, or a fixed number of plate types. Historical spreadsheets and loaders
-retain their old schema and do not satisfy this generality automatically.
+Input data must define the number of identical slices, the common ordered
+levels and module layout, plate-type quantities, and module volumes. Every
+copy of the layout has distinct installation instances. Plate quantities,
+the number of slices, demand, and the number of plate types depend on the
+input. Historical spreadsheets and loaders retain their old schema.
 
 ## Accepted timing decisions
 
@@ -85,7 +85,8 @@ justify early production, but some solutions may legitimately bypass it.
 - Parallel: allow overlapping slices, retaining level precedence within each.
 - Both policies share the same crane and assembler pools; parallel mode
   does not create additional resources.
-- Slice order and predecessor relations come from input data.
+- The input supplies the slice order for sequential mode. Precedence links
+  follow that order and the common order of levels.
 
 ## Proposed solution and verification plan
 
@@ -113,62 +114,108 @@ earlier completion. More constraints do not guarantee a nontrivial frontier.
   and maximum total volume of each trip. The user rejected the proposed
   single-module trip interpretation; consolidation is required.
 
-## Representation in the mathematical review draft
+## Decisions from the annotated review (2026-12-05)
 
-Daily optional intervals use integer-minute endpoints. A bounded integer
-crew multiplied by interval duration gives exact person-minute effort.
-Variable-demand Cumulative constraints enforce shared labour feasibility
-throughout each day; crane copies of assembly intervals enforce eligibility,
-calendars and non-overlap. Cutting uses individual input-required pieces and
-a line sequence including its initial setup, with setup state retained over
-idle days. Consolidated route-pure trips explicitly assign whole modules to
-bounded physical vehicles, with minimum/maximum loads and return occupancy.
-Storage intervals enforce all-time capacities; midnight indicators determine
-holding charges. These are specified constructions, not implemented features.
+- Define the bill of materials, volumes, effort and useful crew limits by
+  type. Distinguish material differences in the type data. Weld and assemble
+  installation instances where concurrent work and precedence depend on
+  them. Equal types are interchangeable in stock and transport.
+- All lines can cut every type. Use one cut duration, one changeover time
+  and one setup time for an unprepared line. The setting carries through
+  idle time. Ordered cutting positions supersede piece-to-module matching
+  and the pairwise cutting sequence.
+- Use identical trucks with common minimum and maximum loads, and a
+  dedicated pool per route. A trip occupies a truck from loading through
+  empty return to its route origin. This supersedes the physical-vehicle,
+  depot positioning and eligibility scheme.
+- Site start is the day of the first delivery, timed at unloading
+  completion. The user confirmed that there is no fixed handover time.
+  This supersedes the earlier assumed access and direct-departure gates.
+- Use aggregate stock by type and occupied volume by location, with
+  all-time capacity and midnight holding. This supersedes per-object
+  storage records. Keep minimum trip loads strict.
+- Use level boundaries for precedence, plus any explicit module
+  dependencies in the input. Contract, per-lift volume and calendar
+  determine crane assignment. The separate eligibility flag is removed.
 
-## Provisional assumptions requiring formulation review
+## Operating assumptions in the revision
 
-The draft makes the following choices explicit rather than treating them
-as accepted engineering requirements:
+- Withdraw a full plate kit at first welding start. Factory plates and full
+  module footprints share capacity, including work in progress. Supported
+  unfinished modules occupy site space. A suitable crane can change on a
+  later active day.
+- Setup and the cut it precedes fit in the same day. Each line has an input
+  initial setting. Raw stock is available. Nesting, scrap, rework, separate
+  workstations and handling resources are outside the formulation.
+- Load only after the entire load is ready. Preserve the origin's occupied
+  space until departure. A truck serves one route on each trip. Stores
+  start empty.
+- Finish each level before its successor in that slice.
+  Sequential mode also finishes the preceding slice first.
 
-- Full plate kits are consumed at first welding start. Factory plates and
-  module footprints share a capacity; full module footprints include welding
-  work in progress and supported unfinished assembly at the site.
-- Each daily assembly segment uses one eligible crane, with possible
-  reassignment on a later active day and no reservation overnight.
-- Setup plus a single piece's cutting is one uninterrupted within-day block.
-  Setup cannot be prepared in advance on a separate day.
-- Each consolidated trip serves one route and returns to its vehicle's
-  specified depot. Positioning, loading, delivery/unloading and return are
-  explicit input durations; cargo must be ready before loading. Eligibility
-  can represent shared or separate fleets. Minimum loads are strict unless
-  a later reviewed exception is added.
-- All lower installation levels in a slice finish before a higher level
-  starts. Generic predecessor edges may add restrictions. Review whether
-  local support predecessors should replace this strong level policy.
-- Raw steel is available, without separate nesting, scrap, rework,
-  workstation, loading-dock or handling-crew constraints.
+## Work after formulation review
 
-No new engineering values are approved by these provisional choices.
+Supply the real project origin, resource calendars and overtime,
+route capacities and lead times, initial line settings, exact units, and
+engineering data for productivity, volumes, crew limits, capacity and costs.
+Check small schedules for same-day transfer, overnight continuation and crane
+release, setup carryover, warehouse bypass and forwarding, strict trip loads,
+and within-day stock peaks. Measure runtime before claiming a speed gain.
 
-## Technical details and input data still to review
+The revised specification is in `formulation/main.tex` and `formulation/main.pdf`.
+The original markup is preserved in `formulation/main-annotated.pdf`.
+The [formulation review log](FORMULATION_REVIEW_LOG.md) records the changes
+applied after the latest review.
 
-These are specification tasks, not unanswered approvals:
-- Review the provisional physical assumptions listed above; daily segment,
-  payroll, all-time capacity and consolidated-trip choices are now resolved.
-- Supply initial cutting setup states, resource calendars, bounded overtime,
-  and the fixed paid-project time origin/site handover in real calendar terms.
-- Supply vehicle depots, trip calendars, fleet eligibility, positioning,
-  loading, delivery/unloading and return times, plus minimum-load policy.
-- Numeric effort/volume classes, crew limits, crane capacities, and all costs.
-  Historical case-study parameters remain placeholders.
-- Integer units and rounding that preserve feasibility without excessive scale.
+## Decisions from the formulation walkthrough (2026-12-08)
 
-## Next deliverable and implementation boundary
+These decisions supersede the earlier full-segment crane occupancy,
+initial line setting inputs, strict minimum truckload, route calendar,
+origin volume release at departure, and module-specific precedence.
 
-The reviewable mathematical formulation is now in `formulation/main.tex`
-and its compiled `main.pdf`: assumptions, units, arbitrary sets, bounded
-variables, both objectives, and twenty constraint groups with CP-SAT
-representations. Obtain the user's review before implementing the revised
-model. No optimization model/solver code or optimization runs are authorized
-at this phase. Document compilation and visual inspection are permitted.
+- Inspect module volumes and installation levels before selecting volume
+  bands and calibrating times. Use level-by-volume matrices for crane
+  placement minutes and total assembly effort. Use volume bands for
+  welding effort and volume band and operation for useful crew limits.
+- Some levels need no crane. When required, one crane places a module at
+  the start of its first assembly segment. The same assembly crew performs
+  placement and the remaining work that day. Count its effort once. The
+  crane is released after placement.
+- Daily shifts repeat, with a common cutting-line window and a daily
+  temporary staffing cap constant across days for each operation. Each
+  cutting line starts unprepared and carries its setting through idle time.
+- Precompute trip loading-start domains so factory loading fits the regular
+  cutting-line shift and site unloading fits the regular assembly shift.
+  The warehouse is open at all hours and travel and empty return have no
+  shift restriction. Charge each trip, require a nonempty load, and apply
+  only the maximum cargo volume. Release origin storage at loading start.
+- Use one ordered level set shared by all identical slices. Each slice
+  repeats the same arrangement and counts of module types at each level.
+  Track level finish boundaries per slice. Sequential mode links the last
+  level of a slice to the first level of the next slice. Omit individual
+  module-to-module precedence.
+
+## Implementation decisions (2026-12-08)
+
+- Use the existing raw Excel workbooks for the structural data and separate
+  fillable Excel files for production and assembly, and for transport and
+  storage. Validate and normalize all inputs before building CP-SAT.
+- Start with `dummy_scale_M2_P4_L2.xlsx` and synthetic parameters. Run cost
+  minimization and completion-time minimization independently on the same
+  data. The earlier proposed deadline sweep is deferred.
+- Set the objective, slice policy and solver controls in the notebook.
+  Save each run in a new folder with inputs, notebook snapshot, raw solver
+  log, progress CSV, schedule tables, independent checks and plots.
+- Establish an unhinted baseline. Revalidate any future bounds or hints
+  against the reviewed assumptions before using them on the case study.
+
+- For the real-structure test with synthetic inputs, use sequential slices,
+  require placement on levels 3–11, and allow either transport path. Test
+  storage capacities are 5, 20, and 10 m³ at the factory, warehouse, and
+  site respectively. Warehouse holding costs are below both alternatives.
+- Test the full structure using a restricted candidate set with fixed
+  cut times, cargo membership, and one day per slice-level. Matched kit
+  and cargo intervals enforce the reviewed minute-level inventory
+  semantics for this candidate set. A feasibility-checked starting schedule
+  is supplied on retries. Record the scope so the resulting solver bounds
+  cannot be mistaken for bounds on the unrestricted formulation.

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-08_231431_877661_dummy_scale_M2_P4_L2_makespan",
+  "started_at": "2026-12-08T23:14:31.877661+03:30",
+  "status": "FEASIBLE",
+  "pipeline_status": "COMPLETE",
+  "settings": {
+    "structure": "data\\raw\\dummy_scale_M2_P4_L2.xlsx",
+    "production": "data\\parameters\\verification\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\verification\\transport_storage.xlsx",
+    "notebook": "notebooks\\01_model_verification.ipynb",
+    "results": "results",
+    "policy": "parallel",
+    "objective": "makespan",
+    "time_limit_s": 45,
+    "relative_gap": 0.0,
+    "absolute_gap": 0.0,
+    "workers": 8,
+    "seed": 0,
+    "console_log": false
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\01_model_verification.ipynb",
+      "snapshot": "notebook/01_model_verification.ipynb",
+      "sha256": "aa1dead1ec181b069110296fe858d0cf5521c5f0a8335e7cb427e554c8e2545b"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\dummy_scale_M2_P4_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M2_P4_L2.xlsx",
+      "sha256": "e207f9767c1f200ba992202e360903e97eed5b0901acdbc16235a8e2e2e71155"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "8c2318e1a8b7713564486a622830ea96acb4cea7cc3e537940af69b471fc0e79"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "files": [
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_assembly.xlsx",
+    "inputs/structure/dummy_scale_M2_P4_L2.xlsx",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "notebook/01_model_verification.ipynb",
+    "plots/costs.png",
+    "plots/inventory.png",
+    "plots/resources.png",
+    "plots/schedule.png",
+    "summary.json",
+    "tables/cargo.csv",
+    "tables/costs.csv",
+    "tables/crane_contracts.csv",
+    "tables/cuts.csv",
+    "tables/inventory_events.csv",
+    "tables/inventory_profile.csv",
+    "tables/midnight_stock.csv",
+    "tables/modules.csv",
+    "tables/placements.csv",
+    "tables/resource_profile.csv",
+    "tables/staff.csv",
+    "tables/trips.csv",
+    "tables/work.csv",
+    "verification.json"
+  ],
+  "build_time_s": 0.022736799999620416,
+  "model_variables": 666,
+  "model_constraints": 1143,
+  "ortools_parameters": "random_seed: 0\nmax_time_in_seconds: 45\nlog_search_progress: true\nnum_search_workers: 8\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false",
+  "solve_time_s": 45.213576200000006,
+  "best_bound": 547.0,
+  "has_solution": true,
+  "objective_value": 553,
+  "absolute_gap": 6.0,
+  "relative_gap": 0.0108499095840868,
+  "exact_optimum_proven": false,
+  "completion_min": 553,
+  "total_cost_cu": 163000000000,
+  "first_site_delivery_min": 518,
+  "site_start_day": 0,
+  "schedule_verified": true,
+  "total_cost_currency": "163.000000000",
+  "total_time_s": 46.259327299998404
+}

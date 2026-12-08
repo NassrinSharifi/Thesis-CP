@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-08_234657_646680_Structure-Data-v1_makespan",
+  "started_at": "2026-12-08T23:46:57.646680+03:30",
+  "status": "FEASIBLE",
+  "pipeline_status": "COMPLETE",
+  "search_scope": "restricted_case_test",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\transport_storage.xlsx",
+    "notebook": "notebooks\\02_case_study_test.ipynb",
+    "results": "results",
+    "policy": "sequential",
+    "objective": "makespan",
+    "time_limit_s": 90.0,
+    "relative_gap": 0.0,
+    "absolute_gap": 0.0,
+    "workers": 4,
+    "seed": 0,
+    "console_log": false,
+    "case_test": true,
+    "currency": "Toman"
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\02_case_study_test.ipynb",
+      "snapshot": "notebook/02_case_study_test.ipynb",
+      "sha256": "fc568622edb0980d59d9bf9f7205e1e9bbb74835158a9aa3646aeb4fe73e2439"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs/structure/Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "files": [
+    "inputs/case_test_plan.json",
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_assembly.xlsx",
+    "inputs/structure/Structure-Data-v1.xlsx",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "logs/start_hint.log",
+    "notebook/02_case_study_test.ipynb",
+    "plots/costs.png",
+    "plots/inventory.png",
+    "plots/resources.png",
+    "plots/schedule.png",
+    "summary.json",
+    "tables/cargo.csv",
+    "tables/costs.csv",
+    "tables/crane_contracts.csv",
+    "tables/cuts.csv",
+    "tables/inventory_events.csv",
+    "tables/inventory_profile.csv",
+    "tables/midnight_stock.csv",
+    "tables/modules.csv",
+    "tables/placements.csv",
+    "tables/resource_profile.csv",
+    "tables/staff.csv",
+    "tables/trips.csv",
+    "tables/work.csv",
+    "verification.json"
+  ],
+  "search_restrictions": [
+    "One slice-level is assigned to each active day.",
+    "Cut assignments, cut times and consolidated cargo are fixed.",
+    "Each bundle is delivered and assembled on its assigned day.",
+    "Bounds apply only within this candidate set."
+  ],
+  "test_days": 24,
+  "build_time_s": 0.6220995000003313,
+  "model_variables": 21138,
+  "model_constraints": 35575,
+  "case_test_hint_status": "OPTIMAL",
+  "ortools_parameters": "random_seed: 0\nmax_time_in_seconds: 90\nlog_search_progress: true\nnum_search_workers: 4\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false",
+  "solve_time_s": 90.1776705,
+  "best_bound": 33911.0,
+  "has_solution": true,
+  "objective_value": 33932,
+  "absolute_gap": 21.0,
+  "relative_gap": 0.0006188848284804904,
+  "exact_optimum_proven": false,
+  "completion_min": 33932,
+  "total_cost_cu": 3136790000000000,
+  "first_site_delivery_min": 632,
+  "site_start_day": 0,
+  "schedule_verified": true,
+  "total_cost_currency": "3136790000.000000",
+  "total_time_s": 98.61843050000061
+}

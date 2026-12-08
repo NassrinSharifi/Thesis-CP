@@ -1,0 +1,38 @@
+Loading workbook snapshots
+Loaded 4 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0xfce3e9971017ce42)
+#Variables: 666 (#bools: 23 #ints: 45 in objective) (466 primary variables)
+  - 334 Booleans in [0,1]
+  - 16 in [0][2,4]
+  - 8 in [0][480,660]
+  - 22 in [0,2]
+  - 32 in [0,4]
+  - 24 in [0,12]
+  - 109 in [0,1440]
+  - 12 in [0,1450]
+  - 52 in [0,2040]
+  - 3 in [0,2000000000]
+  - 1 in [1,1440]
+  - 4 in [471,588][1440]
+  - 4 in [480,587][1440]
+  - 4 in [480,597][1440]
+  - 32 in [480,660]
+  - 8 in [480,660][1440]
+  - 1 constants in {1} 
+#kBoolAnd: 155 (#enforced: 155) (#literals: 310)
+#kCumulative: 5 (#intervals: 20, #optional: 20, #variable_sizes: 8, #variable_demands: 8)
+#kIntProd: 16
+#kInterval: 22 (#enforced: 22)
+#kLinMax: 72 (#expressions: 134)
+#kLinear1: 525 (#enforced: 514 #multi: 181)
+#kLinear2: 188 (#enforced: 133) (#complex_domain: 15)
+#kLinear3: 104
+#kLinearN: 41 (#enforced: 2) (#terms: 403)
+#kNoOverlap: 1 (#intervals: 2, #optional: 2)
+#kReservoir: 13
+#kTable: 1
+Solving objective cost
+Solver status: OPTIMAL
+Independently replaying schedule
+Run finished

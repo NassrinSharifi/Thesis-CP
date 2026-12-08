@@ -8,6 +8,7 @@ __pycache__/
 .claude/settings.local.json
 *.aux
 *.log
+!results/**/logs/*.log
 *.out
 *.toc
 *.fdb_latexmk
