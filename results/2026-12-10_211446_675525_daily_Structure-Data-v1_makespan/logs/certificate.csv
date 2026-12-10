@@ -1,0 +1,2 @@
+elapsed_seconds,phase,event,global_lb,verified_ub,gap
+1.1486670000012964,analytic,bound,8000,,

@@ -56,6 +56,7 @@ class RunSettings:
     assembly_relaxation: bool = False
     neighborhood_levels: int = 0
     neighborhood_lookback_days: int = 1
+    finish_limit: int | None = None
 
 
 class _Progress(cp.CpSolverSolutionCallback):
@@ -131,6 +132,8 @@ def run(settings: RunSettings, root: Path = Path(".")) -> Path:
             if settings.assembly_relaxation and (settings.case_test or
                                                  settings.objective != "makespan"):
                 raise ValueError("Assembly relaxation requires a standalone makespan solve")
+            if settings.assembly_relaxation and settings.finish_limit is not None:
+                raise ValueError("The project completion deadline applies to full schedules")
             if (settings.neighborhood_levels < 0 or settings.neighborhood_lookback_days < 0
                     or settings.neighborhood_levels and (
                         settings.case_test or settings.assembly_relaxation
@@ -185,7 +188,8 @@ def run(settings: RunSettings, root: Path = Path(".")) -> Path:
                 built = build_assembly_relaxation(instance, seed_cap)
                 summary["verified_assembly_seed_cap_min"] = seed_cap
             else:
-                built = build_model(instance, settings.objective, candidate)
+                built = build_model(instance, settings.objective, candidate,
+                                    finish_limit=settings.finish_limit)
             summary["build_time_s"] = perf_counter() - build_clock
             summary["model_variables"] = len(built.model.proto.variables)
             summary["model_constraints"] = len(built.model.proto.constraints)

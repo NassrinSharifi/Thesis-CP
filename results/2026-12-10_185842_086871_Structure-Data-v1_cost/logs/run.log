@@ -1,0 +1,25 @@
+Loading workbook snapshots
+Loaded 432 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0xa8d4ac266f31e1f3)
+#Variables: 351'927 (#bools: 3'721 #ints: 22'283 in objective) (263'224 primary variables)
+  - 70'097 Booleans in [0,1]
+  - 372 different domains in [0,960000000000] with a largest complexity of 25.
+#kBoolAnd: 3'237 (#enforced: 3'237) (#literals: 6'474)
+#kCumulative: 54 (#intervals: 22'398, #optional: 19'806, #variable_sizes: 21'102, #variable_demands: 18078)
+#kElement: 1'020
+#kExactlyOne: 756 (#literals: 9'180)
+#kIntDiv: 4'644
+#kIntProd: 36'156
+#kInterval: 23'046 (#enforced: 20'454)
+#kLinMax: 46'981 (#expressions: 127'890)
+#kLinear1: 59'803 (#enforced: 59'801 #multi: 3'454)
+#kLinear2: 295'667 (#enforced: 214'301 #multi: 2'586) (#complex_domain: 1'727)
+#kLinear3: 16'029 (#enforced: 9'933 #multi: 1'293)
+#kLinearN: 4'802 (#enforced: 3'454) (#terms: 89'311)
+#kNoOverlap: 2 (#intervals: 648, #optional: 648)
+Completing saved warm start from results\2026-12-10_185445_483217_priority_packing\case_study
+Saved warm start verified: {'status': 'OPTIMAL', 'solve_time_s': 8.1968473, 'hinted_variables': 351927, 'cost_cu': 2010190000000000, 'completion_min': 16802, 'verified': True}
+Solving objective cost
+Solver status: UNKNOWN
+Run finished

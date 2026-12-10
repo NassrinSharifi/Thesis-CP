@@ -1,0 +1,368 @@
+{
+  "completion_min": 541,
+  "relaxed_cost_cu": 88000000000,
+  "decisions": [
+    {
+      "key": [
+        "finish"
+      ],
+      "value": 541
+    },
+    {
+      "key": [
+        "level_start",
+        1,
+        0
+      ],
+      "value": 32
+    },
+    {
+      "key": [
+        "level_end",
+        1,
+        0
+      ],
+      "value": 38
+    },
+    {
+      "key": [
+        "level_start",
+        1,
+        1
+      ],
+      "value": 38
+    },
+    {
+      "key": [
+        "level_end",
+        1,
+        1
+      ],
+      "value": 44
+    },
+    {
+      "key": [
+        "level_start",
+        2,
+        0
+      ],
+      "value": 45
+    },
+    {
+      "key": [
+        "level_end",
+        2,
+        0
+      ],
+      "value": 51
+    },
+    {
+      "key": [
+        "level_start",
+        2,
+        1
+      ],
+      "value": 53
+    },
+    {
+      "key": [
+        "level_end",
+        2,
+        1
+      ],
+      "value": 61
+    },
+    {
+      "key": [
+        "contract",
+        "C1"
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "start",
+        "weld",
+        "M0",
+        0
+      ],
+      "value": 2
+    },
+    {
+      "key": [
+        "end",
+        "weld",
+        "M0",
+        0
+      ],
+      "value": 2
+    },
+    {
+      "key": [
+        "effort",
+        "weld",
+        "M0",
+        0
+      ],
+      "value": 24
+    },
+    {
+      "key": [
+        "start",
+        "assembly",
+        1,
+        0,
+        "M0",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "end",
+        "assembly",
+        1,
+        0,
+        "M0",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "effort",
+        "assembly",
+        1,
+        0,
+        "M0",
+        0
+      ],
+      "value": 12
+    },
+    {
+      "key": [
+        "start",
+        "assembly",
+        2,
+        0,
+        "M0",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "end",
+        "assembly",
+        2,
+        0,
+        "M0",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "effort",
+        "assembly",
+        2,
+        0,
+        "M0",
+        0
+      ],
+      "value": 12
+    },
+    {
+      "key": [
+        "start",
+        "weld",
+        "M1",
+        0
+      ],
+      "value": 2
+    },
+    {
+      "key": [
+        "end",
+        "weld",
+        "M1",
+        0
+      ],
+      "value": 2
+    },
+    {
+      "key": [
+        "effort",
+        "weld",
+        "M1",
+        0
+      ],
+      "value": 24
+    },
+    {
+      "key": [
+        "start",
+        "assembly",
+        1,
+        1,
+        "M1",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "end",
+        "assembly",
+        1,
+        1,
+        "M1",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "effort",
+        "assembly",
+        1,
+        1,
+        "M1",
+        0
+      ],
+      "value": 12
+    },
+    {
+      "key": [
+        "placement",
+        "C1",
+        "assembly",
+        1,
+        1,
+        "M1",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "start",
+        "assembly",
+        2,
+        1,
+        "M1",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "end",
+        "assembly",
+        2,
+        1,
+        "M1",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "effort",
+        "assembly",
+        2,
+        1,
+        "M1",
+        0
+      ],
+      "value": 12
+    },
+    {
+      "key": [
+        "placement",
+        "C1",
+        "assembly",
+        2,
+        1,
+        "M1",
+        0
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "core",
+        "weld"
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "core",
+        "assembly"
+      ],
+      "value": 1
+    },
+    {
+      "key": [
+        "cut",
+        "P-0",
+        0
+      ],
+      "value": 4
+    },
+    {
+      "key": [
+        "cut",
+        "P-1",
+        0
+      ],
+      "value": 4
+    },
+    {
+      "key": [
+        "cut",
+        "P-2",
+        0
+      ],
+      "value": 4
+    },
+    {
+      "key": [
+        "cut",
+        "P-3",
+        0
+      ],
+      "value": 4
+    },
+    {
+      "key": [
+        "trips",
+        "FS",
+        0,
+        0
+      ],
+      "value": 2
+    },
+    {
+      "key": [
+        "cargo",
+        "FS",
+        0,
+        0,
+        "M0"
+      ],
+      "value": 2
+    },
+    {
+      "key": [
+        "cargo",
+        "FS",
+        0,
+        0,
+        "M1"
+      ],
+      "value": 2
+    }
+  ]
+}

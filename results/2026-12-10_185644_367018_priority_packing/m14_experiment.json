@@ -1,0 +1,27 @@
+{
+  "status": "VERIFIED",
+  "schedule_verified": true,
+  "scope": "day-by-day fixed cuts and cargo",
+  "completion_min": 1030,
+  "first_site_delivery_min": 691,
+  "total_cost_cu": 249334000000000,
+  "days": 1,
+  "attempts": [
+    {
+      "day": 0,
+      "first_group": 0,
+      "group_count": 10,
+      "max_modules_per_load": 4,
+      "status": "OPTIMAL",
+      "wall_time_s": 0.8554905,
+      "model_variables": 1109,
+      "model_constraints": 1665,
+      "completion_min": 1030
+    }
+  ],
+  "workers": 2,
+  "seed": 0,
+  "subproblem_limit_s": 2.0,
+  "ortools": "9.15.6755",
+  "errors": []
+}

@@ -3,7 +3,12 @@
 Standalone CP-SAT project for prefabricated steel gridshell production,
 transportation, storage, and construction scheduling.
 
-Status (2026-12-09): `formulation/main.tex` and its compiled
+The [December 10 research plan](docs/CP_MODEL_PLAN.md) guides scalability
+and cost–time experiments. The [deadline results](docs/PROJECT_STATUS.md)
+include a replay-verified one-day schedule for the 28-installation diagnostic
+and a 12-day schedule for the 432-module case with synthetic operating inputs.
+
+In the December 9 baseline, `formulation/main.tex` and its compiled
 `formulation/main.pdf` describe the compact CP-SAT implementation.
 The formulation uses an exact-demand cutting sequence, trip manifests,
 pointwise storage intervals, and direct midnight holding charges. The
@@ -91,20 +96,22 @@ relative target and zero absolute gap tolerance. Run one objective at a time.
 The notebook selects a verified schedule for each objective. A separate
 one-worker CP-SAT pass fixes its decisions and completes the hint. The
 optimization pass then searches the full model with those values as a hint.
-The cost cell uses the improved local incumbent when its saved
-verification is available, and uses the cost pilot's probing level of zero.
-The makespan cell uses OR-Tools' default probing.
-The full build has 345,555 variables, 477,437 constraints and 18,366
-candidate work segments before presolve on this instance. The optimization
-timer includes internal CP-SAT presolve.
+The notebook uses the verified 12-day makespan seed and the cheaper
+verified 17-day cost seed when available. It caps makespan at the verified
+completion minute and leaves cost uncapped by default.
+Set `finish_limits['cost']` in project minutes to run cost under a deadline
+and select a warm start that meets it. The capped December 10 makespan
+pilot built 252,063 variables and 366,005 constraints. The optimization timer
+includes internal CP-SAT presolve.
 The summary records model construction, warm-start completion, search start,
 and the first incumbent separately.
 The tqdm display uses elapsed solver time and reports the incumbent, best
 bound, and gap as they change. The summary distinguishes the gap target
 from an exact optimum proof.
 
-The exact model includes shift workload inequalities and calendar-aware
-makespan and unavoidable-cost lower bounds derived from the input.
+The exact model includes shift workload inequalities, full-kit and
+installation-prefix release bounds, and unavoidable-cost floors derived
+from the input.
 Before creating work segments, it intersects each day with implied releases
 and deadlines from the cut, shipment and installation calendars.
 
@@ -122,6 +129,36 @@ upstream activities while keeping the full physical model and the seed's
 cut order, routes, manifests, core staffing and crane contracts.
 The result summary compares a fully verified schedule with the seed.
 Solver bounds apply only to that neighborhood.
+
+Use `notebooks/06_priority_packing.ipynb` to reproduce the one-day and
+12-day construction experiments. The notebook solves fixed cut and cargo
+subproblems by installation order, carries setup settings forward, and
+checks the assembled timetable with the full independent verifier.
+
+Use `notebooks/07_daily_benchmark.ipynb` with the `MS_Thesis` kernel to
+launch the 432-module daily planning benchmark. Run the setup cell,
+then `makespan = benchmark("makespan")` or `cost = benchmark("cost")`.
+The defaults use four workers, seed 0 and an experimental 0.1% global
+gap target (`gap_target=0.001`). Per-call solver limits are 60 seconds
+for planning, 60 for strict reconstruction, 120 for repair, and 1,200
+for daily certification. A different final daily plan can add one more
+60-second reconstruction call. Build and replay add wall time.
+
+With a verified seed, the repair phase runs first. It keeps seed cuts,
+truck timings and manifests and reopens welding, assembly, staffing and
+crane decisions. Its best replayed witness is available as a hint for
+the daily master. Without a verified seed, repair can widen the windows
+around the daily plan after the strict reconstruction attempt.
+
+Each run creates `results/*_daily_Structure-Data-v1_{objective}/`.
+Check `summary.json` for the global lower bound, independently verified
+upper bound, time to first verification and time to the target gap.
+`first_improvement_seconds` records the first verified improvement of
+the selected objective after the initial witness.
+`logs/certificate.csv` records the gap history and `plans/` contains
+daily candidates and the verified minute schedule. For cost under a
+deadline, set `finish_limit` and pick a seed schedule that meets it.
+The default cost minimization covers the full workbook horizon.
 
 The full build uses one cutting slot per required plate, groups route
 manifests into trips, and checks occupied volume with intervals. A compact

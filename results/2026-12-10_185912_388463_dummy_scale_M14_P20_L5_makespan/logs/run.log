@@ -1,0 +1,121 @@
+Loading workbook snapshots
+Loaded 28 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0xef989d070c418d0e)
+#Variables: 6'188 (#ints: 1 in objective) (4'937 primary variables)
+  - 1'126 Booleans in [0,1]
+  - 2 in [0][509,647]
+  - 1 in [0][509,655]
+  - 3 in [0][509,675]
+  - 3 in [0][509,704]
+  - 1 in [0][509,734]
+  - 2 in [0][509,742]
+  - 2 in [0][509,773]
+  - 2 in [0][509,813]
+  - 1 in [0][509,821]
+  - 3 in [0][509,841]
+  - 3 in [0][509,870]
+  - 1 in [0][509,900]
+  - 2 in [0][509,908]
+  - 2 in [0][509,909]
+  - 1 in [0][576,726]
+  - 2 in [0][584,726]
+  - 3 in [0][622,755]
+  - 3 in [0][661,785]
+  - 3 in [0][691,824]
+  - 2 in [0][730,864]
+  - 3 in [0][770,892]
+  - 3 in [0][798,921]
+  - 3 in [0][827,951]
+  - 3 in [0][857,990]
+  - 2 in [0][896,1030]
+  - 112 in [0,2]
+  - 56 in [0,3]
+  - 18 in [0,6]
+  - 24 in [0,8]
+  - 4 in [0,12]
+  - 2 in [0,18]
+  - 112 in [0,19]
+  - 168 in [0,28]
+  - 8 in [0,48]
+  - 340 in [0,60]
+  - 4 in [0,62]
+  - 80 in [0,72]
+  - 8 in [0,84]
+  - 8 in [0,86]
+  - 12 in [0,87]
+  - 12 in [0,89]
+  - 12 in [0,90]
+  - 12 in [0,92]
+  - 8 in [0,93]
+  - 8 in [0,95]
+  - 24 in [0,96]
+  - 224 in [0,111]
+  - 4 in [0,117]
+  - 4 in [0,119]
+  - 8 in [0,120]
+  - 8 in [0,122]
+  - 280 in [0,1439]
+  - 878 in [0,1440]
+  - 8 in [0,1446]
+  - 12 in [0,1448]
+  - 28 in [0,1458]
+  - 28 in [0,1462]
+  - 28 in [0,1480]
+  - 768 in [0,41788]
+  - 852 in [0,1300000000]
+  - 1 in [0,10000000000]
+  - 85 in [0,20000000000]
+  - 1 in [0,40000000000]
+  - 28 in [1,3]
+  - 1 in [1,1030]
+  - 112 in [3,15]
+  - 56 in [454,926][1440]
+  - 56 in [480,909][1440]
+  - 56 in [480,952][1440]
+  - 2 in [508,646][1440]
+  - 1 in [508,654][1440]
+  - 3 in [508,674][1440]
+  - 3 in [508,703][1440]
+  - 1 in [508,733][1440]
+  - 2 in [508,741][1440]
+  - 2 in [508,772][1440]
+  - 2 in [508,812][1440]
+  - 1 in [508,820][1440]
+  - 3 in [508,840][1440]
+  - 3 in [508,869][1440]
+  - 1 in [508,899][1440]
+  - 2 in [508,907][1440]
+  - 2 in [508,908][1440]
+  - 1 in [575,725][1440]
+  - 2 in [583,725][1440]
+  - 3 in [621,754][1440]
+  - 3 in [660,784][1440]
+  - 3 in [690,823][1440]
+  - 2 in [729,863][1440]
+  - 3 in [769,891][1440]
+  - 3 in [797,920][1440]
+  - 3 in [826,950][1440]
+  - 3 in [856,989][1440]
+  - 2 in [895,1029][1440]
+  - 392 constants in {0} 
+#kBoolAnd: 185 (#enforced: 185) (#literals: 370)
+#kCumulative: 8 (#intervals: 336, #optional: 168, #variable_sizes: 252, #variable_demands: 56)
+#kElement: 224
+#kExactlyOne: 38 (#literals: 48)
+#kIntDiv: 280
+#kIntProd: 112
+#kInterval: 356 (#enforced: 188)
+#kInverse: 1
+#kLinMax: 781 (#expressions: 1'526)
+#kLinear1: 1'571 (#enforced: 1'503 #multi: 222)
+#kLinear2: 4'964 (#enforced: 4'127 #multi: 162) (#complex_domain: 111)
+#kLinear3: 811 (#enforced: 417 #multi: 81)
+#kLinearN: 228 (#enforced: 222) (#terms: 1'757)
+#kNoOverlap: 2 (#intervals: 20, #optional: 20)
+Completing saved warm start from results\2026-12-10_184942_190446_M14_day_one_priority\full_model_seed
+Saved warm start verified: {'status': 'OPTIMAL', 'solve_time_s': 0.14919400000000002, 'hinted_variables': 6188, 'cost_cu': 243049000000000, 'completion_min': 1030, 'verified': True}
+Solving objective makespan
+Solver status: FEASIBLE
+Independently replaying schedule
+Run finished

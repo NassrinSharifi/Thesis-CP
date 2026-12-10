@@ -1,0 +1,26 @@
+Loading workbook snapshots
+Loaded 28 module instances
+Restricted case test over 10 planned days
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0xaec67c6ec237677c)
+#Variables: 1'347 (#bools: 60 #ints: 174 in objective) (730 primary variables)
+  - 178 Booleans in [0,1]
+  - 111 different domains in [0,34600] with a largest complexity of 2.
+  - 76 constants in {480,495,498,508,511,521,524,5 ... 12013,12026,12039,12052,13440,13453,13466,13479} 
+#kBoolAnd: 20 (#enforced: 20) (#literals: 40)
+#kCumulative: 53 (#intervals: 264, #optional: 96, #variable_sizes: 234, #variable_demands: 56)
+#kExactlyOne: 38 (#literals: 48)
+#kIntProd: 112
+#kInterval: 284 (#enforced: 116)
+#kLinMax: 283 (#expressions: 510)
+#kLinear1: 527 (#enforced: 376)
+#kLinear2: 584 (#enforced: 276)
+#kLinear3: 112
+#kLinearN: 17 (#terms: 298)
+#kNoOverlap: 2 (#intervals: 20, #optional: 20)
+Checking the constructive starting schedule
+Starting schedule status: OPTIMAL
+Solving objective cost
+Solver status: FEASIBLE
+Independently replaying schedule
+Run finished

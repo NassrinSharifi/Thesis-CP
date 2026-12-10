@@ -1,0 +1,647 @@
+{
+  "origin": "2026-12-08",
+  "days": 24,
+  "volume_quantum_mm3": "0.5",
+  "currency_quantum": "0.000001",
+  "policy": "sequential",
+  "modules": [
+    {
+      "id": "S1-M1",
+      "type": "M0",
+      "slice": 1,
+      "level": 0,
+      "band": "small"
+    },
+    {
+      "id": "S2-M1",
+      "type": "M0",
+      "slice": 2,
+      "level": 0,
+      "band": "small"
+    },
+    {
+      "id": "S1-M2",
+      "type": "M1",
+      "slice": 1,
+      "level": 0,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M2",
+      "type": "M1",
+      "slice": 2,
+      "level": 0,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M3",
+      "type": "M2",
+      "slice": 1,
+      "level": 0,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M3",
+      "type": "M2",
+      "slice": 2,
+      "level": 0,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M4",
+      "type": "M3",
+      "slice": 1,
+      "level": 1,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M4",
+      "type": "M3",
+      "slice": 2,
+      "level": 1,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M5",
+      "type": "M4",
+      "slice": 1,
+      "level": 1,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M5",
+      "type": "M4",
+      "slice": 2,
+      "level": 1,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M6",
+      "type": "M5",
+      "slice": 1,
+      "level": 1,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M6",
+      "type": "M5",
+      "slice": 2,
+      "level": 1,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M7",
+      "type": "M6",
+      "slice": 1,
+      "level": 2,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M7",
+      "type": "M6",
+      "slice": 2,
+      "level": 2,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M8",
+      "type": "M7",
+      "slice": 1,
+      "level": 2,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M8",
+      "type": "M7",
+      "slice": 2,
+      "level": 2,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M9",
+      "type": "M8",
+      "slice": 1,
+      "level": 2,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M9",
+      "type": "M8",
+      "slice": 2,
+      "level": 2,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M10",
+      "type": "M9",
+      "slice": 1,
+      "level": 3,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M10",
+      "type": "M9",
+      "slice": 2,
+      "level": 3,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M11",
+      "type": "M10",
+      "slice": 1,
+      "level": 3,
+      "band": "medium"
+    },
+    {
+      "id": "S2-M11",
+      "type": "M10",
+      "slice": 2,
+      "level": 3,
+      "band": "medium"
+    },
+    {
+      "id": "S1-M12",
+      "type": "M11",
+      "slice": 1,
+      "level": 3,
+      "band": "large"
+    },
+    {
+      "id": "S2-M12",
+      "type": "M11",
+      "slice": 2,
+      "level": 3,
+      "band": "large"
+    },
+    {
+      "id": "S1-M13",
+      "type": "M12",
+      "slice": 1,
+      "level": 4,
+      "band": "large"
+    },
+    {
+      "id": "S2-M13",
+      "type": "M12",
+      "slice": 2,
+      "level": 4,
+      "band": "large"
+    },
+    {
+      "id": "S1-M14",
+      "type": "M13",
+      "slice": 1,
+      "level": 4,
+      "band": "large"
+    },
+    {
+      "id": "S2-M14",
+      "type": "M13",
+      "slice": 2,
+      "level": 4,
+      "band": "large"
+    }
+  ],
+  "bom": {
+    "M0": {
+      "P-1": 1,
+      "P-3": 1,
+      "P-12": 1,
+      "P-15": 1
+    },
+    "M1": {
+      "P-7": 1,
+      "P-11": 1,
+      "P-18": 1,
+      "P-19": 1
+    },
+    "M2": {
+      "P-3": 1,
+      "P-12": 1,
+      "P-14": 1,
+      "P-17": 1
+    },
+    "M3": {
+      "P-4": 1,
+      "P-5": 1,
+      "P-8": 1,
+      "P-13": 1
+    },
+    "M4": {
+      "P-0": 1,
+      "P-2": 1,
+      "P-8": 1,
+      "P-9": 1
+    },
+    "M5": {
+      "P-0": 1,
+      "P-4": 1,
+      "P-6": 1,
+      "P-10": 1
+    },
+    "M6": {
+      "P-1": 1,
+      "P-2": 1,
+      "P-9": 1,
+      "P-11": 1
+    },
+    "M7": {
+      "P-0": 1,
+      "P-4": 1,
+      "P-5": 1,
+      "P-15": 1
+    },
+    "M8": {
+      "P-1": 1,
+      "P-7": 1,
+      "P-9": 1,
+      "P-15": 1
+    },
+    "M9": {
+      "P-10": 1,
+      "P-14": 1,
+      "P-17": 1,
+      "P-19": 1
+    },
+    "M10": {
+      "P-2": 1,
+      "P-6": 1,
+      "P-13": 1,
+      "P-18": 1
+    },
+    "M11": {
+      "P-3": 1,
+      "P-7": 1,
+      "P-12": 1,
+      "P-16": 1
+    },
+    "M12": {
+      "P-6": 1,
+      "P-10": 1,
+      "P-14": 1,
+      "P-16": 1
+    },
+    "M13": {
+      "P-5": 1,
+      "P-8": 1,
+      "P-11": 1,
+      "P-13": 1
+    }
+  },
+  "plate_volume": {
+    "P-1": 12868421,
+    "P-3": 11605263,
+    "P-12": 5921053,
+    "P-15": 4026316,
+    "P-7": 9078947,
+    "P-11": 6552632,
+    "P-18": 2131579,
+    "P-19": 1500000,
+    "P-14": 4657895,
+    "P-17": 2763158,
+    "P-4": 10973684,
+    "P-5": 10342105,
+    "P-8": 8447368,
+    "P-13": 5289474,
+    "P-0": 13500000,
+    "P-2": 12236842,
+    "P-9": 7815789,
+    "P-6": 9710526,
+    "P-10": 7184211,
+    "P-16": 3394737
+  },
+  "module_volume": {
+    "M0": 360000000,
+    "M1": 432307692,
+    "M2": 504615385,
+    "M3": 576923077,
+    "M4": 649230769,
+    "M5": 721538462,
+    "M6": 793846154,
+    "M7": 866153846,
+    "M8": 938461538,
+    "M9": 1010769231,
+    "M10": 1083076923,
+    "M11": 1155384615,
+    "M12": 1227692308,
+    "M13": 1300000000
+  },
+  "plate_demand": {
+    "P-1": 6,
+    "P-3": 6,
+    "P-12": 6,
+    "P-15": 6,
+    "P-7": 6,
+    "P-11": 6,
+    "P-18": 4,
+    "P-19": 4,
+    "P-14": 6,
+    "P-17": 4,
+    "P-4": 6,
+    "P-5": 6,
+    "P-8": 6,
+    "P-13": 6,
+    "P-0": 6,
+    "P-2": 6,
+    "P-9": 6,
+    "P-6": 6,
+    "P-10": 6,
+    "P-16": 4
+  },
+  "type_demand": {
+    "M0": 2,
+    "M1": 2,
+    "M2": 2,
+    "M3": 2,
+    "M4": 2,
+    "M5": 2,
+    "M6": 2,
+    "M7": 2,
+    "M8": 2,
+    "M9": 2,
+    "M10": 2,
+    "M11": 2,
+    "M12": 2,
+    "M13": 2
+  },
+  "labour": {
+    "weld": {
+      "open_min": 480,
+      "regular_end_min": 960,
+      "end_min": 1020,
+      "core_limit": 12,
+      "temp_limit": 6,
+      "hire": 750000000000,
+      "regular": 1850000000000,
+      "temp": 2550000000000,
+      "overtime": 6000000000
+    },
+    "assembly": {
+      "open_min": 480,
+      "regular_end_min": 960,
+      "end_min": 1080,
+      "core_limit": 12,
+      "temp_limit": 6,
+      "hire": 650000000000,
+      "regular": 1450000000000,
+      "temp": 2050000000000,
+      "overtime": 5000000000
+    }
+  },
+  "bands": {
+    "small": {
+      "weld_person_min": 48,
+      "weld_crew_limit": 3,
+      "assembly_crew_limit": 3
+    },
+    "medium": {
+      "weld_person_min": 72,
+      "weld_crew_limit": 3,
+      "assembly_crew_limit": 3
+    },
+    "large": {
+      "weld_person_min": 96,
+      "weld_crew_limit": 3,
+      "assembly_crew_limit": 3
+    }
+  },
+  "assembly": {
+    "0:small": {
+      "effort": 60,
+      "placement": 0
+    },
+    "0:medium": {
+      "effort": 84,
+      "placement": 0
+    },
+    "0:large": {
+      "effort": 108,
+      "placement": 0
+    },
+    "1:small": {
+      "effort": 63,
+      "placement": 0
+    },
+    "1:medium": {
+      "effort": 87,
+      "placement": 0
+    },
+    "1:large": {
+      "effort": 111,
+      "placement": 0
+    },
+    "2:small": {
+      "effort": 66,
+      "placement": 0
+    },
+    "2:medium": {
+      "effort": 90,
+      "placement": 0
+    },
+    "2:large": {
+      "effort": 114,
+      "placement": 0
+    },
+    "3:small": {
+      "effort": 69,
+      "placement": 4
+    },
+    "3:medium": {
+      "effort": 93,
+      "placement": 6
+    },
+    "3:large": {
+      "effort": 117,
+      "placement": 8
+    },
+    "4:small": {
+      "effort": 72,
+      "placement": 4
+    },
+    "4:medium": {
+      "effort": 96,
+      "placement": 6
+    },
+    "4:large": {
+      "effort": 120,
+      "placement": 8
+    },
+    "5:small": {
+      "effort": 75,
+      "placement": 4
+    },
+    "5:medium": {
+      "effort": 99,
+      "placement": 6
+    },
+    "5:large": {
+      "effort": 123,
+      "placement": 8
+    },
+    "6:small": {
+      "effort": 78,
+      "placement": 4
+    },
+    "6:medium": {
+      "effort": 102,
+      "placement": 6
+    },
+    "6:large": {
+      "effort": 126,
+      "placement": 8
+    },
+    "7:small": {
+      "effort": 81,
+      "placement": 4
+    },
+    "7:medium": {
+      "effort": 105,
+      "placement": 6
+    },
+    "7:large": {
+      "effort": 129,
+      "placement": 8
+    },
+    "8:small": {
+      "effort": 84,
+      "placement": 4
+    },
+    "8:medium": {
+      "effort": 108,
+      "placement": 6
+    },
+    "8:large": {
+      "effort": 132,
+      "placement": 8
+    },
+    "9:small": {
+      "effort": 87,
+      "placement": 4
+    },
+    "9:medium": {
+      "effort": 111,
+      "placement": 6
+    },
+    "9:large": {
+      "effort": 135,
+      "placement": 8
+    },
+    "10:small": {
+      "effort": 90,
+      "placement": 4
+    },
+    "10:medium": {
+      "effort": 114,
+      "placement": 6
+    },
+    "10:large": {
+      "effort": 138,
+      "placement": 8
+    },
+    "11:small": {
+      "effort": 93,
+      "placement": 4
+    },
+    "11:medium": {
+      "effort": 117,
+      "placement": 6
+    },
+    "11:large": {
+      "effort": 141,
+      "placement": 8
+    }
+  },
+  "cutting": {
+    "open_min": 480,
+    "regular_end_min": 960,
+    "end_min": 1020,
+    "cut_min": 3,
+    "initial_setup_min": 12,
+    "changeover_min": 10
+  },
+  "lines": {
+    "L1": {
+      "daily": 5000000000000,
+      "operating": 32000000000,
+      "overtime": 12000000000
+    },
+    "L2": {
+      "daily": 5000000000000,
+      "operating": 32000000000,
+      "overtime": 12000000000
+    },
+    "L3": {
+      "daily": 5000000000000,
+      "operating": 32000000000,
+      "overtime": 12000000000
+    }
+  },
+  "cranes": {
+    "C1": {
+      "open_min": 480,
+      "regular_end_min": 960,
+      "end_min": 1080,
+      "lift": 2500000000,
+      "fixed": 0,
+      "contract": 50000000000000,
+      "daily": 12000000000000,
+      "operating": 35000000000,
+      "overtime": 15000000000
+    },
+    "C2": {
+      "open_min": 480,
+      "regular_end_min": 960,
+      "end_min": 1080,
+      "lift": 2500000000,
+      "fixed": 0,
+      "contract": 50000000000000,
+      "daily": 12000000000000,
+      "operating": 35000000000,
+      "overtime": 15000000000
+    }
+  },
+  "crane_limit": 2,
+  "fixed_cranes": false,
+  "routes": {
+    "FW": {
+      "trucks": 2,
+      "load_min": 8,
+      "unload_min": 8,
+      "travel_min": 15,
+      "return_min": 18,
+      "price": 1100000000000
+    },
+    "FS": {
+      "trucks": 2,
+      "load_min": 8,
+      "unload_min": 8,
+      "travel_min": 35,
+      "return_min": 40,
+      "price": 2600000000000
+    },
+    "WS": {
+      "trucks": 2,
+      "load_min": 8,
+      "unload_min": 8,
+      "travel_min": 18,
+      "return_min": 22,
+      "price": 1050000000000
+    }
+  },
+  "storage": {
+    "F": {
+      "capacity": 10000000000,
+      "holding": 15
+    },
+    "W": {
+      "capacity": 40000000000,
+      "holding": 3
+    },
+    "S": {
+      "capacity": 20000000000,
+      "holding": 7
+    }
+  },
+  "truck_capacity": 20000000000,
+  "currency": "Toman"
+}

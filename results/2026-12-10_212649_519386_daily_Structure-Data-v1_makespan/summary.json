@@ -1,0 +1,135 @@
+{
+  "status": "VERIFIED_GAP_OPEN",
+  "started_at": "2026-12-10T21:26:49.519386+03:30",
+  "objective": "makespan",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\transport_storage.xlsx",
+    "objective": "makespan",
+    "policy": "sequential",
+    "seed_run": "results\\2026-12-10_185445_483217_priority_packing\\case_study",
+    "notebook": "notebooks\\07_daily_benchmark.ipynb",
+    "results": "results",
+    "currency": "Toman",
+    "finish_limit": null,
+    "gap_target": 0.001,
+    "planning_seconds": 60,
+    "reconstruction_seconds": 60,
+    "repair_seconds": 120,
+    "certificate_seconds": 1200,
+    "exact_seconds": 0,
+    "repair_slack_days": 1,
+    "daily_probing_level": 0,
+    "daily_presolve_iterations": 1,
+    "workers": 4,
+    "random_seed": 0
+  },
+  "environment": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_cpus": 8,
+    "starting_process_peak_rss_bytes": 154849280
+  },
+  "phases": [
+    {
+      "phase": "minute_seed_repair",
+      "status": "FEASIBLE",
+      "build_seconds": 0.9038481999996293,
+      "solver_seconds": 120.18858630000001,
+      "budget_seconds": 120,
+      "global_scope": false,
+      "variables": 28344,
+      "constraints": 36471,
+      "process_peak_rss_bytes": 1019731968,
+      "selected_objective": 16774.0
+    },
+    {
+      "phase": "daily_planning",
+      "status": "FEASIBLE",
+      "build_seconds": 4.059305800001312,
+      "solver_seconds": 60.329262500000006,
+      "budget_seconds": 60,
+      "global_scope": true,
+      "variables": 71727,
+      "constraints": 78368,
+      "process_peak_rss_bytes": 1381568512,
+      "lower_bound": 8000,
+      "selected_objective": 16426.0
+    },
+    {
+      "phase": "minute_strict",
+      "status": "UNKNOWN",
+      "build_seconds": 5.353362099998776,
+      "solver_seconds": 66.4945098,
+      "budget_seconds": 60,
+      "global_scope": false,
+      "variables": 208713,
+      "constraints": 312844,
+      "process_peak_rss_bytes": 2879496192
+    },
+    {
+      "phase": "daily_certificate",
+      "status": "FEASIBLE",
+      "build_seconds": 5.13722019999841,
+      "solver_seconds": 1200.3996117000002,
+      "budget_seconds": 1200,
+      "global_scope": true,
+      "variables": 71727,
+      "constraints": 78368,
+      "process_peak_rss_bytes": 2879496192,
+      "lower_bound": 8000,
+      "selected_objective": 13629.0
+    },
+    {
+      "phase": "minute_final",
+      "status": "INFEASIBLE",
+      "build_seconds": 6.090176199999405,
+      "solver_seconds": 4.7811256,
+      "budget_seconds": 60,
+      "global_scope": false,
+      "variables": 207177,
+      "constraints": 312583,
+      "process_peak_rss_bytes": 2879496192
+    }
+  ],
+  "inputs": {
+    "structure": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs\\structure\\Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs\\production\\production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs\\logistics\\transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    },
+    "notebook": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\notebooks\\07_daily_benchmark.ipynb",
+      "snapshot": "inputs\\notebook\\07_daily_benchmark.ipynb",
+      "sha256": "e07214f7d4d908a8dabf75ff1da26143cca778a3b092a5030f95707392828d5e"
+    }
+  },
+  "modules": 432,
+  "currency_quantum": "0.000001",
+  "first_verified_seconds": 0.5195764999989478,
+  "first_new_verified_seconds": 121.94600770000034,
+  "first_improvement_seconds": 121.94600770000034,
+  "gap_certified_seconds": null,
+  "best_verified_schedule": "plans\\minute_seed_repair",
+  "global_lower_bound": 8000,
+  "verified_upper_bound": 16774,
+  "global_relative_gap": 0.5230714200548467,
+  "global_infeasibility_proved": false,
+  "total_cost_cu": 2010160000000000,
+  "completion_min": 16774,
+  "first_site_delivery_min": 666,
+  "elapsed_seconds": 1477.1160124999988
+}

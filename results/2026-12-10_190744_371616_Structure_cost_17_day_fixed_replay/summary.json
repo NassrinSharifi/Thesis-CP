@@ -1,0 +1,12 @@
+{
+  "search_scope": "fixed schedule replay",
+  "seed_run": "results\\2026-12-10_190038_863867_priority_packing\\cost_8_9",
+  "workers": 1,
+  "relative_gap": null,
+  "status": "OPTIMAL",
+  "solve_time_s": 7.2581131,
+  "hinted_variables": 351927,
+  "cost_cu": 1913955000000000,
+  "completion_min": 23998,
+  "verified": true
+}

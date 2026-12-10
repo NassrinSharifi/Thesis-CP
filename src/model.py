@@ -26,7 +26,7 @@ class BuiltModel:
     finish: cp.IntVar
 
 
-def _objective_floors(inst: Instance) -> tuple[int, int]:
+def _objective_floors(inst: Instance, finish_limit: int | None = None) -> tuple[int, int]:
     """Compute necessary capacity bounds for Obj.1–2 and C2, C4, C5, C7, C9."""
     data = inst.labour["assembly"]
     capacity = max(1, data["core_limit"] + data["temp_limit"])
@@ -44,21 +44,111 @@ def _objective_floors(inst: Instance) -> tuple[int, int]:
     else:
         finish = 1
 
-    cost = (sum(inst.plate_demand.values()) * inst.cutting["cut_min"]
-            * min(line["operating"] for line in inst.lines.values()))
+    cut = inst.cutting
+    cutting_work = (sum(inst.plate_demand.values()) * cut["cut_min"]
+                    + cut["initial_setup_min"]
+                    + (len(inst.plate_demand) - 1)
+                    * min(cut["initial_setup_min"], cut["changeover_min"]))
+    cost = cutting_work * min(line["operating"] for line in inst.lines.values())
+    cost += _equipment_day_floor(cutting_work, list(inst.lines.values()), [cut])
     site_volume = sum(inst.module_volume[m.type] for m in inst.modules)
-    trips = (site_volume + inst.truck_capacity - 1) // inst.truck_capacity
-    cost += trips * min(inst.routes[route]["price"] for route in ("FS", "WS"))
+    # Every outbound manifest is physically present immediately before loading.
+    # Every site-bound manifest occupies site stock immediately upon arrival.
+    caps = {loc: min(inst.truck_capacity, inst.storage[loc]["capacity"])
+            or inst.truck_capacity for loc in ("F", "S")}
+    outbound = (site_volume + caps["F"] - 1) // caps["F"]
+    inbound = (site_volume + caps["S"] - 1) // caps["S"]
+    prices = {route: data["price"] for route, data in inst.routes.items()}
+    # The relaxed tariff is piecewise linear in the number of direct trips.
+    # Its minimum is at zero or at one of the two trip-count breakpoints.
+    cost += min(direct * prices["FS"] + max(0, outbound - direct) * prices["FW"]
+                + max(0, inbound - direct) * prices["WS"]
+                for direct in {0, outbound, inbound})
     weld_effort = sum(inst.bands[m.band]["weld_person_min"] for m in inst.modules)
-    for op, effort in (("weld", weld_effort), ("assembly", total_assembly)):
-        tariff = inst.labour[op]
-        window = tariff["end_min"] - tariff["open_min"]
-        cost += ((effort + window - 1) // window) * min(tariff["regular"], tariff["temp"])
+    first_day_count = (finish - 1) // DAY + 1
+    last_day_count = ((finish_limit or inst.horizon) - 1) // DAY + 1
+    cost += min((
+        _labour_cost_floor(inst.labour["weld"], weld_effort, days, days)
+        + _labour_cost_floor(inst.labour["assembly"], total_assembly, days, days)
+        for days in range(first_day_count, last_day_count + 1)
+        if all(effort <= days * (data["end_min"] - data["open_min"])
+               * (data["core_limit"] + data["temp_limit"])
+               for data, effort in ((inst.labour["weld"], weld_effort),
+                                    (inst.labour["assembly"], total_assembly)))
+    ), default=0)
+    available = [crane for crane in inst.cranes.values()
+                 if not inst.fixed_cranes or crane["fixed"]]
+    placement_total = sum(inst.assembly_at(m)["placement"] for m in inst.modules)
+    if inst.fixed_cranes:
+        cost += sum(crane["contract"] for crane in available)
+    elif placement_total and available:
+        cost += min(crane["contract"] for crane in available)
+    if placement_total and available:
+        cost += _equipment_day_floor(placement_total, available, available)
     for module in inst.modules:
-        rates = (crane["operating"] for crane in inst.cranes.values()
+        rates = (crane["operating"] for crane in available
                  if crane["lift"] >= inst.module_volume[module.type])
         cost += inst.assembly_at(module)["placement"] * min(rates, default=0)
     return cost, finish
+
+
+def _equipment_day_floor(
+    workload: int, tariffs: list[dict[str, int]], windows: list[dict[str, int]],
+) -> int:
+    """Bound activation and overtime cost in C12 from unavoidable equipment work."""
+    full = max(w["end_min"] - w["open_min"] for w in windows)
+    regular = max(w["regular_end_min"] - w["open_min"] for w in windows)
+    daily = min(row["daily"] for row in tariffs)
+    overtime = min(row["overtime"] for row in tariffs)
+    first = (workload + full - 1) // full
+    regular_days = (workload + regular - 1) // regular
+    return min(uses * daily + max(0, workload - uses * regular) * overtime
+               for uses in {first, max(first, regular_days - 1), regular_days})
+
+
+def _labour_cost_floor(
+    tariff: dict[str, int], effort: int, first_days: int, last_days: int,
+) -> int:
+    """Relax C1--C3 and Obj.1 to total worker-days and overtime person-minutes.
+
+    Each core worker is paid for all project days. With fixed core headcount
+    and project length, the temporary-day tariff is piecewise linear up to
+    the number of regular worker-days that would cover the full workload.
+
+    Parameters
+    ----------
+    tariff : dict of str to int
+        Shift, workforce limits and integer cost rates for one labour pool.
+    effort : int
+        Required person-minutes.
+    first_days, last_days : int
+        Inclusive bounds on the paid project length, in days.
+
+    Returns
+    -------
+    int
+        A lower bound in currency quanta.
+    """
+    regular = tariff["regular_end_min"] - tariff["open_min"]
+    full = tariff["end_min"] - tariff["open_min"]
+    full_days = (effort + full - 1) // full
+    regular_days = (effort + regular - 1) // regular if regular else 0
+    best = None
+    for days in range(first_days, last_days + 1):
+        for core in range(tariff["core_limit"] + 1):
+            paid_core = days * core
+            minimum = max(0, full_days - paid_core)
+            maximum = days * tariff["temp_limit"]
+            if minimum > maximum:
+                continue
+            kink = regular_days - paid_core
+            for temporary in {minimum, min(maximum, max(minimum, kink - 1)),
+                              min(maximum, max(minimum, kink))}:
+                overtime = max(0, effort - regular * (paid_core + temporary))
+                cost = (core * tariff["hire"] + paid_core * tariff["regular"]
+                        + temporary * tariff["temp"] + overtime * tariff["overtime"])
+                best = cost if best is None else min(best, cost)
+    return best if best is not None else 0
 
 
 def hint_case_test(built: BuiltModel, instance: Instance, schedule: dict) -> None:
@@ -124,6 +214,8 @@ def _work(
             effort = (band["weld_person_min"] if op == "weld"
                       else inst.assembly_at(module)["effort"])
             crew_max = min(band[f"{op}_crew_limit"], effort)
+            reserved_max = effort + (crew_max - 1 if op == "assembly" else 0)
+            crews = []
             starts, ends, efforts = [], [], []
             release, deadline = windows.get((module.id, op), (0, inst.horizon))
             candidate_days = range(inst.days) if test is None else [test.module_day[module.id]]
@@ -145,7 +237,7 @@ def _work(
                 ]), f"{name}_end")
                 duration = model.new_int_var(0, day_max, f"{name}_duration")
                 crew = model.new_int_var(0, crew_max, f"{name}_crew")
-                effort_day = model.new_int_var(0, effort, f"{name}_effort")
+                effort_day = model.new_int_var(0, reserved_max, f"{name}_effort")
                 model.add(duration >= active)
                 model.add(duration <= day_max * active)
                 model.add(crew >= active)
@@ -166,7 +258,7 @@ def _work(
                     model.add_max_equality(late, [0, end - offset - data["regular_end_min"]])
                     ot = model.new_int_var(0, day_max, f"{name}_overtime_minutes")
                     model.add_min_equality(ot, [duration, late])
-                    premium = model.new_int_var(0, effort, f"{name}_ot_effort")
+                    premium = model.new_int_var(0, reserved_max, f"{name}_ot_effort")
                     model.add_multiplication_equality(premium, [crew, ot])
                     work[module.id, op, day]["overtime"] = premium
                     cost.append(premium * data["overtime"])
@@ -175,14 +267,29 @@ def _work(
                     if op == "weld":
                         model.add(start >= max(minute for _, minute
                                                in test.kit_plates[module.id]))
+                crews.append(crew)
                 starts.append(start)
                 ends.append(end)
                 efforts.append(effort_day)
-            model.add(sum(efforts) == effort)
+            reserved = sum(efforts)
+            if op == "weld":
+                model.add(reserved == effort)
+            else:
+                model.add(reserved >= effort)
             first = model.new_int_var(0, inst.horizon, f"{module.id}_{op}_first")
             last = model.new_int_var(0, inst.horizon, f"{module.id}_{op}_last")
             model.add_min_equality(first, starts or [inst.horizon])
             model.add_max_equality(last, ends or [0])
+            if op == "assembly" and ends:
+                final_crew = model.new_int_var(1, crew_max, f"{module.id}_final_crew")
+                final_segments = []
+                for end, crew in zip(ends, crews):
+                    final = model.new_bool_var(f"{end.name}_final")
+                    model.add(end == last).only_enforce_if(final)
+                    model.add(final_crew == crew).only_enforce_if(final)
+                    final_segments.append(final)
+                model.add_exactly_one(final_segments)
+                model.add(reserved < effort + final_crew)
             endpoints[module.id, op] = (first, last)
 
     for key, entries in pools.items():
@@ -342,17 +449,29 @@ def _test_transport(
 
 def build_model(
     instance: Instance, objective: str, case_test: CaseTestPlan | None = None,
+    *, finish_limit: int | None = None,
+    endpoint_bands: dict[tuple[str, str], tuple[int, int, int, int]] | None = None,
 ) -> BuiltModel:
     """Build C1–C12, minimizing either Obj.1 (cost) or Obj.2 (completion time)."""
     if objective not in {"cost", "makespan"}:
         raise ValueError(f"Unknown objective {objective!r}")
+    if finish_limit is not None and not 1 <= finish_limit <= instance.horizon:
+        raise ValueError("Completion deadline must fall within the planning horizon")
     model = cp.CpModel()
     parts = {}
     windows, earliest_finish = (
-        work_windows(instance, placement_ramp=True) if case_test is None else ({}, 0)
+        work_windows(instance, finish_limit, placement_ramp=True)
+        if case_test is None else ({}, 0)
     )
-    finish = model.new_int_var(1, instance.horizon, "makespan")
+    for key, (start_lo, _, _, end_hi) in (endpoint_bands or {}).items():
+        lo, hi = windows[key]
+        windows[key] = max(lo, start_lo), min(hi, end_hi)
+    finish = model.new_int_var(1, finish_limit or instance.horizon, "makespan")
     costs = _work(model, instance, parts, finish, case_test, windows)
+    for key, (start_lo, start_hi, end_lo, end_hi) in (endpoint_bands or {}).items():
+        first, last = parts["endpoints"][key]
+        model.add_linear_constraint(first, start_lo, start_hi)
+        model.add_linear_constraint(last, end_lo, end_hi)
     if case_test is None:
         costs.extend(add_cutting(model, instance, parts))
         costs.extend(add_transport(model, instance, parts))
@@ -369,7 +488,7 @@ def build_model(
     # C10 with precedence, with cumulative occupied-volume intervals. Each
     # day's production reaches assembly that same day, so C11 is exactly zero.
     cost = cp.LinearExpr.sum(costs)
-    cost_floor, time_floor = _objective_floors(instance)
+    cost_floor, time_floor = _objective_floors(instance, finish_limit)
     time_floor = max(time_floor, earliest_finish)
     model.add(cost >= cost_floor)
     model.add(finish >= time_floor)

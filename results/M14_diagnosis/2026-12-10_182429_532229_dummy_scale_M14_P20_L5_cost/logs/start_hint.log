@@ -1,0 +1,77 @@
+Starting CP-SAT solver v9.15.6755Parameters: max_time_in_seconds: 10 log_search_progress: true log_to_stdout: false fix_variables_to_their_hinted_value: true num_workers: 1Initial optimization model '': (model_fingerprint: 0x9824f8b050144167)
+#Variables: 1'221 (#bools: 38 #ints: 174 in objective) (656 primary variables)
+  - 150 Booleans in [0,1]
+  - 14 in [0][481,1020]
+  - 14 in [0][481,1080]
+  - 14 in [0][1921,2460]
+  - 14 in [0][1921,2520]
+  - 56 in [0,3]
+  - 64 in [0,6]
+  - 24 in [0,8]
+  - 50 in [0,12]
+  - 48 in [0,18]
+  - 8 in [0,48]
+  - 4 in [0,60]
+  - 4 in [0,62]
+  - 80 in [0,72]
+  - 8 in [0,84]
+  - 8 in [0,86]
+  - 12 in [0,87]
+  - 12 in [0,89]
+  - 12 in [0,90]
+  - 12 in [0,92]
+  - 8 in [0,93]
+  - 8 in [0,95]
+  - 24 in [0,96]
+  - 4 in [0,117]
+  - 4 in [0,119]
+  - 8 in [0,120]
+  - 8 in [0,122]
+  - 4 in [0,1439]
+  - 228 in [0,1440]
+  - 134 in [0,34560]
+  - 8 in [0,34566]
+  - 12 in [0,34568]
+  - 4 in [0,34578]
+  - 4 in [0,34582]
+  - 4 in [0,34600]
+  - 28 in [1,3]
+  - 1 in [1,34560]
+  - 2 in [454,926][34560]
+  - 2 in [480,909][34560]
+  - 2 in [480,952][34560]
+  - 14 in [480,1019][34560]
+  - 14 in [480,1079][34560]
+  - 4 in [1440,2879]
+  - 2 in [1894,2366][34560]
+  - 2 in [1920,2349][34560]
+  - 2 in [1920,2392][34560]
+  - 14 in [1920,2459][34560]
+  - 14 in [1920,2519][34560]
+  - 50 constants in {480,495,498,501,514,517,520,5 ... 09,2012,2022,2025,2028,2031,2041,2044,2047,2050} 
+#kBoolAnd: 20 (#enforced: 20) (#literals: 40)
+#kCumulative: 13 (#intervals: 240, #optional: 72, #variable_sizes: 228, #variable_demands: 56)
+#kExactlyOne: 38 (#literals: 48)
+#kIntProd: 112
+#kInterval: 260 (#enforced: 92)
+#kLinMax: 279 (#expressions: 498)
+#kLinear1: 491 (#enforced: 340)
+#kLinear2: 542 (#enforced: 252)
+#kLinear3: 72
+#kLinearN: 5 (#terms: 272)
+#kNoOverlap: 2 (#intervals: 20, #optional: 20)Starting presolve at 0.01sFixing 288 variables to their value in the solution hints.The solution hint is incomplete: 288 out of 1171 non fixed variables hinted.INFEASIBLE: 'var #1212 as empty domain after intersecting with [772]'Unsat after presolving constraint #1868 (warning, dump might be inconsistent): lin_max { target { vars: 1212 coeffs: 1 } exprs { offset: 772 } exprs { offset: 752 } exprs { offset: 772 } }  8.09e-03s  0.00e+00d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] Presolve summary:  - 44 affine relations were detected.  - rule 'affine: new relation' was applied 44 times.  - rule 'bool_and: non-reified' was applied 10 times.  - rule 'bool_or: only one literal' was applied 2 times.  - rule 'cumulative: max profile is always under the min capacity' was applied 4 times.  - rule 'cumulative: split into disjoint components' was applied 3 times.  - rule 'enforcement: false literal' was applied 279 times.  - rule 'enforcement: true literal' was applied 316 times.  - rule 'exactly_one: satisfied' was applied 10 times.  - rule 'exactly_one: size one' was applied 28 times.  - rule 'int_prod: constant product' was applied 56 times.  - rule 'int_prod: expression is constant' was applied 28 times.  - rule 'int_prod: linearize product by constant' was applied 28 times.  - rule 'int_prod: removed constant expressions' was applied 168 times.  - rule 'intervals: removed unused interval' was applied 46 times.  - rule 'lin_max: affine_max target domain reduced' was applied 56 times.  - rule 'lin_max: converted to equality' was applied 209 times.  - rule 'lin_max: fixed affine_max target' was applied 56 times.  - rule 'lin_max: removed exprs' was applied 97 times.  - rule 'lin_max: target domain reduced' was applied 209 times.  - rule 'linear1: always true' was applied 66 times.  - rule 'linear1: x in domain' was applied 153 times.  - rule 'linear: always true' was applied 74 times.  - rule 'linear: empty' was applied 688 times.  - rule 'linear: enforcement literal in expression' was applied 44 times.  - rule 'linear: fixed or dup variables' was applied 1'969 times.  - rule 'linear: never in domain' was applied 1 time.  - rule 'linear: reduced variable domains' was applied 402 times.  - rule 'linear: remapped using affine relations' was applied 44 times.  - rule 'no_overlap: removed absent intervals' was applied 2 times.  - rule 'presolve: iteration' was applied 1 time.  - rule 'variables: both boolean and its negation fix the same variable' was applied 44 times.  - rule 'variables: detect half reified value encoding' was applied 88 times.Problem closed by presolve.CpSolverResponse summary:
+status: INFEASIBLE
+objective: NA
+best_bound: NA
+integers: 0
+booleans: 0
+conflicts: 0
+branches: 0
+propagations: 0
+integer_propagations: 0
+restarts: 0
+lp_iterations: 0
+walltime: 0.0286991
+usertime: 0.0286992
+deterministic_time: 0
+gap_integral: 0

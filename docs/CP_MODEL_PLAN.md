@@ -1,7 +1,129 @@
 # Agreed CP-SAT modeling plan
 
-Updated: 2026-12-05. The annotated mathematical review is incorporated in
-`formulation/main.tex`. Implementation awaits review of the revision.
+## Research direction adopted December 10, 2026
+
+Develop an OR-Tools CP-SAT scheduling model that quantifies what a project
+manager can save or deliver sooner through credible operational decisions.
+The reference structure has 432 modules, four plates per module and two
+slices. The reported unoptimized duration of about three months is context.
+Read dimensions and plate requirements from data. Demonstrate scalability
+on a larger synthetic structure with more slices and five or more plates
+on at least some modules. State which engineering parameters are synthetic.
+
+1. Review the physical decisions and formulate the simplest faithful model.
+   Use the previous MILP and CP work as historical comparisons. Document
+   which assumptions changed before comparing runtimes or objective values.
+2. Implement the reviewed formulation and independently replay schedules
+   on 2–14-module instances. Check both objectives against hand calculations
+   or enumeration on the smallest tractable instances.
+3. Solve the case study for each objective. Minimize cost under successive
+   completion deadlines to investigate the trade-off. Record which actual
+   resource, routing or staffing decisions change. Distinguish feasible
+   alternatives from certified nondominated points. Report a flat frontier
+   if supported by the data.
+4. Repeat on larger synthetic data with recorded hardware, workers, seeds
+   and time budgets. Report model size, peak memory, time to first feasible
+   schedule, best schedule, valid global bound and remaining gap. Agree on
+   decision-relevant tolerances before interpreting runs. Proceed to
+   sensitivity analysis once schedule validity, case-study decision quality
+   and larger-instance performance are demonstrated.
+
+For a stalled solve, identify whether building, finding a schedule, improving
+it, or proving its quality is limiting. Compare competing explanations under
+matched budgets. Investigate object identity, symmetry, time granularity,
+calendar expansion and bound strength independently. For aggregation, show
+how to reconstruct physical schedules. For coarser time, measure rounding
+effects on feasibility and both objectives. Consult primary methods sources
+and test applicable CP-SAT scheduling constraints, hints, symmetry breaking,
+redundant bounds, worker portfolios and neighborhood search selectively.
+Record the hypothesis, comparison, result and decision before retaining code.
+
+Assembly person-minutes are estimated workload. Reserve the entire final crew
+through the first whole minute that covers the estimate across all workdays.
+
+### December 10 deadline experiment and formulation decision
+
+- **[STANDARD] Keep the reviewed physical constraints at minute resolution.**
+  A level-priority construction verifies day one for 28 installations and
+  delivers a faster full schedule for the 432-module structure. These tests
+  identify the starting cut and cargo choices as important for finding a
+  schedule. They do not isolate the effect of module identity or minute
+  resolution on proving the optimum.
+- **[STANDARD] Strengthen necessary conditions in the exact model.** Use
+  full-kit cutting releases and the cut, weld, delivery and assembly chain
+  for every installation prefix. Price mandatory setup time, equipment
+  days, contracts, transport on both sides of the warehouse option, and
+  aggregate staffing with core wages across paid days. Use an explicit
+  completion deadline for cost under a time limit or for a capped makespan
+  run seeded by a verified schedule. See formulation C9e and section 1.6.
+- **[STANDARD] Use the day-by-day construction for incumbents.** Consecutive
+  levels share a candidate day and manifests follow installation priority.
+  The fixed cuts and loads restrict the construction pass. The full replay
+  validates its schedules and the exact model may reopen those decisions.
+- **[STANDARD] Develop a tighter global certificate.** Test a daily
+  CP-SAT relaxation over plate-type quantities, labour and crane capacity,
+  truckloads and material balances, with installation progression by
+  slice-level. Preserve optimistic same-day flow in the relaxation. Use
+  minute-level subproblems for reconstruction, carrying forward line setup,
+  inventory, remaining work and vehicle availability. A claimed global
+  gap must come from a proved relaxation or valid cuts from subproblem
+  infeasibility. Record the effects separately on the incumbent and bound.
+
+### December 10 daily planning pilot
+
+- **[STANDARD] Project the minute model to a daily CP-SAT lower bound.**
+  Count cuts by plate type, welds by module type, and installation work by
+  type and slice-level. Link credited work and stage starts/completions.
+  Require each location's midnight capacity, count trips by allowed
+  departure/arrival day pairs and bound fleet workload through empty return.
+  Preserve same-day flow. Price line preparation and minimum changes,
+  core wages through completion, temporary labour, crane use, and holding.
+  The resulting plan can omit physical congestion during the day. The
+  projection proof is in the daily planning section of the formulation.
+- **[STANDARD] Retain the coupled minute model for reconstruction.**
+  Restrict its cut histogram, route/day counts and cargo, endpoint days,
+  staff and contracts for the strict attempt. Widen the endpoint days and
+  reopen other decisions for repair. Linking the full horizon retains
+  partially completed operations, line state, stock and truck occupancy
+  without imposing cleared buffers or truck returns at midnight. Only
+  independent replay yields a project upper bound. No cuts are generated
+  from restricted reconstruction failures.
+- **[OPEN QUESTION] Measure whether the daily relaxation materially
+  narrows the case-study gap.** Both objectives reached search in the
+  25-second smoke run with reduced presolve. The short minute attempts
+  produced no new witness. Both global bounds stayed at their analytical
+  floors. The benchmark records a separate time to a verified schedule
+  and to the configurable global gap. The initial 0.1% target is an
+  experimental stopping criterion. The operating data remain synthetic.
+
+### December 10 certified workload bounds and seeded minute repair
+
+- **[STANDARD] Price the minimum equipment workload including overtime.**
+  An equipment-day supplies at most its regular minutes at the ordinary
+  tariff. A cheaper certificate can either activate additional equipment
+  days or pay overtime on the mandatory workload. The lower bound prices
+  the cheaper of these options with optimistic equipment rates. Labour's
+  two aggregate tariffs now use the same paid project length.
+- **[STANDARD] Bound installation-prefix work from production and fleet
+  capacity.** Use optimistic truck dispatch and receipt clocks with round
+  trips, charge predecessor kits against cutting work available before
+  the site cutoff, and reserve remaining assembly work after that cutoff.
+  An unfinished operation must retain credited effort, and each placed
+  module needs its remaining working time before the level ends. These
+  conditions keep same-day transfers and remain valid for all minute
+  schedules. The fleet bound increases the exact small return-constrained
+  example's floor. The 432-module makespan floor still needs improvement.
+- **[STANDARD] Optimize a small minute neighborhood first.** When a
+  verified seed meets the deadline, retain its cut and shipment decisions
+  and assign their material to the seed's work histories. Retime welds,
+  assembly, staff and crane placements in the resulting minute problem.
+  Reverify the whole project and feed the best witness to the daily
+  master. The strict daily-plan reconstruction still tests different
+  logistics decisions. Its feasibility status applies to the specified
+  plan only. When a verified seed is unavailable, retain wider day-band
+  repair of the daily plan as a fallback.
+
+The following sections document the previous formulation and its assumptions.
 
 ## Purpose and scope
 

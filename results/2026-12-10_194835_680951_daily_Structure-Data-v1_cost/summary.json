@@ -1,0 +1,91 @@
+{
+  "status": "VERIFIED_GAP_OPEN",
+  "started_at": "2026-12-10T19:48:35.680951+03:30",
+  "objective": "cost",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\transport_storage.xlsx",
+    "objective": "cost",
+    "policy": "sequential",
+    "seed_run": "results\\2026-12-10_190038_863867_priority_packing\\cost_8_9",
+    "notebook": "notebooks\\07_daily_benchmark.ipynb",
+    "results": "results",
+    "currency": "Toman",
+    "finish_limit": null,
+    "gap_target": 0.001,
+    "planning_seconds": 24,
+    "reconstruction_seconds": 5,
+    "repair_seconds": 0,
+    "certificate_seconds": 0,
+    "exact_seconds": 0,
+    "repair_slack_days": 1,
+    "daily_probing_level": 0,
+    "workers": 4,
+    "random_seed": 0
+  },
+  "environment": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "logical_cpus": 8
+  },
+  "phases": [
+    {
+      "phase": "daily_planning",
+      "status": "UNKNOWN",
+      "build_seconds": 7.755842099999427,
+      "solver_seconds": 22.7877739,
+      "budget_seconds": 24,
+      "global_scope": true,
+      "variables": 160521,
+      "constraints": 176913,
+      "lower_bound": 0
+    },
+    {
+      "phase": "minute_strict",
+      "status": "UNKNOWN",
+      "build_seconds": 5.392577900000106,
+      "solver_seconds": 6.425763300000001,
+      "budget_seconds": 5,
+      "global_scope": false,
+      "variables": 210589,
+      "constraints": 314965
+    }
+  ],
+  "inputs": {
+    "structure": {
+      "source": "data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs\\structure\\Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "source": "data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs\\production\\production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "source": "data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs\\logistics\\transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    },
+    "notebook": {
+      "source": "notebooks\\07_daily_benchmark.ipynb",
+      "snapshot": "inputs\\notebook\\07_daily_benchmark.ipynb",
+      "sha256": "49c768275ac0581e7da04fa110a2690859015415e725b584cfaa0b23fa40c6b6"
+    }
+  },
+  "modules": 432,
+  "currency_quantum": "0.000001",
+  "first_verified_seconds": 0.27971660000002885,
+  "first_new_verified_seconds": null,
+  "gap_certified_seconds": null,
+  "best_verified_schedule": "plans\\seed",
+  "global_lower_bound": 856490000000000,
+  "verified_upper_bound": 1913955000000000,
+  "global_relative_gap": 0.5525025405508489,
+  "total_cost_cu": 1913955000000000,
+  "completion_min": 23998,
+  "first_site_delivery_min": 664,
+  "elapsed_seconds": 43.33999229999972
+}

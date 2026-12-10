@@ -1,0 +1,789 @@
+{
+  "status": "VERIFIED",
+  "schedule_verified": true,
+  "scope": "day-by-day fixed cuts and cargo",
+  "completion_min": 25425,
+  "first_site_delivery_min": 708,
+  "total_cost_cu": 1999995000000000,
+  "days": 18,
+  "attempts": [
+    {
+      "day": 0,
+      "first_group": 0,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0165248,
+      "model_variables": 1323,
+      "model_constraints": 1828
+    },
+    {
+      "day": 0,
+      "first_group": 0,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0124562000000004,
+      "model_variables": 1355,
+      "model_constraints": 1874
+    },
+    {
+      "day": 0,
+      "first_group": 0,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0114768,
+      "model_variables": 1307,
+      "model_constraints": 1805
+    },
+    {
+      "day": 0,
+      "first_group": 0,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0116572,
+      "model_variables": 1403,
+      "model_constraints": 1943
+    },
+    {
+      "day": 0,
+      "first_group": 0,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0086213,
+      "model_variables": 670,
+      "model_constraints": 930
+    },
+    {
+      "day": 0,
+      "first_group": 0,
+      "group_count": 1,
+      "max_modules_per_load": 4,
+      "status": "OPTIMAL",
+      "wall_time_s": 1.1272431,
+      "model_variables": 686,
+      "model_constraints": 953,
+      "completion_min": 946
+    },
+    {
+      "day": 1,
+      "first_group": 1,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0123708000000002,
+      "model_variables": 1323,
+      "model_constraints": 1828
+    },
+    {
+      "day": 1,
+      "first_group": 1,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0057223000000004,
+      "model_variables": 1355,
+      "model_constraints": 1874
+    },
+    {
+      "day": 1,
+      "first_group": 1,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0062241000000003,
+      "model_variables": 1307,
+      "model_constraints": 1805
+    },
+    {
+      "day": 1,
+      "first_group": 1,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0127968000000003,
+      "model_variables": 1403,
+      "model_constraints": 1943,
+      "completion_min": 1030
+    },
+    {
+      "day": 2,
+      "first_group": 3,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0195421000000002,
+      "model_variables": 1613,
+      "model_constraints": 2478
+    },
+    {
+      "day": 2,
+      "first_group": 3,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0069832,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 2,
+      "first_group": 3,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0186712,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 2,
+      "first_group": 3,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0113456000000003,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 2,
+      "first_group": 3,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.027537,
+      "model_variables": 816,
+      "model_constraints": 1256
+    },
+    {
+      "day": 2,
+      "first_group": 3,
+      "group_count": 1,
+      "max_modules_per_load": 4,
+      "status": "OPTIMAL",
+      "wall_time_s": 2.3983676000000003,
+      "model_variables": 832,
+      "model_constraints": 1279,
+      "completion_min": 958
+    },
+    {
+      "day": 3,
+      "first_group": 4,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0040968,
+      "model_variables": 1613,
+      "model_constraints": 2478
+    },
+    {
+      "day": 3,
+      "first_group": 4,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0124567,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 3,
+      "first_group": 4,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.004648,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 3,
+      "first_group": 4,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0079311,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 3,
+      "first_group": 4,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0102477000000003,
+      "model_variables": 816,
+      "model_constraints": 1256,
+      "completion_min": 1076
+    },
+    {
+      "day": 4,
+      "first_group": 5,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0122112000000003,
+      "model_variables": 1613,
+      "model_constraints": 2478
+    },
+    {
+      "day": 4,
+      "first_group": 5,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0144964,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 4,
+      "first_group": 5,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0058487,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 4,
+      "first_group": 5,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0105261000000003,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 4,
+      "first_group": 5,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "OPTIMAL",
+      "wall_time_s": 0.750745,
+      "model_variables": 816,
+      "model_constraints": 1256,
+      "completion_min": 960
+    },
+    {
+      "day": 5,
+      "first_group": 6,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.016789,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 5,
+      "first_group": 6,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0146072000000004,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 5,
+      "first_group": 6,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0085527,
+      "model_variables": 1581,
+      "model_constraints": 2432
+    },
+    {
+      "day": 5,
+      "first_group": 6,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0096516,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 5,
+      "first_group": 6,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0054730000000003,
+      "model_variables": 800,
+      "model_constraints": 1233
+    },
+    {
+      "day": 5,
+      "first_group": 6,
+      "group_count": 1,
+      "max_modules_per_load": 4,
+      "status": "OPTIMAL",
+      "wall_time_s": 1.1132529,
+      "model_variables": 832,
+      "model_constraints": 1279,
+      "completion_min": 960
+    },
+    {
+      "day": 6,
+      "first_group": 7,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0150331,
+      "model_variables": 1597,
+      "model_constraints": 2455,
+      "completion_min": 1078
+    },
+    {
+      "day": 7,
+      "first_group": 9,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0029725000000003,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 7,
+      "first_group": 9,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0078423,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 7,
+      "first_group": 9,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0115000000000003,
+      "model_variables": 1581,
+      "model_constraints": 2432
+    },
+    {
+      "day": 7,
+      "first_group": 9,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0174135,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 7,
+      "first_group": 9,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "OPTIMAL",
+      "wall_time_s": 1.7487059,
+      "model_variables": 800,
+      "model_constraints": 1233,
+      "completion_min": 960
+    },
+    {
+      "day": 8,
+      "first_group": 10,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0056207,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 8,
+      "first_group": 10,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0078897,
+      "model_variables": 1645,
+      "model_constraints": 2524,
+      "completion_min": 1048
+    },
+    {
+      "day": 9,
+      "first_group": 12,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0074346000000003,
+      "model_variables": 1323,
+      "model_constraints": 1828
+    },
+    {
+      "day": 9,
+      "first_group": 12,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0100712,
+      "model_variables": 1355,
+      "model_constraints": 1874
+    },
+    {
+      "day": 9,
+      "first_group": 12,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0057824,
+      "model_variables": 1307,
+      "model_constraints": 1805
+    },
+    {
+      "day": 9,
+      "first_group": 12,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0114530000000004,
+      "model_variables": 1403,
+      "model_constraints": 1943,
+      "completion_min": 1077
+    },
+    {
+      "day": 10,
+      "first_group": 14,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0133455000000002,
+      "model_variables": 1469,
+      "model_constraints": 2154
+    },
+    {
+      "day": 10,
+      "first_group": 14,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0062211000000003,
+      "model_variables": 1501,
+      "model_constraints": 2200
+    },
+    {
+      "day": 10,
+      "first_group": 14,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.011711,
+      "model_variables": 1453,
+      "model_constraints": 2131
+    },
+    {
+      "day": 10,
+      "first_group": 14,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0138452,
+      "model_variables": 1549,
+      "model_constraints": 2269
+    },
+    {
+      "day": 10,
+      "first_group": 14,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "OPTIMAL",
+      "wall_time_s": 1.7479335,
+      "model_variables": 670,
+      "model_constraints": 930,
+      "completion_min": 960
+    },
+    {
+      "day": 11,
+      "first_group": 15,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0225344,
+      "model_variables": 1613,
+      "model_constraints": 2478
+    },
+    {
+      "day": 11,
+      "first_group": 15,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0173303000000002,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 11,
+      "first_group": 15,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0059205,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 11,
+      "first_group": 15,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0103485,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 11,
+      "first_group": 15,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0051154,
+      "model_variables": 816,
+      "model_constraints": 1256
+    },
+    {
+      "day": 11,
+      "first_group": 15,
+      "group_count": 1,
+      "max_modules_per_load": 4,
+      "status": "OPTIMAL",
+      "wall_time_s": 1.1204854,
+      "model_variables": 832,
+      "model_constraints": 1279,
+      "completion_min": 944
+    },
+    {
+      "day": 12,
+      "first_group": 16,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0030695,
+      "model_variables": 1613,
+      "model_constraints": 2478
+    },
+    {
+      "day": 12,
+      "first_group": 16,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0123125,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 12,
+      "first_group": 16,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0116919,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 12,
+      "first_group": 16,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0173773,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 12,
+      "first_group": 16,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0072959000000004,
+      "model_variables": 816,
+      "model_constraints": 1256,
+      "completion_min": 960
+    },
+    {
+      "day": 13,
+      "first_group": 17,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0055485,
+      "model_variables": 1613,
+      "model_constraints": 2478
+    },
+    {
+      "day": 13,
+      "first_group": 17,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0100076000000002,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 13,
+      "first_group": 17,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0222085,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 13,
+      "first_group": 17,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0107660000000003,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 13,
+      "first_group": 17,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "OPTIMAL",
+      "wall_time_s": 0.6161356,
+      "model_variables": 816,
+      "model_constraints": 1256,
+      "completion_min": 960
+    },
+    {
+      "day": 14,
+      "first_group": 18,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0079783,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 14,
+      "first_group": 18,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.007706,
+      "model_variables": 1645,
+      "model_constraints": 2524
+    },
+    {
+      "day": 14,
+      "first_group": 18,
+      "group_count": 2,
+      "max_modules_per_load": 8,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0197873000000004,
+      "model_variables": 1581,
+      "model_constraints": 2432
+    },
+    {
+      "day": 14,
+      "first_group": 18,
+      "group_count": 2,
+      "max_modules_per_load": 3,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0193097,
+      "model_variables": 1693,
+      "model_constraints": 2593
+    },
+    {
+      "day": 14,
+      "first_group": 18,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0108886000000004,
+      "model_variables": 800,
+      "model_constraints": 1233
+    },
+    {
+      "day": 14,
+      "first_group": 18,
+      "group_count": 1,
+      "max_modules_per_load": 4,
+      "status": "OPTIMAL",
+      "wall_time_s": 0.8974376000000001,
+      "model_variables": 832,
+      "model_constraints": 1279,
+      "completion_min": 960
+    },
+    {
+      "day": 15,
+      "first_group": 19,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0116568000000004,
+      "model_variables": 1597,
+      "model_constraints": 2455,
+      "completion_min": 1063
+    },
+    {
+      "day": 16,
+      "first_group": 21,
+      "group_count": 2,
+      "max_modules_per_load": 6,
+      "status": "UNKNOWN",
+      "wall_time_s": 3.0096875,
+      "model_variables": 1597,
+      "model_constraints": 2455
+    },
+    {
+      "day": 16,
+      "first_group": 21,
+      "group_count": 2,
+      "max_modules_per_load": 4,
+      "status": "FEASIBLE",
+      "wall_time_s": 3.0117316,
+      "model_variables": 1645,
+      "model_constraints": 2524,
+      "completion_min": 1044
+    },
+    {
+      "day": 17,
+      "first_group": 23,
+      "group_count": 1,
+      "max_modules_per_load": 6,
+      "status": "OPTIMAL",
+      "wall_time_s": 0.2628053,
+      "model_variables": 800,
+      "model_constraints": 1233,
+      "completion_min": 945
+    }
+  ],
+  "workers": 2,
+  "seed": 0,
+  "local_objective": "cost",
+  "core_hires": {
+    "weld": 10,
+    "assembly": 10
+  },
+  "subproblem_limit_s": 3.0,
+  "ortools": "9.15.6755",
+  "errors": []
+}

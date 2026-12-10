@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-10_182913_858131_dummy_scale_M14_P20_L5_makespan",
+  "started_at": "2026-12-10T18:29:13.858131+03:30",
+  "status": "UNKNOWN",
+  "pipeline_status": "COMPLETE",
+  "search_scope": "reviewed_model",
+  "settings": {
+    "structure": "results\\2026-12-10_180827_931085_dummy_scale_M14_P20_L5_cost\\inputs\\structure\\dummy_scale_M14_P20_L5.xlsx",
+    "production": "C:\\Users\\NASSRI~1\\AppData\\Local\\Temp\\tmp0msh2yp7\\production_one_day.xlsx",
+    "logistics": "results\\2026-12-10_180827_931085_dummy_scale_M14_P20_L5_cost\\inputs\\logistics\\transport_storage.xlsx",
+    "notebook": "notebooks\\03_case_study_full.ipynb",
+    "results": "results\\M14_diagnosis\\day_one",
+    "policy": "sequential",
+    "objective": "makespan",
+    "time_limit_s": 90,
+    "relative_gap": 0.0,
+    "absolute_gap": 0.0,
+    "workers": 4,
+    "seed": 0,
+    "console_log": false,
+    "case_test": false,
+    "currency": "Toman",
+    "show_progress": false,
+    "warm_start_run": null,
+    "warm_start_time_limit_s": 120.0,
+    "cp_model_probing_level": 0,
+    "assembly_relaxation": false,
+    "neighborhood_levels": 0,
+    "neighborhood_lookback_days": 1
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\03_case_study_full.ipynb",
+      "snapshot": "notebook/03_case_study_full.ipynb",
+      "sha256": "89e99b66d37e9b0358c05680ea7d21d5b2d7107aa1beb417cb3adb4e16785f51"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\results\\2026-12-10_180827_931085_dummy_scale_M14_P20_L5_cost\\inputs\\structure\\dummy_scale_M14_P20_L5.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M14_P20_L5.xlsx",
+      "sha256": "508ad65e69191bfb53ca3c9667eea963c5aac9c6c376e3a02f67a1448a874fbb"
+    },
+    "production": {
+      "original": "C:\\Users\\NASSRI~1\\AppData\\Local\\Temp\\tmp0msh2yp7\\production_one_day.xlsx",
+      "snapshot": "inputs/production/production_one_day.xlsx",
+      "sha256": "64b3710d2ad2feff3e9aa4f4b94dd82895dbc4c08b9112dd365b1fbe98873ec1"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\results\\2026-12-10_180827_931085_dummy_scale_M14_P20_L5_cost\\inputs\\logistics\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "files": [
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_one_day.xlsx",
+    "inputs/structure/dummy_scale_M14_P20_L5.xlsx",
+    "logs/bounds.csv",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "notebook/03_case_study_full.ipynb",
+    "plots/search_bounds.png",
+    "summary.json"
+  ],
+  "build_time_s": 0.1720457000001261,
+  "model_variables": 6188,
+  "model_constraints": 9561,
+  "candidate_work_segments": 56,
+  "analytic_lower_bounds": {
+    "cost_cu": 30022000000000,
+    "completion_min": 902
+  },
+  "ortools_parameters": "random_seed: 0\nmax_time_in_seconds: 90\nlog_search_progress: true\ncp_model_probing_level: 0\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false\nnum_workers: 4",
+  "search_start_s": 1.82,
+  "first_solution_s": null,
+  "solve_time_s": 90.1594697,
+  "best_bound": 902.0,
+  "has_solution": false,
+  "total_time_s": 90.68501649999962
+}

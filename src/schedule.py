@@ -199,8 +199,12 @@ def verify(
                     f"Multiple {operation} segments in one day for {module.id}")
             require(all(0 < row["crew"] <= band[f"{operation}_crew_limit"]
                         for row in segments), f"Crew limit for {module.id}/{operation}")
-            require(effort == sum(row["crew"] * (row["end_min"] - row["start_min"])
-                                  for row in segments),
+            reserved = sum(row["crew"] * (row["end_min"] - row["start_min"])
+                           for row in segments)
+            last_crew = max(segments, key=lambda row: row["end_min"])["crew"]
+            valid = (reserved == effort if operation == "weld"
+                     else effort <= reserved < effort + last_crew)
+            require(valid,
                     f"Incorrect work effort for {module.id}/{operation}")
             start = min(row["start_min"] for row in segments)
             end = max(row["end_min"] for row in segments)

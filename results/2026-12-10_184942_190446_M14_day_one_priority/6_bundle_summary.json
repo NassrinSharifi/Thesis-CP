@@ -1,0 +1,15 @@
+{
+  "status": "OPTIMAL",
+  "bound": 1036.0,
+  "seconds": 0.22158150000000001,
+  "workers": 4,
+  "seed": 0,
+  "objective": "makespan",
+  "scope": "one day, fixed cuts and cargo",
+  "variables": 1112,
+  "constraints": 1618,
+  "last_cut": 874,
+  "cost_cu": 244089000000000,
+  "completion_min": 1036,
+  "first_delivery_min": 665
+}

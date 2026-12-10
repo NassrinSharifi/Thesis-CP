@@ -1,0 +1,15 @@
+{
+  "status": "OPTIMAL",
+  "build_seconds": 5.773324499999944,
+  "solver_seconds": 3.0732647,
+  "budget_seconds": 10,
+  "workers": 1,
+  "verified": true,
+  "scope": "fixed_seed_projection_replay",
+  "passed": true,
+  "errors": [],
+  "completion_min": 16802,
+  "total_cost_cu": 2010190000000000,
+  "first_site_delivery_min": 666,
+  "site_start_day": 0
+}

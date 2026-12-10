@@ -1,0 +1,7 @@
+trip,route,start_min,load_end_min,unload_start_min,arrival_min,return_end_min
+FS-1,FS,675,683,718,726,766
+FS-2,FS,722,730,765,773,813
+FS-3,FS,766,774,809,817,857
+FS-4,FS,813,821,856,864,904
+FW-5,FW,698,706,721,729,747
+WS-5,WS,729,737,755,763,785

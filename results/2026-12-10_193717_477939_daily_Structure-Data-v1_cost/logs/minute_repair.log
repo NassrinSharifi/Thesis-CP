@@ -1,0 +1,147 @@
+
+Starting CP-SAT solver v9.15.6755
+Parameters: random_seed: 0 max_time_in_seconds: 6 log_search_progress: true log_to_stdout: false num_workers: 4
+
+Initial optimization model '': (model_fingerprint: 0x7d8ecf68a069bdc8)
+#Variables: 204'633 (#bools: 3'721 #ints: 6'725 in objective) (178'162 primary variables)
+  - 47'267 Booleans in [0,1]
+  - 166 different domains in [0,960000000000] with a largest complexity of 25.
+#kBoolAnd: 3'237 (#enforced: 3'237) (#literals: 6'474)
+#kCumulative: 42 (#intervals: 6'840, #optional: 4'248, #variable_sizes: 5'544, #variable_demands: 2520)
+#kElement: 1'020
+#kExactlyOne: 756 (#literals: 1'908)
+#kIntDiv: 4'644
+#kIntProd: 5'040
+#kInterval: 7'488 (#enforced: 4'896)
+#kLinMax: 15'865 (#expressions: 34'542)
+#kLinear1: 30'415 (#enforced: 28'685 #multi: 3'454)
+#kLinear2: 218'963 (#enforced: 199'757 #multi: 2'586) (#complex_domain: 1'727)
+#kLinear3: 16'857 (#enforced: 9'933 #multi: 1'293)
+#kLinearN: 3'892 (#enforced: 3'454) (#terms: 53'617)
+#kNoOverlap: 2 (#intervals: 648, #optional: 648)
+
+Starting presolve at 0.56s
+  1.02e-01s  0.00e+00d  [DetectDominanceRelations] 
+  3.93e+00s  1.07e-05d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=1 
+  1.00e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::ExtractEncodingFromLinear] #potential_supersets=396 
+  5.16e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateColumns] 
+  8.21e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraints] #duplicates=4 
+[SAT presolve] num removable Booleans: 0 / 88'910
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:43'008 literals:103'938 vars:36'766 one_side_vars:19813 simple_definition:10'443 singleton_clauses:0
+[SAT presolve] [0.0033999s] clauses:43'008 literals:103'938 vars:36'766 one_side_vars:19813 simple_definition:10'443 singleton_clauses:0
+[SAT presolve] [0.0113117s] clauses:43'008 literals:103'938 vars:36'766 one_side_vars:19813 simple_definition:10'443 singleton_clauses:0
+  1.09e+00s  1.18e-03d  [operations_research::sat::CpModelPresolver::Probe] #equiv=2'520 
+  3.18e-02s  7.43e-05d  [MaxClique] 
+  5.82e-02s  3.17e-04d  [operations_research::sat::CpModelPresolver::TransformClausesToExactlyOne] #num_amos=20'046 #num_clauses=17'922 #num_checked=17'922 
+  5.30e-06s  0.00e+00d  [MergeNoOverlap] 
+  9.00e-07s  0.00e+00d  [MergeNoOverlap2D] 
+2520 affine relations still in the model.
+
+Presolve summary:
+  - 4697 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 2'495 times.
+  - rule 'TODO lin_max: linear expression above max' was applied 6'912 times.
+  - rule 'TODO linear1: appear in only one extra 2-var constraint' was applied 180 times.
+  - rule 'TODO linear2: convert ax + by != cte to clauses for large domains' was applied 22'172 times.
+  - rule 'TODO linear2: convert implied ax + by == cte to clauses for large domains' was applied 13'830 times.
+  - rule 'affine: new relation' was applied 4'697 times.
+  - rule 'bool_and: x => x' was applied 3 times.
+  - rule 'bool_or: implications' was applied 2'520 times.
+  - rule 'bool_or: only one literal' was applied 22 times.
+  - rule 'bool_or: removed enforcement literal' was applied 17'922 times.
+  - rule 'cumulative: divide demands and capacity by gcd' was applied 2 times.
+  - rule 'deductions: 118679 stored' was applied 1 time.
+  - rule 'duplicate: linear constraint parallel to objective' was applied 3 times.
+  - rule 'duplicate: merged rhs of linear constraint' was applied 1 time.
+  - rule 'duplicate: removed constraint' was applied 4 times.
+  - rule 'duplicate: updated objective domain' was applied 3 times.
+  - rule 'element: expanded' was applied 648 times.
+  - rule 'element: expanded variable element with unused index' was applied 48 times.
+  - rule 'element: expanded variable element with unused target' was applied 324 times.
+  - rule 'element: reduce target domain' was applied 324 times.
+  - rule 'enforcement: false literal' was applied 76 times.
+  - rule 'enforcement: literal not used' was applied 3'776 times.
+  - rule 'enforcement: true literal' was applied 56 times.
+  - rule 'exactly_one: simplified objective' was applied 324 times.
+  - rule 'exactly_one: size two' was applied 360 times.
+  - rule 'int_div: linearize positive division with a constant divisor' was applied 4'644 times.
+  - rule 'int_div: updated domain of target in target = X / cte' was applied 1'998 times.
+  - rule 'int_prod: constant product' was applied 18 times.
+  - rule 'int_prod: removed constant expressions' was applied 18 times.
+  - rule 'lin_max: affine_max target domain reduced' was applied 2'664 times.
+  - rule 'lin_max: converted to equality' was applied 1'728 times.
+  - rule 'lin_max: fixed affine_max target' was applied 36 times.
+  - rule 'lin_max: reduced expression domain' was applied 342 times.
+  - rule 'lin_max: removed exprs' was applied 1'729 times.
+  - rule 'lin_max: target domain reduced' was applied 8'387 times.
+  - rule 'lin_max: unused affine target' was applied 1 time.
+  - rule 'linear1: transformed to implication' was applied 2'520 times.
+  - rule 'linear1: x in domain' was applied 1'730 times.
+  - rule 'linear2: already known enforced relation' was applied 648 times.
+  - rule 'linear2: contains a boolean' was applied 5'292 times.
+  - rule 'linear2: convert ax + by != cte to clauses' was applied 2'520 times.
+  - rule 'linear2: convert implied ax + by == cte to clauses' was applied 2'987 times.
+  - rule 'linear: always true' was applied 23 times.
+  - rule 'linear: divide by GCD' was applied 48 times.
+  - rule 'linear: doubleton free' was applied 1'296 times.
+  - rule 'linear: empty' was applied 16'734 times.
+  - rule 'linear: enforcement literal in expression' was applied 6 times.
+  - rule 'linear: expanded complex rhs' was applied 1'727 times.
+  - rule 'linear: fixed or dup variables' was applied 37'269 times.
+  - rule 'linear: never in domain' was applied 15 times.
+  - rule 'linear: reduced variable domains' was applied 12'947 times.
+  - rule 'linear: remapped using affine relations' was applied 13'079 times.
+  - rule 'linear: simplified rhs' was applied 4'252 times.
+  - rule 'linear: variable substitution 1' was applied 1'296 times.
+  - rule 'new_bool: complex linear expansion' was applied 3'454 times.
+  - rule 'new_bool: element with unused index expansion' was applied 15'600 times.
+  - rule 'new_bool: integer encoding' was applied 29'952 times.
+  - rule 'no_overlap: split into disjoint components' was applied 2 times.
+  - rule 'objective: variable not used elsewhere' was applied 42 times.
+  - rule 'presolve: 14117 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 1 time.
+  - rule 'variables: add encoding constraint' was applied 29'952 times.
+  - rule 'variables: both boolean and its negation fix the same variable' was applied 3 times.
+  - rule 'variables: both boolean and its negation imply same equality' was applied 10'240 times.
+  - rule 'variables: canonicalize affine domain' was applied 2 times.
+  - rule 'variables: detect fully reified value encoding' was applied 4'320 times.
+  - rule 'variables: detect half reified value encoding' was applied 49'326 times.
+
+Presolved optimization model '': (model_fingerprint: 0x2d1e43f5f3cfe6af)
+#Variables: 235'678 (#bools: 3'073 #ints: 6'650 in objective) (206'246 primary variables)
+  - 92'364 Booleans in [0,1]
+  - 422 different domains in [0,480000000000] with a largest complexity of 25.
+#kBoolAnd: 2'929 (#enforced: 2'929) (#literals: 22'975)
+#kBoolOr: 19'649 (#literals: 58'947)
+#kCumulative: 42 (#intervals: 6'840, #optional: 4'248, #variable_sizes: 5'544, #variable_demands: 2520)
+#kExactlyOne: 444 (#literals: 16'788)
+#kIntProd: 5'022
+#kInterval: 7'488 (#enforced: 4'896)
+#kLinMax: 14'100 (#expressions: 30'222)
+#kLinear1: 92'495 (#enforced: 92'495 #multi: 3'454)
+#kLinear2: 212'690 (#enforced: 194'173 #multi: 2'586)
+#kLinear3: 21'092 (#enforced: 12'885 #multi: 1'293)
+#kLinearN: 3'889 (#enforced: 3'454) (#terms: 22'279)
+#kNoOverlap: 4 (#intervals: 648, #optional: 648)
+Stopped after presolve.
+PresolvedNumVariables: 235678
+PresolvedNumConstraints: 379844
+PresolvedNumTerms: 1093450
+CpSolverResponse summary:
+status: UNKNOWN
+objective: 0
+best_bound: 0
+integers: 0
+booleans: 0
+conflicts: 0
+branches: 0
+propagations: 0
+integer_propagations: 0
+restarts: 0
+lp_iterations: 0
+walltime: 7.67613
+usertime: 7.67613
+deterministic_time: 0.00158516
+gap_integral: 0
+

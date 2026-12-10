@@ -1,0 +1,27 @@
+Loading workbook snapshots
+Loaded 28 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0x9760672775d70333)
+#Variables: 11'271 (#ints: 1 in objective) (7'960 primary variables)
+  - 1'895 Booleans in [0,1]
+  - 155 different domains in [0,960000000000] with a largest complexity of 25.
+#kBoolAnd: 185 (#enforced: 185) (#literals: 370)
+#kCumulative: 26 (#intervals: 840, #optional: 672, #variable_sizes: 756, #variable_demands: 560)
+#kElement: 302
+#kExactlyOne: 38 (#literals: 300)
+#kIntDiv: 290
+#kIntProd: 1'120
+#kInterval: 860 (#enforced: 692)
+#kInverse: 1
+#kLinMax: 1'787 (#expressions: 4'530)
+#kLinear1: 2'631 (#enforced: 2'629 #multi: 222)
+#kLinear2: 7'562 (#enforced: 4'737 #multi: 162) (#complex_domain: 111)
+#kLinear3: 857 (#enforced: 417 #multi: 81)
+#kLinearN: 330 (#enforced: 222) (#terms: 3'789)
+#kNoOverlap: 2 (#intervals: 20, #optional: 20)
+Completing saved warm start from results\2026-12-10_180827_931085_dummy_scale_M14_P20_L5_cost
+Saved warm start verified: {'status': 'OPTIMAL', 'solve_time_s': 0.1823075, 'hinted_variables': 11271, 'cost_cu': 354234000000000, 'completion_min': 13963, 'verified': True}
+Solving objective makespan
+Solver status: FEASIBLE
+Independently replaying schedule
+Run finished

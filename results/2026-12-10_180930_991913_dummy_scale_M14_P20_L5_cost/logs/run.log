@@ -1,0 +1,27 @@
+Loading workbook snapshots
+Loaded 28 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0x82e76f096620ada)
+#Variables: 18'719 (#bools: 265 #ints: 1'689 in objective) (12'272 primary variables)
+  - 3'071 Booleans in [0,1]
+  - 205 different domains in [0,960000000000] with a largest complexity of 25.
+#kBoolAnd: 185 (#enforced: 185) (#literals: 370)
+#kCumulative: 54 (#intervals: 1'624, #optional: 1'456, #variable_sizes: 1'540, #variable_demands: 1344)
+#kElement: 302
+#kExactlyOne: 38 (#literals: 692)
+#kIntDiv: 290
+#kIntProd: 2'688
+#kInterval: 1'644 (#enforced: 1'476)
+#kInverse: 1
+#kLinMax: 3'355 (#expressions: 9'234)
+#kLinear1: 4'199 (#enforced: 4'197 #multi: 222)
+#kLinear2: 11'482 (#enforced: 5'521 #multi: 162) (#complex_domain: 111)
+#kLinear3: 857 (#enforced: 417 #multi: 81)
+#kLinearN: 358 (#enforced: 222) (#terms: 6'561)
+#kNoOverlap: 2 (#intervals: 20, #optional: 20)
+Completing saved warm start from D:\My_Python_Projects\Thesis-CP\results\2026-12-10_180827_931085_dummy_scale_M14_P20_L5_cost
+Saved warm start verified: {'status': 'OPTIMAL', 'solve_time_s': 0.5058175, 'hinted_variables': 18719, 'cost_cu': 354234000000000, 'completion_min': 13963, 'verified': True}
+Solving objective cost
+Solver status: FEASIBLE
+Independently replaying schedule
+Run finished

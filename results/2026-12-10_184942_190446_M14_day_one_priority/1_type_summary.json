@@ -1,0 +1,12 @@
+{
+  "status": "UNKNOWN",
+  "bound": 1030.0,
+  "seconds": 6.0242287,
+  "workers": 4,
+  "seed": 0,
+  "objective": "makespan",
+  "scope": "one day, fixed cuts and cargo",
+  "variables": 1445,
+  "constraints": 2147,
+  "last_cut": 666
+}

@@ -97,9 +97,8 @@ def load_full_schedule(folder: Path) -> tuple[Tables, tuple[int, int, int]]:
                     summary["first_site_delivery_min"])
 
 
-def _transport_hints(built: BuiltModel, inst: Instance, tables: Tables,
-                     first: dict, last: dict) -> dict:
-    """Match welds and trips to installations and hint consolidated cargo (C7–C10)."""
+def match_shipments(inst: Instance, tables: Tables, first: dict, last: dict) -> tuple:
+    """Match interchangeable weld, warehouse and installation units under C7–C10."""
     trips = {row["trip"]: row for row in tables["trips"]}
     loads = {trip: [] for trip in trips}
     for row in tables["cargo"]:
@@ -123,10 +122,17 @@ def _transport_hints(built: BuiltModel, inst: Instance, tables: Tables,
     delivered = _match(site, [(first[m.id, "assembly"], m.type, m.id) for m in modules])
     origins = {mid: incoming.get(token, token) for mid, token in delivered.items()}
     weld_source = {mid: welds[token] for mid, token in origins.items()}
+    return trips, loads, delivered, origins, weld_source
 
-    module_type = {m.id: m.type for m in modules}
+
+def _transport_hints(built: BuiltModel, inst: Instance, tables: Tables,
+                     first: dict, last: dict) -> dict:
+    """Match welds and trips to installations and hint consolidated cargo (C7–C10)."""
+    trips, loads, delivered, origins, weld_source = match_shipments(inst, tables, first, last)
+
+    module_type = {m.id: m.type for m in inst.modules}
     model, parts = built.model, built.parts
-    count = len(modules)
+    count = len(inst.modules)
     width = count + 1
     disabled = (0, inst.horizon * width + count)
     for mid, token in delivered.items():

@@ -28,7 +28,7 @@
 \title{Mathematical Formulation: Multi-Objective Optimization of
        Prefabricated Steel Gridshell Construction}
 \author{}
-\date{Implementation-aligned formulation --- 9 December 2026}
+\date{Implementation-aligned formulation --- 10 December 2026}
 \maketitle
 
 \section{Mathematical Formulation}
@@ -162,6 +162,7 @@ half open: a resource is free at its finish minute.
 \endhead
 \bottomrule
 \endfoot
+$\bar f$ & Optional project completion deadline, between one minute and the horizon. When omitted, use the horizon. & min \\
 $h$ & Planning horizon in minutes, a whole number of calendar days. & min \\
 $B$ & Minutes per calendar day, $1440$. & min/day \\
 $n$ & Number of calendar days, $h/B$. Thus $\set D=\{0,\ldots,n-1\}$. & day \\
@@ -251,9 +252,9 @@ $s_{kot}$ & Start minute of module $k$'s operation $o$ on day $t$, $[0,h]$. Equa
 $f_{kot}$ & Finish minute of module $k$'s operation $o$ on day $t$, $[0,h]$. Equals 0 when absent. & min \\
 $d_{kot}$ & Elapsed working minutes for module $k$, operation $o$, day $t$, $[0,B]$. & min \\
 $u_{kot}$ & Crew size for module $k$, operation $o$, day $t$, $[0,\bar u_{\nu(k),o}]$. & person \\
-$x_{kot}$ & Productive effort on module $k$, operation $o$, day $t$, $[0,w_{ko}]$. & person-min \\
+$x_{kot}$ & Reserved labour on module $k$, operation $o$, day $t$, $[0,w_{ko}+\bar u_{\nu(k),o}-1]$. & person-min \\
 $d^U_{kot}$ & Overtime minutes of the segment for module $k$, operation $o$, day $t$, $[0,B]$. & min \\
-$x^U_{kot}$ & Overtime effort on module $k$, operation $o$, day $t$, $[0,w_{ko}]$. & person-min \\
+$x^U_{kot}$ & Overtime effort on module $k$, operation $o$, day $t$, $[0,w_{ko}+\bar u_{\nu(k),o}-1]$. & person-min \\
 $s_{ko}$ & First working minute of operation $o$ on module $k$, $[0,h]$. & min \\
 $f_{ko}$ & Final completion minute of operation $o$ on module $k$, $[0,h]$. & min \\
 $g_c$ & 1 if crane $c$ is contracted. & [-] binary \\
@@ -336,7 +337,7 @@ is 1 and equals zero otherwise. A general integer product uses
 % [STANDARD] Schedule integer work with one optional daily segment.
 A scheduled segment has a positive duration and crew. The inactive
 endpoints are defined so they do not affect the first-start and
-last-finish calculation. The effort equality accounts for all active days.
+last-finish calculation. The workload constraint accounts for all active days.
 \begin{align}
 % [C1a] Requires a positive duration for a scheduled segment and zero duration otherwise.
  b_{kot}\le d_{kot}&\le B b_{kot} && \forall k\in\set K,\ o\in\set O,\ t\in\set D \tag{C1a}\label{eq:duration}\\
@@ -350,8 +351,8 @@ last-finish calculation. The effort equality accounts for all active days.
    && \forall k\in\set K,\ o\in\set O,\ t\in\set D \tag{C1d}\label{eq:shift}\\
 % [C1e] Multiplies crew size by working minutes to obtain the segment's person-minutes.
  x_{kot}&=u_{kot}d_{kot} && \forall k\in\set K,\ o\in\set O,\ t\in\set D \tag{C1e}\label{eq:effort}\\
-% [C1f] Requires the segments to supply exactly the effort needed by the operation.
- \sum_{t\in\set D} x_{kot}&=w_{ko} && \forall k\in\set K,\ o\in\set O \tag{C1f}\label{eq:effort-total}\\
+% [C1f] For welding, $r_{ko}=0$. For assembly, $r_{ko}$ equals the final active crew size minus one.
+ 0\le \sum_{t\in\set D} x_{kot}-w_{ko}&\le r_{ko} && \forall k\in\set K,\ o\in\set O \tag{C1f}\label{eq:effort-total}\\
 % [C1g] Takes the earliest scheduled segment start as the operation start.
  s_{ko}&=\min_{t\in\set D}s_{kot} && \forall k\in\set K,\ o\in\set O \tag{C1g}\label{eq:first}\\
 % [C1h] Takes the latest scheduled segment finish as the operation finish.
@@ -363,7 +364,7 @@ last-finish calculation. The effort equality accounts for all active days.
 \noindent\eqref{eq:inactive}\enspace Sets unused endpoints aside so they cannot determine the operation's start or finish.\par
 \noindent\eqref{eq:shift}\enspace Keeps each scheduled segment within its operation's working hours.\par
 \noindent\eqref{eq:effort}\enspace Multiplies crew size by working minutes to obtain the segment's person-minutes.\par
-\noindent\eqref{eq:effort-total}\enspace Requires the segments to supply exactly the effort needed by the operation.\par
+\noindent\eqref{eq:effort-total}\enspace For welding, $r_{ko}=0$. For assembly, $r_{ko}$ equals the final active crew size minus one.\par
 \noindent\eqref{eq:first}\enspace Takes the earliest scheduled segment start as the operation start.\par
 \noindent\eqref{eq:last}\enspace Takes the latest scheduled segment finish as the operation finish.\par
 \endgroup
@@ -372,8 +373,9 @@ The exact endpoints in \eqref{eq:first}--\eqref{eq:last} use
 \texttt{add\_min\_equality} and \texttt{add\_max\_equality}. Each operation
 has positive required effort. Thus at least one daily segment supplies
 a real start and finish. A crew contributes one person-minute per
-worker per minute. Whole-minute durations and exact effort may restrict
-the feasible crew sizes.
+worker per minute. Assembly effort is a deterministic workload estimate. The final minute is
+reserved and billed for the entire crew. Removing it would leave the estimate
+unmet, including when work spans several days.
 
 % [STANDARD] Enforce pointwise capacity with variable integer demands.
 The interval argument in \eqref{eq:labour-pool} enforces each active
@@ -608,8 +610,10 @@ level finish assembly. Sequential mode adds the links between slices.
       && \forall ((\xi,\ell),(\xi',\ell'))\in\set A_G\cup\set A_S,\
             k\in\set K_{\xi'\ell'}
       \tag{C9b}\label{eq:group-start}\\
- F_2&=\max_{k\in\set K} f_{ka}.
-      \tag{C9d}\label{eq:makespan}
+ F_2&=\max_{k\in\set K} f_{ka},
+      \tag{C9d}\label{eq:makespan}\\
+ F_2&\le \bar f.
+      \tag{C9e}\label{eq:finish-deadline}
 \end{align}
 The group boundary is the actual latest finish in its group.
 The successor can start immediately at that time. The makespan is the
@@ -758,16 +762,29 @@ minutes to the repeating assembly calendar starting at the project origin.
 
 % [STANDARD] Calendar-aware propagation of release times and deadlines.
 Before the full model creates its optional work segments, it derives
-release times and deadlines. Welding cannot start before a line can
-complete its initial setup and first cut. For each module, dividing
+release times and deadlines. Welding cannot start before the full kit
+can be cut. For any demanded plate subset, sum the cut minutes and at
+least one setup per distinct type at the shorter setup duration. Divide
+by the number of lines and round up. On at least one line the plate count
+is at least the total count divided by the number of lines, rounded up.
+On at least one line the same statement holds for the distinct type
+count. Separately bound each of those lines by its initial setup and
+the minimum processing for its required count, then take the maximum
+of the three bounds. Convert the resulting working minutes to the
+cutting calendar. For each module, dividing
 welding effort by its useful crew limit and rounding up gives a minimum
 number of welding shift minutes. Starting at that earliest optimistic
 welding completion, propagate across the loading calendars of each
 available path in C7--C8 and retain the earliest possible site delivery.
 
 On an assembly precedence chain, propagate forward from the delivery
-releases using the minimum slice-level work minutes in C9. Propagate
-backward from the project horizon using the same group bounds. The
+releases using the minimum slice-level work minutes in C9. For each
+chain prefix, also bound when cutting can finish all prefix kits using
+the same subset rule. The module using the last prefix cut still needs
+its minimum welding, shipment and assembly time. Use the earliest
+finish over possible recipients of that cut as a prefix finish bound.
+Propagate backward from the project horizon or the supplied completion
+deadline using the same group workload bounds. The
 minimum assembly duration of each module then yields the latest site
 delivery time. Apply the loading calendars in reverse and take the latest
 allowed factory loading start across the available paths as the welding
@@ -778,14 +795,42 @@ and creates a segment only if at least one working minute remains.
 These bounds follow from the existing constraints and are independent
 of the chosen objective and warm-start schedule.
 
-The cost lower bound adds unavoidable baseline cutting time at the
-cheapest line tariff, the minimum number of site deliveries by truck
-capacity at the cheapest site-bound trip tariff, and each required
-placement at the cheapest crane operating tariff compatible with its
-volume. For each labour pool, divide total effort by the maximum minutes
-one worker can supply in a shift, round up, and charge that many
-worker-days at the lower of the core and temporary day tariffs. Each
-term bounds a distinct nonnegative cost component.
+% [STANDARD] Lower bounds by pricing mandatory capacity requirements.
+The cost floor adds four independent component floors.
+\begin{itemize}
+\item Cutting charges the minimum base rate for all cut minutes and
+at least one setup per demanded type, including the first initial setup.
+The resulting workload divided by the full line shift, rounded up,
+bounds the number of paid line-days. Price them at the cheapest daily fee.
+\item A departing load occupies factory stock immediately before loading.
+A newly delivered site load occupies site stock upon arrival. For each
+end, divide total volume by the smaller of truck capacity and that
+location's buffer and round up. These are minimum outbound and inbound
+trip counts. For each candidate direct trip count, charge it at the direct
+tariff and cover the remaining outbound and inbound counts at their
+respective warehouse-leg tariffs. The relaxed tariff is piecewise linear.
+Its minimum over nonnegative direct trip counts occurs at zero or one of
+the two minimum trip counts.
+\item For each labour pool, enumerate paid project lengths and feasible
+core headcounts. All core staff are paid each project day. Temporary
+worker-days are bounded by the daily hiring limit times project length.
+Total worker-days must cover effort at the full shift length. Price the
+shortfall after regular worker-minutes at the overtime rate. Minimizing
+this relaxed charge includes core hiring and wages and temporary wages.
+\item Charge each placement at the cheapest volume-eligible crane's
+operating tariff. Divide total placement minutes by the longest crane
+shift, round up, and charge the resulting active crane-days at the
+cheapest daily fee. Add mandatory contracts in fixed mode or one
+cheapest contract when placements are required in choose mode.
+\end{itemize}
+The sum is a valid cost floor because every full schedule supplies these
+workloads and the terms price separate nonnegative cost components.
+
+% [STANDARD] Completion deadline for an epsilon-constraint cost run.
+For deadline experiments, apply \eqref{eq:finish-deadline} and
+minimize Obj.~1 on that domain. The same deadline can cap a
+makespan run when a replay-verified incumbent meets it. Without a
+supplied deadline, the builder uses the full planning horizon.
 
 A full solve may start from a saved schedule. Independent replay first
 checks the schedule and its two objective values. The encoder matches
@@ -838,6 +883,33 @@ completion of 9,625 minutes and returned a lower bound of 6,664
 minutes. The analytical crane-launch bound is also applied to the full
 model. The relaxed optimum was not proved in this run.
 
+\subsubsection{Constructing an installation-priority incumbent}
+% [STANDARD] Restricted day subproblems and independent full replay.
+The construction notebook groups consecutive installation levels on a
+day and builds manifests in that installation order. It sequences each
+plate type by the first kit needing it, carries cutting-line settings
+between days and fixes the core workforce for the construction pass.
+Each daily CP-SAT subproblem then selects minute-level work, placements,
+routes and trip times. The daily candidate set clears all stock before
+the next day. The notebook stitches these decisions together and
+independently checks the full C1--C12 schedule, including truck return
+overlap, carryover settings, storage, staff and cost. A verified result
+can be used as a hint for the unrestricted build. Daily solver bounds
+apply to the daily candidate sets.
+
+On December 10, this construction verified a same-day completion at
+minute 1,030 for the 28-installation synthetic instance. The warmed
+unrestricted makespan run bounded the optimum below by 935 minutes.
+For the 432-module case with synthetic operating inputs, the 12-day
+witness completed at minute 16,802. The warmed full makespan model,
+capped at that verified incumbent, returned the same completion and an
+8,000-minute lower bound. Both unrestricted makespan gaps remain open.
+Minimizing cost at that 12-day deadline returned 2,010,190,000 Toman
+with a lower bound of 860,490,000 Toman. A separate construction with
+eight core welders and nine core assemblers produced a 17-day schedule
+at 1,913,955,000 Toman, which also replayed through the exact model.
+These are feasible alternatives under synthetic operating inputs.
+
 \subsubsection{Local improvement of a full schedule}
 % [STANDARD] Fix-and-optimize search around a verified incumbent.
 The neighborhood solve starts with a complete verified full schedule
@@ -852,6 +924,283 @@ constraints. Bounding the objective by the seed's makespan retains
 the seed and any strict improvement within this neighborhood.
 The full independent checker evaluates the resulting schedule.
 Solver bounds from this restricted search apply to the neighborhood.
+
+\subsection{Daily planning and minute reconstruction}
+\label{sec:daily-planning}
+% [STANDARD] Daily relaxation and minute-level fix-and-optimize.
+The daily CP-SAT problem is a projection of the reviewed minute model.
+Cutting uses plate-type quantities. Welding uses cohorts of equal module
+type. Assembly uses cohorts of equal type within each slice-level.
+Travel, loading and unloading admit calendar-derived departure and
+arrival day pairs. These pairs include feasible same-day arcs.
+Resource workloads use workdays. The stock bucket closes after events
+at its closing midnight, as in C11. A first work segment starting at
+midnight belongs to the new workday and to the previous stock bucket.
+
+\begin{longtable}{p{2.5cm} p{8cm} p{2.5cm}}
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Notation} & \textbf{Definition} & \textbf{Unit} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$d,d'$ & Workday or stock bucket, from zero through the last day in the
+planning horizon or explicit deadline & [--] \\
+$g$ & Welding or assembly cohort. Sums of cohort work are taken within
+one operation, or within one assembly slice-level & [--] \\
+$n_g,e_g,b_g$ & Cohort size, required effort per module, and useful
+crew limit per module & modules, person-minutes, workers \\
+$h_{gd}$ & Length of day $d$'s work window after intersecting the shift
+with the cohort's optimistic release and deadline envelope & minutes \\
+$R_d,H_d$ & Regular and total shift lengths for the operation or
+equipment under consideration & minutes \\
+$A,E,R,H$ & An integer number of active equipment-days, mandatory
+equipment work, and the largest regular and total equipment shift
+lengths, respectively & days, minutes, minutes, minutes \\
+$c^{\mathrm{day}},c^{\mathrm{ot}}$ & Lowest activation tariff and lowest
+overtime tariff among the eligible equipment & currency quanta per
+day, currency quanta per minute \\
+$s_{gd},f_{gd},w_{gd}$ & First starts, final completions and credited
+effort of cohort $g$ on day $d$. Counts are integers in $[0,n_g]$ and
+effort is an integer in $[0,n_ge_g]$ & modules, person-minutes \\
+$S_{gd},F_{gd},W_{gd}$ & Cumulative first starts, completions and
+credited effort through workday $d$, initially zero. Domains match the
+corresponding daily variables & modules, person-minutes \\
+$u_d,o_d$ & Integer available headcount and overtime effort for the
+operation. Headcount is bounded by core plus temporary limits.
+Overtime is bounded by headcount limit times overtime shift length
+& workers, person-minutes \\
+$v$ & Route arc, indexed by route, loading bucket and arrival bucket & [--] \\
+$m$ & Module type eligible for the arc's load & [--] \\
+$V_m,B_v$ & Volume per module and optimistic load volume capacity on
+arc $v$ & volume quanta \\
+$q_{vm},z_v$ & Nonnegative integer cargo quantity and trip count,
+bounded by type demand and arc dispatch capacity, respectively
+& modules, trips \\
+$L$ & Any stock ledger for a plate type, module type or location
+occupancy & [--] \\
+$I_{Ld},a_{Ld},r_{Ld}$ & Nonnegative integer closing stock, inflow and
+withdrawal in ledger $L$ on day $d$. Initial stock is zero. Demand or
+the location capacity bounds closing stock & units of ledger $L$ \\
+$\widehat F_1,\widehat F_2$ & Daily cost and finish objectives.
+Cost terms and finish use the finite limits of the inputs and horizon
+& currency quanta, project minutes \\
+\end{longtable}
+
+% [STANDARD] Accumulated work and completion balances.
+The solver minimizes either $\widehat F_1$ or $\widehat F_2$ separately.
+The completion objective is the latest assembly slice-level end,
+converted from cumulative assembly working minutes to project minutes.
+The daily cost sums hiring, paid-day core wages, temporary wages,
+overtime, line and crane tariffs, each route's per-trip tariff and
+midnight holding. Assembly effort credits the required work and can
+omit the excess caused by reserving the final crew through a whole
+minute. Daily starts, completions and credits obey the following
+constraints in addition to their cumulative definitions.
+\begin{align}
+e_g F_{gd} \le W_{gd} &\le e_g S_{gd}-(S_{gd}-F_{gd}), &
+W_{gd} &= \sum_{d'=0}^{d} w_{gd'}
+\label{eq:daily-work-credit}\\
+\max(s_{gd},f_{gd}) \le w_{gd} &\le
+ \min(e_g,h_{gd}b_g)(S_{gd}-F_{g,d-1})
+\label{eq:daily-cohort-capacity}\\
+\sum_g w_{gd} &\le H_d u_d, &
+o_d &\ge \sum_g w_{gd}-R_d u_d .
+\label{eq:daily-staffing}
+\end{align}
+Here $d'$ runs through the workdays from zero through $d$.
+An unfinished operation retains at least one person-minute of required
+work. All cohorts start and finish their full demand by the end.
+Core staffing is constant and paid through the finishing workday,
+including any intervening idle days. The eligible cranes receive one
+placement per starting module that needs it. A placement contributes
+its duration to the chosen crane's daily workload and at least the same
+number of person-minutes to assembly credit. Crane workload and overtime
+respect the overlap of crane and assembly shifts. The contract limit,
+fixed contracts, lift eligibility, daily fees and operation tariffs are
+retained.
+
+The assembly slice-level envelopes are expressed on the assembly work
+clock. Their length is at least the existing level workload bound with
+the crane-launch ramp. The optimistic module windows restrict the
+envelopes and day-specific cohort domains. Within a workday, a level can
+credit at most its overlap with that day's assembly shift multiplied
+by the maximum workforce. The envelopes retain slice-level precedence.
+Adjacent levels may still share a day.
+
+Line workloads contain one cut duration per plate and the initial
+setup on each line's first active day. The minimum number of changes
+is at least the number of types cut that day less the number of active
+lines. It is also at least the number of new types introduced project-wide
+that day less the number of first-use lines. Both inequalities follow
+by counting the settings that could already be carried on those lines.
+Each line workload fits its shift, and operating and overtime tariffs
+charge the assigned minutes. The daily model leaves the actual mapping
+of cutting settings to lines and their sequences to minute reconstruction.
+
+% [STANDARD] Pricing a relaxation of aggregate equipment activity.
+For each equipment pool separately, mandatory cutting or placement
+work gives an additional cost floor for its activation and overtime.
+The integer number of active equipment-days is at least the mandatory
+work divided by the largest total shift length, rounded up.
+\begin{equation}
+\min_{A \in \{\lceil E/H\rceil,\ldots,\lceil E/R\rceil\}}
+\left[c^{\mathrm{day}}A+c^{\mathrm{ot}}\max(0,E-RA)\right].
+\label{eq:daily-equipment-floor}
+\end{equation}
+Each active day supplies at most the largest regular window without
+overtime. Above the upper end of the search range, the lower-bound
+overtime is already zero and extra activations cannot reduce the
+relaxed cost. The implementation evaluates the lower endpoint and
+the integer points at and just below the change to zero overtime.
+For labour, the two pools minimize their tariffs at each common paid
+project length. The floor takes the smallest combined tariff over
+those lengths. This preserves the shared paid duration while relaxing
+within-day staffing and operation timing.
+
+% [STANDARD] Aggregate load and fleet-energy bounds.
+Arc capacity uses the truck maximum, capped by the applicable factory
+or site capacity. The complete outgoing load occupies factory volume
+before loading and the incoming load occupies site volume at delivery.
+Each arc's cargo satisfies
+\begin{equation}
+ z_v \le \sum_m q_{vm},\qquad
+ \sum_m V_mq_{vm}\le B_v z_v .
+\label{eq:daily-load}
+\end{equation}
+For any integer number of modules per trip, volumes larger than the
+capacity divided by one more than that number cannot fit in larger
+groups. The master applies the resulting count inequalities. The
+route's dispatch span bounds starts per truck using the full
+round-trip duration. A route's fleet also has a daily truck-minute
+budget. Each arc contributes at least the smaller of the two overlaps
+with that calendar day obtained by starting at its earliest and latest
+allowed minute. The overlap of a fixed-duration interval with a
+calendar day cannot be smaller at an interior start.
+
+% [STANDARD] Necessary production and delivery work for installation prefixes.
+Strengthened work windows apply two further necessary conditions to each
+assembly chain. The cutting release bound minimizes over possible
+numbers of participating lines and counts an initial setup on each.
+Distinct required types beyond that number require changeovers.
+For every prefix ending at a slice-level, count its
+module volume. On each route, greedily put the next optimistic trip
+at its earliest legal start after empty return. Equal route cycle
+lengths make this the earliest sequence for one truck. Multiply the
+service by the route fleet and grant each trip the largest feasible
+load. These clocks give optimistic earliest dates for the last prefix
+dispatch and site receipt. The last dispatch still needs an eligible
+route to site, and the last receipt still requires assembly.
+Warehouse dispatch can begin at the first optimistic warehouse arrival.
+
+At assembly opening and regular unloading close, propagate backward
+through the latest optimistic loading time and the shortest necessary
+weld. This bounds how much cutting work could have supplied already
+started assembly. If any work on a level has started, every
+predecessor level has consumed its full bill of materials. Deduct the
+mandatory cut and setup minutes of those bills. Credit the current
+level at its largest person-minute yield per remaining cut minute,
+rounded up, and divide any residual effort by the maximum assembly
+headcount. This bounds the level completion even if crews can work
+at that full capacity immediately after the cutoff. A separate
+placement-tail inequality requires that placements whose modules still
+need a given number of working minutes finish early enough to leave
+that many working minutes before the level ends.
+
+% [STANDARD] End-of-bucket stock balance and holding.
+Each ledger follows
+\begin{equation}
+ I_{Ld} = I_{L,d-1} + a_{Ld} - r_{Ld}.
+\label{eq:daily-stock}
+\end{equation}
+Cuts add plates and first weld starts withdraw full kits. Factory
+stock includes modules in welding and completed modules awaiting
+loading. Warehouse arrivals and departures update warehouse stock.
+Site stock includes receiving stock and assemblies in progress until
+completion. An arc removes its cargo on the departure bucket and adds
+it on the arrival bucket. Only the bucket-closing volume must fit
+each store and is charged holding. Same-bucket inflows can cover
+outflows irrespective of their minute order. The minute reconstruction
+enforces within-day availability and storage peaks.
+
+\paragraph{Bound validity and reconstruction.}
+Count each minute schedule's cuts, starts, finishes, trip loads and
+placements in their buckets. The credited work is the actual reserved
+effort truncated to the required amount in each final assembly segment.
+Each day's necessary workforce, crane, cutting and fleet inequalities
+follow from the minute intervals. Midnight inventories match the
+minute schedule. Taking actual resource activations, cutting minutes,
+charges where retained, and no more than actual overtime gives a
+feasible projection with $\widehat F_1\le F_1$ and $\widehat F_2=F_2$.
+Existing analytical cost and finish floors remain valid constraints.
+The CP-SAT objective bound from this projection is therefore a lower
+bound for the reviewed objective. A verified incumbent can safely cap
+the objective being minimized. A cost run with an explicit deadline
+certifies that deadline-constrained problem.
+
+A strict minute reconstruction assigns cohort start and completion
+days to interchangeable installations and fixes the daily cut counts,
+route arc trip and cargo totals, staffing and crane contracts.
+It chooses individual manifests, crew segments, crane placements,
+cutting sequences and all minute times. A repair pass can widen the
+operation bands and reopen the other daily choices. Both use the full
+minute constraints over the horizon, so line settings, work remaining,
+vehicle return and occupied stock are linked across all days.
+Independent replay of the extracted minute tables checks all C1--C12
+constraints and recomputes cost and completion before accepting an
+upper bound. Restricted reconstruction statuses do not change the
+global lower bound. No reconstruction conflict cuts are used.
+
+% [STANDARD] Incumbent-based fix-and-optimize.
+When a verified seed is available, a compact minute repair retains
+its cuts, trip timings and manifests. Event-order matching ties each
+plate copy to a weld and each delivered module to an installation.
+Weld work can move between kit readiness and factory loading.
+Assembly can move between its site receipt and a band around the
+seed's assembly days. Staffing, minute segments and crane decisions
+can change. This retains pointwise capacities and holding charges.
+The fixed logistics already satisfy the cut sequence and truck return
+constraints of the seed. The full independent replay checks those
+constraints again. The repair uses its solution only as a verified
+witness and as a subsequent master hint.
+
+The benchmark reports separate elapsed times to the first verified
+schedule, the first newly verified schedule and the first certified
+global gap at or below the configurable target. The global relative
+gap is the upper bound less the lower bound, divided by the larger
+of one and the absolute upper bound. The optional unrestricted minute
+search can also strengthen the lower bound.
+
+On the four-installation verification workbook, the daily makespan
+optimum was 541 minutes. Minute reconstruction verified 553 minutes,
+and the unrestricted minute solver proved 553 optimal. The daily
+cost bound and a strict reconstruction agreed at 88 synthetic
+currency units. An overnight test carried an exact-midnight warehouse
+arrival and a partly assembled module through independent replay.
+
+In a 25-second master and five-second strict reconstruction smoke test
+with four workers, the 432-module makespan and cost masters built
+71,985 and 160,521 variables, respectively. Both returned relaxed plans.
+Strict reconstruction ended with unknown feasibility within its limit.
+The reverified seed schedules gave upper bounds of 16,802 minutes
+and 1,913,955,000 Toman. The global lower bounds were 8,000 minutes
+and 856,490,000 Toman. The resulting gaps were 52.39\% and 55.25\%.
+In a separate fixed replay, strict reconstruction recovered the
+12-day seed at minute 16,802 and its original cost in 3.07 solver
+seconds with one worker. Independent replay verified the reconstruction.
+
+The revised short benchmarks used four workers and separate solver
+limits of 22 seconds for seed repair, 25 for the master and five
+for strict reconstruction. Seed repair used 28,344 variables for
+makespan and 29,339 for cost. Independent replay verified a
+16,792-minute makespan and a cost of 1,913,870,000 Toman, with global
+lower bounds of 8,000 minutes and 869,542,000 Toman, respectively.
+The gaps were 52.36\% and 54.57\%. The strict daily-plan calls
+ended without a minute witness within their short budgets.
 
 The \href{https://or-tools.github.io/docs/pdoc/ortools/sat/python/cp_model.html}
 {OR-Tools CP-SAT reference} documents the scheduling primitives used here.

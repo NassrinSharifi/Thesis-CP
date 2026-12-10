@@ -1,8 +1,217 @@
 # Project status
 
-Updated: 2026-12-09.
+Updated: 2026-12-10. The daily relaxation and minute reconstruction are
+implemented. The tightened formulation and compact seed repair are ready
+for a full rerun. The earlier full runs finished with open global gaps.
+The December 9 results below are the comparison baseline.
 
-Current phase is implementation and verification. The December 9
+## December 10 stronger bounds and compact minute repair
+
+| 432-module objective | Best verified upper bound in smoke | Global lower bound | Gap | Time to verified improvement |
+|---|---:|---:|---:|---:|
+| Makespan | 16,792 min | 8,000 min | 52.36% | 23.53 s |
+| Cost | 1,913,870,000 Toman | 869,542,000 Toman | 54.57% | 23.85 s |
+
+For each objective, the smoke used four workers, seed 0, 22 solver
+seconds for compact repair, 25 for daily planning and five for strict
+reconstruction. Compact repair built 28,344 variables and 36,471
+constraints for makespan, and 29,339 variables and 37,865 constraints
+for cost. It built in under one second for each. Both independently
+verified schedules retain their seed cuts and truck trips. Makespan
+improved by ten minutes. The cost schedule finishes at minute 23,998
+and saves 85,000 Toman in assembly overtime. The cost bound rose by
+13,052,000 Toman from the strengthened activation, overtime and payroll
+workload calculation. The daily master found a plan for each objective.
+Both short strict minute solves returned `UNKNOWN`.
+
+Compact makespan repair starts with 2,810 Boolean and 25,534 other
+integer variables. Its initial presolved representation has 35,628
+Boolean and 11,120 other integers with 427,716 constraints. Compact
+cost repair starts with 2,882 Boolean and 26,457 other integers.
+Presolve yields 38,115 Boolean and 11,907 other integers with 476,468
+constraints. The solver adds clauses during presolve, then propagates
+them further during search. The makespan repair's process peak was
+approximately 0.73 GiB. The cost repair ran second in the same process,
+so its recorded peak also includes the earlier makespan phases.
+
+An additional 20-second daily feasibility check at the old 8,000-minute
+makespan floor ended `UNKNOWN`. This case-study bound stays at 8,000.
+In the one-truck exact regression, the prefix bound accounts for the
+second dispatch waiting on the truck's return. All 16 tests passed,
+including overnight seeded repair and independent objective replay.
+The earlier four-to-eight-worker comparison established no reliable
+speedup. The benchmark keeps four workers on the present laptop.
+
+[Revised makespan smoke](../results/2026-12-10_211216_893920_daily_Structure-Data-v1_makespan/summary.json),
+[revised cost smoke](../results/2026-12-10_211321_218918_daily_Structure-Data-v1_cost/summary.json)
+and [short makespan deadline check](../results/2026-12-10_211446_675525_daily_Structure-Data-v1_makespan/summary.json).
+
+## December 10 full daily benchmark
+
+| Objective | Wall time | Seed reverified | Best daily candidate | Verified upper bound | Global lower bound | Gap |
+|---|---:|---:|---:|---:|---:|---:|
+| Makespan | 26 min 6 s | 0.32 s | 13,704 min | 16,802 min | 8,000 min | 52.39% |
+| Cost | 26 min 23 s | 0.75 s | 1,131,509,161.914450 Toman | 1,913,955,000 Toman | 856,490,000 Toman | 55.25% |
+
+Both runs used four workers, seed 0 and a 1,200-second daily certification
+setting. The certification phases entered search after about 10 seconds
+for makespan and 17 seconds for cost. They improved their relaxed
+candidates from 16,415 minutes and 1,378,568,756.095875 Toman, respectively.
+The global bounds stayed at the analytical floors throughout.
+
+Initial strict and repair calls returned `UNKNOWN` for both objectives.
+Presolve proved the final makespan reconstruction infeasible for its
+fixed reconstruction choices. The final cost reconstruction returned
+`UNKNOWN`. The original independently replayed seeds therefore remain
+the best verified schedules. Both time to a newly verified schedule
+and time to the 0.1% global gap are unobserved in these runs. The evidence
+identifies two separate problems for the next experiment. The master
+needs stronger certificate propagation, and its daily choices need
+more flexible minute repair. Extending the same configuration would
+repeat a search that improved relaxed candidates without moving the
+verified gap over the observed budget.
+
+[Full makespan run](../results/2026-12-10_195848_868192_daily_Structure-Data-v1_makespan/summary.json)
+and [full cost run](../results/2026-12-10_202621_916678_daily_Structure-Data-v1_cost/summary.json).
+
+### Model size in the completed full runs
+
+| Phase | Boolean variables before / after presolve | Other integer variables before / after | Constraints before / after |
+|---|---:|---:|---:|
+| Daily makespan | 23,796 / 21,990 | 48,189 / 40,838 | 78,700 / 70,903 |
+| Daily cost | 58,500 / 57,018 | 102,021 / 95,774 | 176,913 / 174,361 |
+| Strict minute makespan | 66,013 / 63,003 | 143,190 / 111,265 | 313,467 / 269,610 |
+| Strict minute cost | 66,619 / 63,372 | 142,774 / 113,345 | 313,619 / 270,498 |
+| Minute repair, makespan | 47,238 / 60,738 | 157,398 / 142,153 | 308,175 / 337,201 |
+| Minute repair, cost | 47,267 / 88,368 | 157,366 / 142,666 | 308,221 / 393,750 |
+| Earlier full minute makespan capped at 16,802 | 54,329 / 103,568 | 197,734 / 181,470 | 366,005 / 491,582 |
+
+The initial daily makespan constraints comprise 75,272 linear, 3,427
+maximum/minimum and one division. The initial daily cost constraints
+comprise 169,729 linear, 7,183 maximum/minimum and one division. The
+earlier full minute makespan model includes 12,534 intervals, 30
+cumulatives and two no-overlap constraints. The counts describe the named
+model and scope. The makespan cap limits its daily build to 12 days.
+The unrestricted cost run uses the workbook's 24 days. Presolve can
+create Boolean literals and clauses alongside its reductions.
+
+## December 10 daily planning results
+
+The daily master counts plate cuts, cohort work and consolidated route
+loads. It retains same-day flow, staffing and equipment workload budgets,
+slice-level precedence and midnight stocks. Strict reconstruction and
+widened repair both solve the full minute constraints. Independent replay
+recomputes stock and resource histories and the objective values. The
+analytical floors, daily solver bound and optional unrestricted minute
+bound have global scope within the selected horizon or deadline.
+
+The 14-test regression suite checks same-day warehouse forwarding,
+direct transport, comparison against exact one- and two-installation
+optima, and a strict reconstruction with a midnight warehouse arrival
+and overnight assembly in progress. With the four-installation workbook,
+the daily makespan optimum was 541 minutes. Strict reconstruction gave
+578 and repair gave 553 minutes, which unrestricted minute search proved
+optimal. The run first verified a schedule after 0.53 seconds and
+certified its target gap after 5.01 seconds. The daily cost bound and
+strict reconstruction both reached 88 synthetic currency units in
+0.57 seconds from launch. See the [small makespan run](../results/2026-12-10_194855_887188_daily_dummy_scale_M2_P4_L2_makespan/summary.json)
+and [small cost run](../results/2026-12-10_194900_916398_daily_dummy_scale_M2_P4_L2_cost/summary.json).
+
+| 432-module objective | Master size (variables / constraints) | Relaxed candidate | Verified upper bound | Global lower bound | Gap |
+|---|---:|---:|---:|---:|---:|
+| Makespan | 71,985 / 78,700 | 16,530 min | 16,802 min | 8,000 min | 52.39% |
+| Cost | 160,521 / 176,913 | 1,583,122,596.952 Toman | 1,913,955,000 Toman | 856,490,000 Toman | 55.25% |
+
+The matched smoke used four workers, seed 0, OR-Tools 9.15.6755 and
+budgets of 25 seconds for the master and five seconds for strict
+reconstruction. Both masters found daily plans. Both minute calls
+ended `UNKNOWN` and the verified seeds supplied the upper bounds.
+First verified schedules arrived at 0.25 seconds for makespan and
+1.57 seconds for cost. There was no new verified schedule or time to
+the 0.1% target. A prior 18-second smoke with default probing stopped
+in presolve for both objectives. A 24-second run with probing disabled
+reached search for makespan. With probing disabled and one presolve
+iteration both objectives produced plans. The budgets changed along
+with presolve settings, so these are diagnostic runs. The cost-first
+process reached a cumulative peak resident set of 1.81 GiB. See the
+[makespan smoke](../results/2026-12-10_195040_633857_daily_Structure-Data-v1_makespan/summary.json)
+and [cost smoke](../results/2026-12-10_194953_100323_daily_Structure-Data-v1_cost/summary.json).
+
+Launch either full objective from `notebooks/07_daily_benchmark.ipynb`.
+Its initial target is 0.1% and its daily certification budget is 1,200
+solver seconds. The 24-day cost run has no makespan cap by default.
+The makespan run uses the verified seed finish as a safe cap. The smoke
+shows the pipeline operates at full size and that near-optimality is
+still an open question. No case-study Pareto point is certified.
+
+A separate full-size fixed replay projected the 12-day witness into
+the daily keys, imposed the strict reconstruction constraints and
+fixed the saved minute decisions. It independently verified the original
+16,802-minute finish and cost in 3.07 solver seconds with one worker.
+This tests that the strict path preserves the known executable plan.
+[Fixed-projection replay](../results/2026-12-10_195435_227828_daily_432_fixed_projection/summary.json)
+
+## December 10 deadline and scalability results
+
+The 28-installation diagnostic has two slices, 20 plate types and 112
+required cuts. Cutting requires at least 538 line-minutes against 1,620
+on day one. Welding requires 2,112 person-minutes against 9,720. The
+ordered assembly levels require at least 332 working minutes within the
+600-minute shift. Peak storage, kit releases, truck returns and level
+precedence are verified by the executable timetable. Grouping large modules
+into the same initial truckload made that fixed candidate infeasible.
+Prioritizing early installation kits and using contiguous manifests
+produced a verified 1,030-minute finish (17:10 on day one). In a 25-second
+warmed and capped unrestricted makespan run, the incumbent stayed at
+1,030 and the valid floor rose from 902 to 935 minutes (9.22% gap). A
+separate one-day cost run verified 158,444,000 Toman at minute 1,080,
+with a 114,758,000 Toman bound (27.57% gap).
+
+The 432-module case with synthetic operating inputs cannot finish in
+one day. Its 1,728 cuts and 237 required plate types need at least 7,556
+line-minutes including setups against 1,620 available. Welding, outbound
+truck dispatches and ordered assembly independently fail day-one capacity.
+The ordered levels alone need at least 2,734 assembly working minutes.
+At least 51 factory loads are required by the 5 m3 buffer, with an
+optimistic combined day-one fleet limit of 30.
+
+The installation-priority construction in `notebooks/06_priority_packing.ipynb`
+verified two consecutive levels per day over 12 days. It finished at
+minute 16,802 (day 12 at 16:02) and cost 2,010,190,000 Toman. The completion
+time is 48.03% below the December 9 best verified schedule of 32,332 minutes.
+The unrestricted makespan run capped at the incumbent built 252,063
+variables and 366,005 constraints. It replayed the hint and returned
+the same completion at a global lower bound of 8,000 minutes (52.39% gap).
+It spent 114.71 solver seconds with a 100-second setting and four workers.
+The new unconditional analytic cost floor is 856,490,000 Toman. The
+100-second unrestricted cost run verified the hint during fixed replay
+but ended `UNKNOWN` during subsequent presolve. The 2,010,190,000 Toman
+schedule remains a verified upper bound independently of that status.
+With completion capped at 16,802 minutes, the cost run reached search
+and returned the same cost after 122.13 solver seconds, against a
+deadline-specific floor of 860,490,000 Toman (57.19% gap). A separate
+cost-oriented construction with eight core welders and nine core
+assemblers verified a 17-day schedule at 1,913,955,000 Toman. These two
+verified alternatives show an observed time–cost trade-off. The slower
+witness uses 34 temporary welder-days and 36 temporary assembler-days,
+compared with 66 and 72 respectively for the faster schedule. Its 101
+site deliveries include five direct trips, compared with 44 direct trips
+out of 107 site deliveries for the faster schedule. The unconditional
+cost floor and the cheaper witness imply a 55.25% remaining cost gap.
+The cheaper witness also replayed through the unrestricted encoding with
+its decisions fixed. A separate construction with ten core staff per
+pool yielded an 18-day, 1,999,995,000 Toman witness dominated by the
+17-day witness. A cost-oriented construction with 12 core staff per pool
+verified an intermediate 16-day schedule at minute 22,678 and a cost of
+1,977,680,000 Toman.
+
+The construction and global runs establish feasible solutions and stronger
+bounds. The gaps still preclude a near-optimality claim for the case study.
+These results supplied the seeds and floor comparison for the daily pilot.
+
+## December 9 comparison baseline
+
+The December 9
 formulation describes the compact CP-SAT encoding of the reviewed model.
 
 - `formulation/main.tex` and `formulation/main.pdf` hold the deterministic

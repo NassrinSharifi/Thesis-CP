@@ -107,6 +107,24 @@ class ModelVerification(TestCase):
         self.assertEqual(calendar.finish(boundary), 1080)
         self.assertEqual(calendar.start(boundary), 1440 + 480)
 
+    def test_cost_deadline_keeps_the_exact_boundary(self) -> None:
+        """C9e excludes minute 528 and preserves the known 529-minute handoff."""
+        routes = deepcopy(self.instance.routes)
+        routes["FS"]["trucks"] = 0
+        instance = replace(self.instance, routes=routes)
+        solver = cp.CpSolver()
+        solver.parameters.num_workers = 1
+        solver.parameters.max_time_in_seconds = 10
+        impossible = build_model(instance, "cost", finish_limit=528)
+        self.assertEqual(solver.solve(impossible.model), cp.INFEASIBLE)
+        boundary = build_model(instance, "cost", finish_limit=529)
+        self.assertEqual(solver.solve(boundary.model), cp.OPTIMAL)
+        self.assertEqual(solver.value(boundary.finish), 529)
+        values = [solver.value(value) for value in
+                  (boundary.cost, boundary.finish, boundary.parts["first_delivery"])]
+        checked = verify(instance, extract(instance, boundary, solver), *values)
+        self.assertTrue(checked["passed"], checked["errors"])
+
     def test_assembly_relaxation_bound_and_replay(self) -> None:
         """The assembly projection bounds the known full optimum and passes C1–C4/C9."""
         built = build_assembly_relaxation(self.instance)

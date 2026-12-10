@@ -1,0 +1,12 @@
+{
+  "status": "INFEASIBLE",
+  "bound": 0.0,
+  "seconds": 0.0625213,
+  "workers": 4,
+  "seed": 0,
+  "objective": "makespan",
+  "scope": "one day, fixed cuts and cargo",
+  "variables": 1160,
+  "constraints": 1664,
+  "last_cut": 909
+}

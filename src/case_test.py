@@ -171,7 +171,7 @@ def direct_start_hint(instance: Instance, plan: CaseTestPlan) -> dict:
             maximum = min(instance.bands[module.band]["assembly_crew_limit"],
                           people["assembly"])
             allowed = [crew for crew in range(1, maximum + 1)
-                       if data["effort"] % crew == 0 and data["effort"] // crew >= data["placement"]]
+                       if (data["effort"] + crew - 1) // crew >= data["placement"]]
             if not allowed:
                 raise ValueError(f"No crew size supports placement for {mid}")
             crew = max(allowed)
@@ -190,7 +190,7 @@ def direct_start_hint(instance: Instance, plan: CaseTestPlan) -> dict:
                 start = max(start, crane_free[crane])
                 crane_free[crane] = start + delta
                 placements[crane, day, mid] = 1
-            end = start + data["effort"] // crew
+            end = start + (data["effort"] + crew - 1) // crew
             if end > offset + labour["assembly"]["end_min"]:
                 raise ValueError(f"Assembly start schedule exceeds shift on day {day}")
             work[mid, "assembly", day] = (start, end, crew)

@@ -1,0 +1,24 @@
+{
+  "status": "UNKNOWN",
+  "bound": 16727.0,
+  "seconds": 35.1333363,
+  "workers": 4,
+  "seed": 0,
+  "scope": "fixed cuts, days and cargo",
+  "variables": 18901,
+  "constraints": 28547,
+  "pattern": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ]
+}

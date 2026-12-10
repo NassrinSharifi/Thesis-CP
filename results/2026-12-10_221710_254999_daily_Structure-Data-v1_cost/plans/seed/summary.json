@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "errors": [],
+  "completion_min": 16802,
+  "total_cost_cu": 2010190000000000,
+  "first_site_delivery_min": 666,
+  "site_start_day": 0
+}
