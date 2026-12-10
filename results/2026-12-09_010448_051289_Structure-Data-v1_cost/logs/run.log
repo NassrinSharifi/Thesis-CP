@@ -1,0 +1,23 @@
+Loading workbook snapshots
+Loaded 432 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0x435d7fabc997b992)
+#Variables: 366'885 (#bools: 3'721 #ints: 24'941 in objective) (267'982 primary variables)
+  - 64'223 Booleans in [0,1]
+  - 157 different domains in [0,960000000000] with a largest complexity of 25.
+#kBoolAnd: 3'237 (#enforced: 3'237) (#literals: 6'474)
+#kCumulative: 54 (#intervals: 25'056, #optional: 22'464, #variable_sizes: 23'760, #variable_demands: 20736)
+#kElement: 1'020
+#kExactlyOne: 324 (#literals: 648)
+#kIntDiv: 4'644
+#kIntProd: 41'472
+#kInterval: 25'704 (#enforced: 23'112)
+#kLinMax: 52'297 (#expressions: 143'838)
+#kLinear1: 106'590 (#enforced: 106'589 #multi: 3'454)
+#kLinear2: 289'235 (#enforced: 197'237 #multi: 2'586) (#complex_domain: 1'727)
+#kLinear3: 16'029 (#enforced: 9'933 #multi: 1'293)
+#kLinearN: 4'321 (#enforced: 3'454) (#terms: 38'875)
+#kNoOverlap: 2 (#intervals: 648, #optional: 648)
+Solving objective cost
+Solver status: UNKNOWN
+Run finished

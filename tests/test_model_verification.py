@@ -5,14 +5,20 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 from ortools.sat.python import cp_model as cp
 
 from src.case_test import plan_case_test
 from src.instance import load_instance
-from src.model import build_model
+from src.inventory import _later_midnights
+from src.model import build_assembly_relaxation, build_model
+from src.neighborhood import restrict_to_tail
+from src.results import write_json, write_tables
 from src.schedule import extract, verify
 from src.solve import RunSettings, run
+from src.warm_start import install_warm_start
+from src.work_windows import WorkCalendar, group_work_minutes, work_windows
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,10 +66,99 @@ class ModelVerification(TestCase):
         self.assertTrue(result["passed"], result["errors"])
         # 480 opening + 13 cutting/setup + 6 welding + 24 trips + 6 assembly.
         self.assertEqual(result["completion_min"], 529)
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            write_json(folder / "summary.json", result)
+            write_tables(folder / "tables", tables)
+            replay = build_model(instance, "makespan")
+            seed = install_warm_start(replay, instance, folder, 10, folder / "hint.log")
+            self.assertTrue(seed["verified"])
+            self.assertEqual(seed["completion_min"], 529)
+            self.assertEqual(seed["hinted_variables"], len(replay.model.proto.variables))
+            neighborhood = restrict_to_tail(replay, instance, 1, 0)
+            self.assertEqual(neighborhood["movable_trips"], 2)
+            self.assertEqual(replay.model.validate(), "")
+            self.assertEqual(solver.solve(replay.model), cp.OPTIMAL)
+            self.assertLessEqual(solver.value(replay.finish), 529)
         tables["cargo"][1]["quantity"] += 1
         result = verify(instance, tables, *values)
         self.assertFalse(result["passed"])
         self.assertTrue(any("balance" in error for error in result["errors"]))
+
+    def test_work_windows_follow_the_slice_policy(self) -> None:
+        """Only sequential assembly propagates windows between distinct slices (C9)."""
+        first = self.instance.modules[0]
+        second = replace(first, id="second", slice=first.slice + 1)
+        instance = replace(self.instance, modules=[first, second], days=2)
+        parallel, _ = work_windows(instance)
+        sequential, _ = work_windows(replace(instance, policy="sequential"))
+        self.assertEqual(parallel[first.id, "assembly"], parallel[second.id, "assembly"])
+        self.assertLess(sequential[first.id, "assembly"][1], parallel[first.id, "assembly"][1])
+        self.assertGreater(
+            sequential[second.id, "assembly"][0], parallel[second.id, "assembly"][0],
+        )
+        self.assertLessEqual(sequential[first.id, "weld"][1], parallel[first.id, "weld"][1])
+
+    def test_work_calendar_distinguishes_shift_finish_from_next_start(self) -> None:
+        """A working-minute boundary may span a closed overnight period (C1–C3)."""
+        calendar = WorkCalendar(opening=480, closing=1080)
+        boundary = calendar.elapsed(1080)
+        self.assertEqual(calendar.elapsed(1440 + 480), boundary)
+        self.assertEqual(calendar.finish(boundary), 1080)
+        self.assertEqual(calendar.start(boundary), 1440 + 480)
+
+    def test_assembly_relaxation_bound_and_replay(self) -> None:
+        """The assembly projection bounds the known full optimum and passes C1–C4/C9."""
+        built = build_assembly_relaxation(self.instance)
+        solver = cp.CpSolver()
+        solver.parameters.num_workers = 1
+        self.assertEqual(solver.solve(built.model), cp.OPTIMAL)
+        finish = solver.value(built.finish)
+        self.assertLessEqual(finish, 518)
+        checked = verify(self.instance, extract(self.instance, built, solver),
+                         None, finish, None, assembly_releases=built.parts["assembly_releases"])
+        self.assertTrue(checked["passed"], checked["errors"])
+
+    def test_crane_launch_bound_counts_delayed_crew(self) -> None:
+        """One crane can start only one two-person crew during its first four minutes."""
+        module = self.instance.modules[0]
+        modules = [replace(module, id=f"test-{i}") for i in range(4)]
+        assembly = {f"{module.level}:{module.band}": {"effort": 20, "placement": 4}}
+        labour = deepcopy(self.instance.labour)
+        labour["assembly"].update(core_limit=4, temp_limit=0)
+        bands = deepcopy(self.instance.bands)
+        bands[module.band]["assembly_crew_limit"] = 2
+        instance = replace(self.instance, modules=modules, assembly=assembly, labour=labour,
+                           bands=bands, crane_limit=1)
+        self.assertEqual(group_work_minutes(instance, modules), 20)
+        self.assertEqual(group_work_minutes(instance, modules, placement_ramp=True), 22)
+
+    def test_network_cut_assignment_preserves_kit_availability(self) -> None:
+        """Check the large-case cut encoding on a hand-checkable kit."""
+        instance = self.instance
+        with patch("src.cutting.INDEXED_CUT_LIMIT", 0):
+            built = build_model(instance, "makespan")
+        solver = cp.CpSolver()
+        solver.parameters.num_search_workers = 1
+        solver.parameters.max_time_in_seconds = 10
+        self.assertEqual(solver.solve(built.model), cp.OPTIMAL)
+        tables = extract(instance, built, solver)
+        result = verify(instance, tables, solver.value(built.cost), solver.value(built.finish),
+                        solver.value(built.parts["first_delivery"]))
+        self.assertTrue(result["passed"], result["errors"])
+        self.assertEqual(result["completion_min"], 518)
+
+    def test_events_at_midnight_count_in_that_snapshot(self) -> None:
+        """Check the exact C11 boundary rule for volume-night charges."""
+        instance = replace(self.instance, days=2)
+        model = cp.CpModel()
+        times = (0, 1, 1439, 1440, 1441, 2880)
+        values = [_later_midnights(model, instance, model.new_constant(t), str(t))
+                  for t in times]
+        solver = cp.CpSolver()
+        solver.parameters.num_search_workers = 1
+        self.assertEqual(solver.solve(model), cp.OPTIMAL)
+        self.assertEqual([solver.value(value) for value in values], [2, 2, 2, 2, 1, 1])
 
     def test_capacity_below_module_blocks_welding(self) -> None:
         """All-time factory capacity includes welding work in progress (C10e)."""

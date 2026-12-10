@@ -3,12 +3,13 @@
 Standalone CP-SAT project for prefabricated steel gridshell production,
 transportation, storage, and construction scheduling.
 
-Status (2026-12-08): the annotated review and subsequent walkthrough are incorporated into
-`formulation/main.tex` and its compiled `formulation/main.pdf`. The draft
-uses type counts for stock and truck loads, minute timing for work and
-deliveries, and aggregate storage capacity at all times. The first site
-delivery sets the site start day. Crane placement occupies only the start
-of assembly, and factory loading and site unloading fit regular shifts.
+Status (2026-12-09): `formulation/main.tex` and its compiled
+`formulation/main.pdf` describe the compact CP-SAT implementation.
+The formulation uses an exact-demand cutting sequence, trip manifests,
+pointwise storage intervals, and direct midnight holding charges. The
+first site delivery sets the site start day. Crane placement occupies
+only the start of assembly, and factory loading and site unloading fit
+regular shifts.
 The [formulation review log](docs/FORMULATION_REVIEW_LOG.md) records the
 applied review changes. Identical repeated slices share one ordered level set.
 
@@ -23,7 +24,7 @@ parameters described in `data/README.md`. Agent configuration is under
 | --- | --- |
 | `data/raw/` | Unmodified structure and synthetic input workbooks |
 | `data/parameters/` | Synthetic case-study and small verification parameters |
-| `formulation/` | Active mathematical review draft `main.tex` and compiled `main.pdf` |
+| `formulation/` | Active formulation `main.tex` and synchronized `main.pdf` |
 | `src/` | Excel loader, model, schedule checker, run driver, and exports |
 | `notebooks/` | Editable run settings and pipeline entry point |
 | `tests/` | Feasibility and run-archiving checks |
@@ -81,16 +82,53 @@ check each plate and module against its buffer at every minute, including when
 a level's total volume exceeds that buffer. All occupied volume clears each day;
 the test has zero overnight holding cost. Any bound or proof reported is
 for this restricted candidate set. The small notebook exercises the reviewed
-model's full candidate sets and stock reservoirs.
+model's full candidate sets and pointwise stock capacities.
 
 Use `notebooks/03_case_study_full.ipynb` for the reviewed, unrestricted
 formulation on the same structure and scenario. It has a separate run cell
-per objective, with 1,800 solver seconds, a 0.01% relative target and zero
-absolute gap tolerance. Run one objective at a time. Model construction
-precedes the search timer and may need a higher-memory machine at this size.
+per objective, with four CP-SAT workers, 1,800 solver seconds, a 0.01%
+relative target and zero absolute gap tolerance. Run one objective at a time.
+The notebook selects a verified schedule for each objective. A separate
+one-worker CP-SAT pass fixes its decisions and completes the hint. The
+optimization pass then searches the full model with those values as a hint.
+The cost cell uses the improved local incumbent when its saved
+verification is available, and uses the cost pilot's probing level of zero.
+The makespan cell uses OR-Tools' default probing.
+The full build has 345,555 variables, 477,437 constraints and 18,366
+candidate work segments before presolve on this instance. The optimization
+timer includes internal CP-SAT presolve.
+The summary records model construction, warm-start completion, search start,
+and the first incumbent separately.
 The tqdm display uses elapsed solver time and reports the incumbent, best
 bound, and gap as they change. The summary distinguishes the gap target
 from an exact optimum proof.
+
+The exact model includes shift workload inequalities and calendar-aware
+makespan and unavoidable-cost lower bounds derived from the input.
+Before creating work segments, it intersects each day with implied releases
+and deadlines from the cut, shipment and installation calendars.
+
+Use `notebooks/04_assembly_makespan_bound.ipynb` to diagnose makespan
+with the assembly-only CP-SAT relaxation. It retains assembly labour,
+cranes, shift windows, and slice-level precedence. The reported best
+bound applies to the full makespan problem with the same inputs and
+slice policy. The saved work and placement tables are verified for the
+assembly relaxation. The crane-launch workload bound is enabled in the
+full encoding as well.
+
+Use `notebooks/05_tail_neighborhood.ipynb` to improve a verified makespan
+schedule. It frees the timing of the last slice-levels and their eligible
+upstream activities while keeping the full physical model and the seed's
+cut order, routes, manifests, core staffing and crane contracts.
+The result summary compares a fully verified schedule with the seed.
+Solver bounds apply only to that neighborhood.
+
+The full build uses one cutting slot per required plate, groups route
+manifests into trips, and checks occupied volume with intervals. A compact
+permutation constraint handles interchangeable copies without a dense
+plate-type or cargo matrix. Holding costs count the midnight boundaries
+crossed by stock intervals. Exports still include pointwise balances and
+each midnight's inventory for independent verification.
 
 Open `summary.json` in a run folder for the result, solver settings, notebook
 and input provenance, and artifact paths. `logs/solver.log` is the CP-SAT

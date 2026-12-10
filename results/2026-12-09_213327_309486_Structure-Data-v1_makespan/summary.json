@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-09_213327_309486_Structure-Data-v1_makespan",
+  "started_at": "2026-12-09T21:33:27.309486+03:30",
+  "status": "ABORTED",
+  "pipeline_status": "ERROR",
+  "search_scope": "reviewed_model",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\transport_storage.xlsx",
+    "notebook": "notebooks\\03_case_study_full.ipynb",
+    "results": "results",
+    "policy": "sequential",
+    "objective": "makespan",
+    "time_limit_s": 180,
+    "relative_gap": 0.0,
+    "absolute_gap": 0.0,
+    "workers": 8,
+    "seed": 0,
+    "console_log": false,
+    "case_test": false,
+    "currency": "Toman",
+    "show_progress": false,
+    "warm_start_run": "results\\2026-12-08_234657_646680_Structure-Data-v1_makespan",
+    "warm_start_time_limit_s": 120.0
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {},
+  "files": [
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_assembly.xlsx",
+    "inputs/structure/Structure-Data-v1.xlsx",
+    "logs/bounds.csv",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "logs/start_hint.log",
+    "notebook/03_case_study_full.ipynb",
+    "summary.json"
+  ],
+  "error": "Benchmark process exited with code 1 during eight-worker search without a final CP-SAT response.",
+  "search_start_s": 120.0,
+  "first_solution_s": 118.8908198
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-09_225920_715905_Structure-Data-v1_assembly_relaxation",
+  "started_at": "2026-12-09T22:59:20.715905+03:30",
+  "status": "FEASIBLE",
+  "pipeline_status": "COMPLETE",
+  "search_scope": "assembly_relaxation",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\transport_storage.xlsx",
+    "notebook": "notebooks\\04_assembly_makespan_bound.ipynb",
+    "results": "results",
+    "policy": "sequential",
+    "objective": "makespan",
+    "time_limit_s": 180,
+    "relative_gap": 0.0,
+    "absolute_gap": 0.0,
+    "workers": 4,
+    "seed": 0,
+    "console_log": false,
+    "case_test": false,
+    "currency": "Toman",
+    "show_progress": false,
+    "warm_start_run": "results\\2026-12-08_234657_646680_Structure-Data-v1_makespan",
+    "warm_start_time_limit_s": 120.0,
+    "cp_model_probing_level": null,
+    "assembly_relaxation": true
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\04_assembly_makespan_bound.ipynb",
+      "snapshot": "notebook/04_assembly_makespan_bound.ipynb",
+      "sha256": "7c4bb1d8609f663d90773a70bf7104e334ff0f6c40db07aa73fcaf39daeebed8"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs/structure/Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "files": [
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_assembly.xlsx",
+    "inputs/structure/Structure-Data-v1.xlsx",
+    "logs/bounds.csv",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "logs/start_hint.log",
+    "notebook/04_assembly_makespan_bound.ipynb",
+    "plots/search_bounds.png",
+    "plots/search_gap.png",
+    "summary.json",
+    "tables/cargo.csv",
+    "tables/crane_contracts.csv",
+    "tables/cuts.csv",
+    "tables/modules.csv",
+    "tables/placements.csv",
+    "tables/staff.csv",
+    "tables/trips.csv",
+    "tables/work.csv",
+    "verification.json"
+  ],
+  "assembly_seed_preparation_s": 0.1263159000000087,
+  "verified_assembly_seed_cap_min": 10685,
+  "build_time_s": 0.3556192000005467,
+  "model_variables": 11835,
+  "model_constraints": 18207,
+  "candidate_work_segments": 1584,
+  "analytic_lower_bounds": {
+    "completion_min": 6664
+  },
+  "warm_start": {
+    "status": "OPTIMAL",
+    "solve_time_s": 0.19999650000000002,
+    "completion_min": 10685,
+    "verified": true
+  },
+  "warm_start_total_s": 0.5582133999996586,
+  "ortools_parameters": "random_seed: 0\nmax_time_in_seconds: 180\nlog_search_progress: true\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false\nnum_workers: 4",
+  "search_start_s": 17.84,
+  "first_solution_s": 17.8013103,
+  "solve_time_s": 180.86646190000002,
+  "best_bound": 6664.0,
+  "has_solution": true,
+  "objective_value": 9625,
+  "absolute_gap": 2961.0,
+  "relative_gap": 0.30763636363636365,
+  "relative_gap_target_met": false,
+  "exact_optimum_proven": false,
+  "completion_min": 9625,
+  "schedule_verified": true,
+  "total_time_s": 182.76151479999953
+}

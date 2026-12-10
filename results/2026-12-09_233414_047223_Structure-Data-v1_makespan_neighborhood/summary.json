@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-09_233414_047223_Structure-Data-v1_makespan_neighborhood",
+  "started_at": "2026-12-09T23:34:14.047223+03:30",
+  "status": "FEASIBLE",
+  "pipeline_status": "COMPLETE",
+  "search_scope": "makespan_neighborhood",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\transport_storage.xlsx",
+    "notebook": "notebooks\\05_tail_neighborhood.ipynb",
+    "results": "results",
+    "policy": "sequential",
+    "objective": "makespan",
+    "time_limit_s": 90,
+    "relative_gap": 0.0,
+    "absolute_gap": 0.0,
+    "workers": 4,
+    "seed": 0,
+    "console_log": false,
+    "case_test": false,
+    "currency": "Toman",
+    "show_progress": true,
+    "warm_start_run": "results\\2026-12-09_232016_836473_Structure-Data-v1_makespan_neighborhood",
+    "warm_start_time_limit_s": 120.0,
+    "cp_model_probing_level": null,
+    "assembly_relaxation": false,
+    "neighborhood_levels": 4,
+    "neighborhood_lookback_days": 2
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\05_tail_neighborhood.ipynb",
+      "snapshot": "notebook/05_tail_neighborhood.ipynb",
+      "sha256": "ec5bb1faa0466012f2c1142aa7d4e0b837ef12ed0ee5fac0724aef3f0ab9d2e8"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs/structure/Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "files": [
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_assembly.xlsx",
+    "inputs/structure/Structure-Data-v1.xlsx",
+    "logs/bounds.csv",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "logs/start_hint.log",
+    "notebook/05_tail_neighborhood.ipynb",
+    "plots/costs.png",
+    "plots/daily_completions.png",
+    "plots/inventory_factory.png",
+    "plots/inventory_site.png",
+    "plots/inventory_warehouse.png",
+    "plots/resource_01_line_L1.png",
+    "plots/resource_02_line_L2.png",
+    "plots/resource_03_line_L3.png",
+    "plots/resource_04_labour_weld.png",
+    "plots/resource_05_labour_assembly.png",
+    "plots/resource_06_crane_C1.png",
+    "plots/resource_07_crane_C2.png",
+    "plots/resource_08_truck_FW.png",
+    "plots/resource_09_truck_FS.png",
+    "plots/resource_10_truck_WS.png",
+    "plots/search_bounds.png",
+    "plots/search_gap.png",
+    "plots/trips_by_route.png",
+    "plots/work_assembly.png",
+    "plots/work_weld.png",
+    "summary.json",
+    "tables/cargo.csv",
+    "tables/costs.csv",
+    "tables/crane_contracts.csv",
+    "tables/cuts.csv",
+    "tables/inventory_events.csv",
+    "tables/inventory_profile.csv",
+    "tables/midnight_stock.csv",
+    "tables/modules.csv",
+    "tables/placements.csv",
+    "tables/resource_profile.csv",
+    "tables/staff.csv",
+    "tables/trips.csv",
+    "tables/work.csv",
+    "verification.json"
+  ],
+  "build_time_s": 8.59349199999997,
+  "model_variables": 345555,
+  "model_constraints": 477942,
+  "candidate_work_segments": 18366,
+  "analytic_lower_bounds": {
+    "cost_cu": 506608000000000,
+    "completion_min": 6664
+  },
+  "warm_start": {
+    "status": "OPTIMAL",
+    "solve_time_s": 6.187827700000001,
+    "hinted_variables": 345555,
+    "cost_cu": 2941571563921404,
+    "completion_min": 32332,
+    "verified": true
+  },
+  "warm_start_total_s": 15.166295299999547,
+  "neighborhood": {
+    "slice_levels": [
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        11
+      ]
+    ],
+    "selected_modules": 72,
+    "first_movable_day": 18,
+    "seed_completion_min": 32332,
+    "movable_work_segments": 864,
+    "movable_cuts": 432,
+    "movable_trips": 8,
+    "fixed_variables": 118000
+  },
+  "neighborhood_time_s": 1.5387795000006008,
+  "ortools_parameters": "random_seed: 0\nmax_time_in_seconds: 90\nlog_search_progress: true\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false\nnum_workers: 4",
+  "search_start_s": 31.18,
+  "first_solution_s": 31.1198377,
+  "solve_time_s": 90.42581100000001,
+  "best_bound": 29378.0,
+  "has_solution": true,
+  "objective_value": 32282,
+  "absolute_gap": 2904.0,
+  "relative_gap": 0.08995725171922433,
+  "relative_gap_target_met": false,
+  "exact_optimum_proven": false,
+  "completion_min": 32282,
+  "total_cost_cu": 2942104960383035,
+  "first_site_delivery_min": 632,
+  "site_start_day": 0,
+  "schedule_verified": true,
+  "total_cost_currency": "2942104960.383035",
+  "total_time_s": 123.73517600000014
+}

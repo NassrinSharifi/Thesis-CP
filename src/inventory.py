@@ -3,91 +3,82 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
 
 from ortools.sat.python import cp_model as cp
 
-from .instance import DAY, ROUTES, Instance
+from .instance import DAY, Instance
 
 
-@dataclass(frozen=True)
-class Event:
-    """A C10 event with a constant change and optional activation."""
-
-    minute: cp.IntVar | cp.LinearExpr
-    change: int
-    active: cp.IntVar | bool
+def _later_midnights(
+    model: cp.CpModel, instance: Instance, minute: cp.IntVar, name: str,
+) -> cp.LinearExpr:
+    """Count end-of-day boundaries at or after a stock event (C11a)."""
+    positive = model.new_int_var(0, instance.horizon - 1, f"{name}_before")
+    earlier = model.new_int_var(0, instance.days - 1, f"{name}_earlier_midnights")
+    model.add_max_equality(positive, [0, minute - 1])
+    model.add_division_equality(earlier, positive, DAY)
+    return instance.days - earlier
 
 
 def add_inventory(model: cp.CpModel, instance: Instance, parts: dict) -> dict:
-    """Add type and volume reservoirs and return C11 midnight snapshots."""
-    events = defaultdict(list)
+    """Constrain C10 occupancy intervals and return C11 volume-nights.
 
-    def post(key: tuple, minute, change: int, active=True) -> None:
-        if change:
-            events[key].append(Event(minute, change, active))
+    Each plate and module occupies half-open intervals through its route.
+    Pairing copies of a type with eventual users preserves all aggregate C10
+    schedules because copies are interchangeable. The holding rate is
+    constant by location, so C11 can sum the midnight contributions of
+    interval endpoints. The checker reconstructs all original daily balances.
+    """
+    occupancy = defaultdict(list)
+    holding = defaultdict(list)
+    cached_weights = {}
 
-    for cut in parts["cuts"].values():
-        for plate, flag in cut["plates"].items():
-            post(("plate", plate), cut["end"], 1, flag)
-            post(("volume", "F"), cut["end"], instance.plate_volume[plate], flag)
+    def charge(location: str, time, change: int, name: str, active=None) -> None:
+        if not change or not instance.storage[location]["holding"]:
+            return
+        if time.index not in cached_weights:
+            cached_weights[time.index] = _later_midnights(model, instance, time, name)
+        weight = cached_weights[time.index]
+        if active is not None:
+            paid = model.new_int_var(0, instance.days, f"{name}_active_midnights")
+            model.add(paid == weight).only_enforce_if(active)
+            model.add(paid == 0).only_enforce_if(~active)
+            weight = paid
+        holding[location].append((weight, change))
+
+    def occupy(location: str, start, end, volume: int, name: str, active=None) -> None:
+        length = model.new_int_var(0, instance.horizon, f"{name}_duration")
+        if active is None:
+            interval = model.new_interval_var(start, length, end, name)
+        else:
+            interval = model.new_optional_interval_var(start, length, end, active, name)
+        occupancy[location].append((interval, volume))
+        charge(location, start, volume, f"{name}_in", active)
+        charge(location, end, -volume, f"{name}_out", active)
 
     for module in instance.modules:
-        weld_start, weld_end = parts["endpoints"][module.id, "weld"]
-        ass_start, ass_end = parts["endpoints"][module.id, "assembly"]
+        mid = module.id
+        weld_start = parts["endpoints"][mid, "weld"][0]
+        ass_end = parts["endpoints"][mid, "assembly"][1]
         volume = instance.module_volume[module.type]
-        kit_volume = 0
-        for plate, quantity in instance.bom[module.type].items():
-            post(("plate", plate), weld_start, -quantity)
-            kit_volume += quantity * instance.plate_volume[plate]
-        post(("volume", "F"), weld_start, volume - kit_volume)
-        post(("F", module.type), weld_end, 1)
-        post(("S", module.type), ass_start, -1)
-        post(("volume", "S"), ass_end, -volume)
+        factory_load, delivered, via, warehouse_in, warehouse_out = parts["shipments"][mid]
+        for index, (plate, cut_end) in enumerate(parts["plate_kits"][mid]):
+            occupy("F", cut_end, weld_start, instance.plate_volume[plate],
+                   f"{mid}_plate_{index}")
+        occupy("F", weld_start, factory_load, volume, f"{mid}_factory")
+        occupy("S", delivered, ass_end, volume, f"{mid}_site")
+        if warehouse_in is not None:
+            occupy("W", warehouse_in, warehouse_out, volume, f"{mid}_warehouse", via)
 
-    for (route, _), trip in parts["trips"].items():
-        origin, destination = ROUTES[route]
-        for module, bits in trip["bits"].items():
-            for exponent, flag in enumerate(bits):
-                count = 2**exponent
-                volume = count * instance.module_volume[module]
-                post((origin, module), trip["start"], -count, flag)
-                post((destination, module), trip["arrival"], count, flag)
-                post(("volume", origin), trip["start"], -volume, flag)
-                post(("volume", destination), trip["arrival"], volume, flag)
+    for location, entries in occupancy.items():
+        intervals, volumes = zip(*entries)
+        model.add_cumulative(intervals, volumes, instance.storage[location]["capacity"])
 
-    midnight = {}
-    for (kind, key), entries in events.items():
-        if kind == "volume":
-            capacity = instance.storage[key]["capacity"]
-        elif kind == "plate":
-            capacity = instance.plate_demand[key]
-        else:
-            capacity = instance.type_demand[key]
-        model.add_reservoir_constraint_with_active(
-            [entry.minute for entry in entries],
-            [entry.change for entry in entries],
-            [entry.active for entry in entries],
-            0, capacity,
-        )
-
-    for location, data in instance.storage.items():
-        entries = events["volume", location]
-        for day in range(instance.days):
-            boundary = (day + 1) * DAY
-            charges = []
-            for index, entry in enumerate(entries):
-                happened = model.new_bool_var(f"midnight_{location}_{day}_{index}")
-                model.add(entry.minute <= boundary).only_enforce_if(happened)
-                if entry.active is True:
-                    model.add(entry.minute > boundary).only_enforce_if(~happened)
-                else:
-                    model.add_implication(happened, entry.active)
-                    model.add(entry.minute > boundary).only_enforce_if(
-                        [~happened, entry.active],
-                    )
-                charges.append(entry.change * happened)
-            occupied = model.new_int_var(0, data["capacity"], f"stock_{location}_{day}")
-            model.add(occupied == sum(charges))
-            midnight[location, day] = occupied
-    return midnight
+    volume_nights = {}
+    for location, changes in holding.items():
+        amounts, coefficients = zip(*changes)
+        limit = instance.storage[location]["capacity"] * instance.days
+        total = model.new_int_var(0, limit, f"holding_{location}_volume_nights")
+        model.add(total == cp.LinearExpr.weighted_sum(amounts, coefficients))
+        volume_nights[location] = total
+    return volume_nights

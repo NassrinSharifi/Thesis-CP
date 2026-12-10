@@ -1,0 +1,26 @@
+Loading workbook snapshots
+Loaded 432 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0xa82cb98bef87d7ad)
+#Variables: 346'473 (#ints: 1 in objective) (256'642 primary variables)
+  - 61'955 Booleans in [0,1]
+  - 356 different domains in [0,960000000000] with a largest complexity of 25.
+#kBoolAnd: 3'237 (#enforced: 3'237) (#literals: 6'474)
+#kCumulative: 54 (#intervals: 22'788, #optional: 20'196, #variable_sizes: 21'492, #variable_demands: 18468)
+#kElement: 1'020
+#kExactlyOne: 324 (#literals: 648)
+#kIntDiv: 4'644
+#kIntProd: 36'936
+#kInterval: 23'436 (#enforced: 20'844)
+#kLinMax: 47'761 (#expressions: 130'230)
+#kLinear1: 60'583 (#enforced: 60'581 #multi: 3'454)
+#kLinear2: 280'163 (#enforced: 197'237 #multi: 2'586) (#complex_domain: 1'727)
+#kLinear3: 16'029 (#enforced: 9'933 #multi: 1'293)
+#kLinearN: 4'370 (#enforced: 3'454) (#terms: 81'517)
+#kNoOverlap: 2 (#intervals: 648, #optional: 648)
+Completing saved warm start from results\2026-12-08_234657_646680_Structure-Data-v1_makespan
+Saved warm start verified: {'status': 'OPTIMAL', 'solve_time_s': 6.7112088000000005, 'hinted_variables': 346473, 'cost_cu': 3136790000000000, 'completion_min': 33932, 'verified': True}
+Solving objective makespan
+Solver status: FEASIBLE
+Independently replaying schedule
+Run finished

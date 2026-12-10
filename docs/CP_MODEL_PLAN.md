@@ -219,3 +219,74 @@ origin volume release at departure, and module-specific precedence.
   semantics for this candidate set. A feasibility-checked starting schedule
   is supplied on retries. Record the scope so the resulting solver bounds
   cannot be mistaken for bounds on the unrestricted formulation.
+
+## Compact exact CP-SAT encoding
+
+The case-study full runs use the same physical rules and allow the same
+choices as the reviewed formulation. The following code encodings replace
+the dense candidate and inventory representations:
+
+- **Cutting.** Concatenate all used cuts in line order, then by start
+  minute on each line. An arbitrary C5 schedule can be mapped to this
+  ordering, and splitting the sequence by line and day recovers its used
+  positions. Adjacent settings retain the same setup and changeover rules.
+- **Transport.** For each route, order the carried modules by trip. A trip
+  group has one truck interval, a bounded running cargo volume, and a
+  shared loading start. Any collection of used trips can be arranged this
+  way. Both routes remain available to each module.
+- **Inventory.** Match interchangeable plate copies to kits and same-type
+  modules to installations. Every feasible type stock history admits such
+  a matching by consuming available copies in event order. The interval
+  volumes then reproduce the minute-level C10 stock changes.
+- **Holding.** For an event at minute (m), the number of applicable
+  midnights is the number of project days minus the integer quotient of
+  `max(0, m - 1)` by the minutes per day. Applying that weight to each
+  signed stock change reproduces the total C11 holding charge. The
+  checker still computes the individual midnight stock balances.
+- **Crane.** Reserve each placement once, using the day of its first
+  assembly segment. Charge a crane-day fee exactly when at least one
+  placement uses that crane on that day.
+
+## Full-model solve protocol
+
+- Retain the unhinted December 9 runs as the baseline. Use the independently
+  verified restricted schedules as feasible starting points. Translate
+  plate and shipment matches, complete the assignments with fixed hints
+  in a separate CP-SAT solve, and independently check the completed schedule
+  before passing it to unrestricted optimization.
+- Add redundant daily labour workload limits, a makespan lower bound from
+  assembly shift capacity and the level chains, and a cost lower bound from
+  mandatory cutting, site deliveries, worker-days and crane placement.
+  These bounds preserve the reviewed feasible schedules.
+- Compare CP-SAT worker counts with equal optimization settings and record
+  both the incumbent and lower-bound trajectories. Model construction and
+  seed completion have separate timings. The optimization timer includes
+  internal presolve.
+- In the full encoding, derive calendar-aware work releases from minimum
+  cut and welding times, shipment calendars and the assembly chains.
+  Propagate deadlines backward from the project horizon through assembly
+  and the same shipment calendars. Intersect these windows with each
+  working shift before creating optional segments. Consider both routes
+  and use only implied bounds for either objective.
+- For the separate makespan diagnostic, solve the assembly projection
+  with the original labour, crane, and level constraints and optimistic
+  material releases. Whole-project schedules project into this model.
+  An independently verified assembly-only witness may cap the relaxation
+  at its incumbent. Both encodings strengthen the time bound by limiting
+  the rate at which each level can start additional crane-placed modules.
+- For schedule improvement, start from a verified full incumbent and
+  retime its most recently completed slice-levels and the associated
+  upstream activity. Preserve the cut order, route and cargo decisions,
+  core staffing and crane contracts. Check each candidate with the full
+  independent verifier and keep its reported bound scoped to the
+  neighborhood.
+
+## From the test instance to an engineering case
+
+The 24-day calendar belongs to the synthetic solver test. The
+engineering case needs calibrated work durations, rates, resource
+availability, shifts and logistics inputs, and a planning horizon that
+covers credible schedules. Report project dates or days and retain the
+within-shift precision required to establish resource feasibility.
+Benchmark scaling with increasing horizons before running the full
+engineering case. The objectives remain completion time and cost.

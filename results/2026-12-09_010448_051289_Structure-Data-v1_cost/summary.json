@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-09_010448_051289_Structure-Data-v1_cost",
+  "started_at": "2026-12-09T01:04:48.051289+03:30",
+  "status": "UNKNOWN",
+  "pipeline_status": "COMPLETE",
+  "search_scope": "reviewed_model",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\transport_storage.xlsx",
+    "notebook": "notebooks\\03_case_study_full.ipynb",
+    "results": "results",
+    "policy": "sequential",
+    "objective": "cost",
+    "time_limit_s": 1800,
+    "relative_gap": 0.0001,
+    "absolute_gap": 0.0,
+    "workers": 4,
+    "seed": 0,
+    "console_log": false,
+    "case_test": false,
+    "currency": "Toman",
+    "show_progress": true
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\03_case_study_full.ipynb",
+      "snapshot": "notebook/03_case_study_full.ipynb",
+      "sha256": "e45faddd7e294e282625ebb835d5d7a39707036e158b4a9bc10ec3dee986c96b"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs/structure/Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "files": [
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_assembly.xlsx",
+    "inputs/structure/Structure-Data-v1.xlsx",
+    "logs/bounds.csv",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "notebook/03_case_study_full.ipynb",
+    "plots/search_bounds.png",
+    "summary.json"
+  ],
+  "build_time_s": 10.276516800000536,
+  "model_variables": 366885,
+  "model_constraints": 544929,
+  "ortools_parameters": "random_seed: 0\nmax_time_in_seconds: 1800\nlog_search_progress: true\nnum_search_workers: 4\nabsolute_gap_limit: 0\nrelative_gap_limit: 0.0001\nlog_to_stdout: false",
+  "solve_time_s": 1905.9931778,
+  "best_bound": 246592000000000.0,
+  "has_solution": false,
+  "total_time_s": 1934.4102641000027
+}

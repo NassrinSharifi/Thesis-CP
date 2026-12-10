@@ -25,12 +25,21 @@ def extract(instance: Instance, built: BuiltModel, solver: cp.CpSolver) -> Table
         result["modules"].append(
             {"module": m.id, "type": m.type, "slice": m.slice, "level": m.level,
              "band": m.band, "volume_vu": instance.module_volume[m.type]})
-    for (line, day, slot), row in parts["cuts"].items():
+    for (line, day, slot), row in parts.get("cuts", {}).items():
         if solver.value(row["active"]):
             plate = next(p for p, flag in row["plates"].items() if solver.value(flag))
             result["cuts"].append(
                 {"line": line, "day": day, "slot": slot, "plate": plate,
                  "start_min": solver.value(row["start"]), "end_min": solver.value(row["end"])})
+    cut_slots = Counter()
+    for row in parts.get("cutting_sequence", ()):
+        line = parts["cutting_lines"][solver.value(row["line"])]
+        plate = parts["cutting_types"][solver.value(row["plate"])]
+        day = solver.value(row["day"])
+        result["cuts"].append(
+            {"line": line, "day": day, "slot": cut_slots[line, day], "plate": plate,
+             "start_min": solver.value(row["start"]), "end_min": solver.value(row["end"])})
+        cut_slots[line, day] += 1
     for (module, operation, day), row in parts["work"].items():
         if solver.value(row["active"]):
             result["work"].append(
@@ -47,10 +56,17 @@ def extract(instance: Instance, built: BuiltModel, solver: cp.CpSolver) -> Table
     for (crane, day, module), (active, start, duration) in parts["placements"].items():
         if solver.value(active):
             start_min = solver.value(start)
+            if day is None:
+                day = start_min // DAY
             result["placements"].append(
                 {"crane": crane, "module": module, "day": day, "start_min": start_min,
                  "end_min": start_min + duration})
-    for (route, index), row in parts["trips"].items():
+    types = {m.id: m.type for m in instance.modules}
+    assigned = defaultdict(Counter)
+    for route, modules in parts.get("shipment_assignments", {}).items():
+        for module, index in modules.items():
+            assigned[route, solver.value(index)][types[module]] += 1
+    for (route, index), row in parts.get("trips", {}).items():
         if solver.value(row["active"]):
             trip = f"{route}-{index + 1}"
             start, arrival = solver.value(row["start"]), solver.value(row["arrival"])
@@ -60,8 +76,9 @@ def extract(instance: Instance, built: BuiltModel, solver: cp.CpSolver) -> Table
                  "load_end_min": start + data["load_min"],
                  "unload_start_min": arrival - data["unload_min"], "arrival_min": arrival,
                  "return_end_min": solver.value(row["end"])})
-            for kind, count in row["counts"].items():
-                quantity = solver.value(count)
+            loads = ({kind: solver.value(count) for kind, count in row["counts"].items()}
+                     if "counts" in row else assigned[route, index])
+            for kind, quantity in loads.items():
                 if quantity:
                     result["cargo"].append(
                         {"trip": trip, "type": kind, "quantity": quantity,
@@ -87,8 +104,8 @@ def _sweep(intervals: list[tuple[int, int, int]]) -> list[tuple[int, int]]:
 
 
 def verify(
-    instance: Instance, tables: Tables, solver_cost: int, solver_finish: int,
-    solver_delivery: int,
+    instance: Instance, tables: Tables, solver_cost: int | None, solver_finish: int,
+    solver_delivery: int | None, *, assembly_releases: dict[str, int] | None = None,
 ) -> dict:
     """Replay the extracted schedule and reconcile C1–C12 and both objectives.
 
@@ -146,7 +163,8 @@ def verify(
         equipment("line", line, day, start, end, instance.lines[line], instance.cutting)
         event("plate", plate, end, 1, line)
         event("volume", "F", end, instance.plate_volume[plate], line)
-    require(counts == Counter(instance.plate_demand), "Cut count differs from plate demand")
+    if assembly_releases is None:
+        require(counts == Counter(instance.plate_demand), "Cut count differs from plate demand")
 
     staff = {(r["operation"], r["day"]): r for r in tables["staff"]}
     grouped = defaultdict(list)
@@ -168,8 +186,11 @@ def verify(
     for module in instance.modules:
         band = instance.bands[module.band]
         volume = instance.module_volume[module.type]
-        for operation, effort in (("weld", band["weld_person_min"]),
-                                  ("assembly", instance.assembly_at(module)["effort"])):
+        efforts = {}
+        if assembly_releases is None:
+            efforts["weld"] = band["weld_person_min"]
+        efforts["assembly"] = instance.assembly_at(module)["effort"]
+        for operation, effort in efforts.items():
             segments = grouped[module.id, operation]
             if not segments:
                 errors.append(f"{module.id} has no {operation} segments")
@@ -193,6 +214,9 @@ def verify(
                 event("F", module.type, end, 1, module.id)
             else:
                 levels[module.slice, module.level].append((start, end))
+                if assembly_releases is not None:
+                    require(start >= assembly_releases[module.id],
+                            f"Assembly precedes optimistic delivery for {module.id}")
                 event("S", module.type, start, -1, module.id)
                 event("volume", "S", end, -volume, module.id)
 
@@ -205,6 +229,8 @@ def verify(
                     <= min(start for start, _ in levels[after]),
                     f"Level precedence {before} → {after}")
     for operation, tariff in instance.labour.items():
+        if assembly_releases is not None and operation != "assembly":
+            continue
         core = staff[operation, 0]["core"]
         require(0 <= core <= tariff["core_limit"], f"{operation} core staffing limit")
         cost("core_hiring", operation, core * tariff["hire"])
@@ -244,6 +270,14 @@ def verify(
     for mid, module in module_map.items():
         require(placements[mid] == bool(instance.assembly_at(module)["placement"]),
                 f"Incorrect placement count for {mid}")
+
+    if assembly_releases is not None:
+        for key, intervals in pools.items():
+            for minute, usage in _sweep(intervals):
+                require(0 <= usage <= capacity_checks[key], f"{key} at minute {minute}")
+        require(finish == solver_finish <= instance.horizon,
+                "Assembly completion differs from model or exceeds the horizon")
+        return {"passed": not errors, "errors": errors, "completion_min": finish}
 
     cargo = defaultdict(list)
     for row in tables["cargo"]:
