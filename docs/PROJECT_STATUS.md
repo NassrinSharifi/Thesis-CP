@@ -7,6 +7,13 @@ day planning and short-window scheduling in CP-SAT for the fixed-fabrication
 example. It matches the full-minute reference on all six scenario/finish-day
 comparisons. Earlier formulations remain in Git history.
 
+The [28-module validation and 432-module smoke](DAY_PLANNING_VALIDATION.md)
+certify the 28-module standard case at one day and the four-worker stress
+case at two days. The short assembly windows independently replay both
+scenarios and a fixed-logistics 432-module witness. The inexpensive daily
+cost candidates remain unresolved or infeasible in strict minute
+reconstruction. The 432-module global optimum remains open.
+
 The December 10 daily relaxation, full-horizon minute reconstruction and
 compact seed repair are implemented. The earlier full runs finished with
 open global gaps. The December 9 results below are the comparison baseline.

@@ -53,6 +53,12 @@ fabrication and day-one deliveries under one-truck, overtime and two-truck
 scenarios. The full-minute reference certifies the results for the matched
 inputs. Larger instances and broader decision choices remain to be tested.
 
+The [28-module validation and 432-module smoke](DAY_PLANNING_VALIDATION.md)
+test daily choices with strict reconstruction and test one-day assembly
+windows around independently replayed upstream commitments. The next
+implementation question is constructing an executable plan from new daily
+choices while preserving the general boundary state.
+
 **[STANDARD] Objectives and scope.** Minimize project duration in days and
 total cost as separate objectives. Fabrication starts the project clock and
 the last module installation ends it. Use deterministic operating inputs

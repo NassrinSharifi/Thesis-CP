@@ -509,6 +509,34 @@ These counts reflect the scope of the fixed two-module example. The pilot
 enumerates daily profiles and adds no Benders cuts. Broader logistics choices,
 memory use and runtime at project scale remain open.
 
+\paragraph{28-module validation and 432-module smoke test.}
+The daily master in the 28-module checks allows production, staffing and
+routing decisions. Strict reconstruction tests the resulting daily counts
+with precise timing. The one-day assembly scheduler is an additional
+incumbent procedure. It uses fixed production and transport, fixes each
+assembly segment's day, crew and duration, and retimes its start together
+with any placement. A cumulative constraint enforces the available crew,
+exclusive intervals enforce each crane's availability, and a reservoir
+balances site arrivals against installation completions. State snapshots
+link the site stock and remaining assembly work across days. Upstream
+settings, stocks and trips are carried from the fixed timetable. An
+independent full schedule replay checks the resulting witness.
+
+The standard 28-module case is certified at one day, with verified cost
+158,444,000 Toman and lower bound 115,454,000 Toman. With four assemblers,
+required work is 2,604 person-minutes against day-one capacity of 2,400.
+The stress case is certified at two days. Its verified cost and lower
+bound round to 165,895,778 and 117,099,347 Toman. The windows carry 19
+modules into day two. Strict reconstruction of the standard cold daily
+cost plan remains unresolved. The fixed stress plan is infeasible.
+
+In the 432-module smoke test, assembly retiming lowers the cost of a
+verified 12-day witness from 2,010,190,000 to 2,005,410,000 Toman. The
+largest window has 180 original variables. A daily retry with a hint
+and reduced presolve finds a relaxed candidate whose reconstruction
+remains unresolved. Bounds are six to twelve days for completion and
+874,392,000 to 2,005,410,000 Toman under a day-12 deadline.
+
 \begin{thebibliography}{2}
 \bibitem{hooker2007}
 J. N. Hooker (2007).

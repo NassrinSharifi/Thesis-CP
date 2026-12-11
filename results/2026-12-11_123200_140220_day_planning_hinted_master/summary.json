@@ -1,0 +1,52 @@
+{
+  "ortools": "9.15.6755",
+  "workers": 4,
+  "seed": 0,
+  "incumbent": {
+    "passed": true,
+    "errors": [],
+    "completion_min": 16802,
+    "total_cost_cu": 2010190000000000,
+    "first_site_delivery_min": 666,
+    "site_start_day": 0,
+    "completion_day": 12
+  },
+  "seed_source": "results/2026-12-10_185445_483217_priority_packing/case_study",
+  "quantum": "0.000001",
+  "daily_master": {
+    "day": {
+      "status": "UNKNOWN",
+      "budget_s": 20,
+      "variables": 72754,
+      "constraints": 79689,
+      "solver_s": 20.5488706,
+      "first_solver_incumbent_s": null,
+      "process_peak_rss_bytes": 945614848,
+      "analytic_day_lower_bound": 6,
+      "day_lower_bound": 6
+    },
+    "cost": {
+      "status": "FEASIBLE",
+      "budget_s": 20,
+      "variables": 72753,
+      "constraints": 79688,
+      "solver_s": 20.2675027,
+      "first_solver_incumbent_s": 10.082690700000057,
+      "process_peak_rss_bytes": 1093877760,
+      "bound": 874392000000000,
+      "analytic_bound": 874392000000000,
+      "candidate_cost": 1272416100472440,
+      "candidate_day": 12
+    },
+    "strict_reconstruction": {
+      "status": "UNKNOWN",
+      "budget_s": 12,
+      "variables": 205187,
+      "constraints": 310002,
+      "solver_s": 11.539371000000001,
+      "first_solver_incumbent_s": null,
+      "process_peak_rss_bytes": 1093877760,
+      "bound": 0
+    }
+  }
+}

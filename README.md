@@ -20,6 +20,8 @@ applied review changes. Identical repeated slices share one ordered level set.
 
 Start with the [two-module day-planning walkthrough](docs/TWO_MODULE_PILOT.md)
 for the new CP-SAT pilot and its full-minute comparison.
+The [day-planning validation](docs/DAY_PLANNING_VALIDATION.md) records the
+28-module comparisons and the bounded 432-module smoke run.
 
 The CP-SAT implementation runs each objective separately. Start with the small
 verification notebook, then use the case-study test with synthetic Toman
