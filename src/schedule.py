@@ -14,7 +14,9 @@ from .model import BuiltModel
 Tables = dict[str, list[dict[str, Any]]]
 
 
-def extract(instance: Instance, built: BuiltModel, solver: cp.CpSolver) -> Tables:
+def extract(
+    instance: Instance, built: BuiltModel, solver: cp.CpSolver | cp.CpSolverSolutionCallback,
+) -> Tables:
     """Extract active decisions into stable timetable records (C1–C9)."""
     parts = built.parts
     result: Tables = {table: [] for table in (

@@ -54,6 +54,17 @@ the reopened 36-module tail independently replayed at 51,411 minutes.
 The day-35 experiment leaves the verified makespan and global lower bound
 unchanged. Reproduce it from the
 [tail comparison notebook](../notebooks/10_reviewed_day35_tail.ipynb).
+Repeating both arms with 120 solver seconds each again returned
+`UNKNOWN` without a verified day-35 schedule.
+[120-second tail comparison](../results/2026-12-11_184751_868291_reviewed_day35_tail_comparison/summary.json).
+
+The [reviewed 1% gap notebook](../notebooks/11_reviewed_gap_search.ipynb)
+sets the verified project-gap target to 0.01 and runs unrestricted minute
+search without a solver time limit after the bounded warm-up phases.
+During unrestricted search it saves independently replayed incumbent
+improvements and records global bound updates in the certificate log.
+Smoke tests of this stopping and reporting workflow certified both
+objectives on the two-module synthetic input.
 
 [The final-day welding test](DAY_PLANNING_VALIDATION.md#final-day-weld-to-loading-bound)
 excluded the two diagnosed cost plans and preserved the two verified

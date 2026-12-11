@@ -169,6 +169,13 @@ two fixed-prefix minute neighborhoods from the reviewed day-36 schedule.
 The notebook records the budgets, solver status, and full replay of any
 new timetable.
 
+Use the [1% gap notebook](notebooks/11_reviewed_gap_search.ipynb) to run
+one reviewed objective at a time. It starts with bounded warm-up phases,
+then searches the unrestricted minute model without a solver time limit.
+The benchmark checks the target against an independently replayed
+incumbent and a valid global bound. Follow the run in
+`logs/certificate.csv` and the active phase's solver log.
+
 The reviewed makespan run uses the day-36 incumbent as its cap. The
 reviewed cost run keeps a 50-day horizon with no project deadline. Both
 verify the starting timetable, try a compact repair, then test a new

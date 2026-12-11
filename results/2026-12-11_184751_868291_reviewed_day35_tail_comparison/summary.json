@@ -1,0 +1,46 @@
+{
+  "scope": "restricted minute neighborhoods with a common fixed prefix",
+  "prefix_days": 31,
+  "deadline_days": 35,
+  "budget_seconds_per_arm": 120,
+  "workers": 2,
+  "random_seed": 0,
+  "cp_model_probing_level": 0,
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+  "ortools": "9.15.6755",
+  "currency_quantum": "0.000001",
+  "inputs_sha256": {
+    "data/raw/Structure-Data-v1.xlsx": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9",
+    "data/parameters/review/production_assembly.xlsx": "5e47ad8df504d4af74039d620a6c8dc256b1ccc5690eff137c18e56b1bab967e",
+    "data/parameters/review/transport_storage.xlsx": "0692326ac24548d566d6cad6122bc49ea29d6138215b5805db070ba1395def47"
+  },
+  "seed_run": "results/2026-12-11_165643_002726_review_priority_packing/targeted_makespan_checks/prefix_34_through_36",
+  "seed_replay": {
+    "passed": true,
+    "errors": [],
+    "completion_min": 51411,
+    "total_cost_cu": 3217924929892000,
+    "first_site_delivery_min": 805,
+    "site_start_day": 0
+  },
+  "arms": {
+    "fixed_manifests": {
+      "status": "UNKNOWN",
+      "reopened_levels": 0,
+      "tail_modules": 72,
+      "build_seconds": 0.16872379999995246,
+      "solver_seconds": 120.0101417,
+      "variables": 5691,
+      "constraints": 7876
+    },
+    "reopened_manifests": {
+      "status": "UNKNOWN",
+      "reopened_levels": 2,
+      "tail_modules": 72,
+      "build_seconds": 0.20765589999996337,
+      "solver_seconds": 120.0668213,
+      "variables": 6695,
+      "constraints": 9204
+    }
+  }
+}

@@ -21,7 +21,7 @@ from ortools.sat.python import cp_model as cp
 from .daily import build_daily, project_schedule
 from .daily_reconstruction import build_reconstruction, build_seed_repair
 from .instance import DAY, load_instance
-from .model import build_model
+from .model import BuiltModel, build_model
 from .results import write_json, write_tables
 from .schedule import extract, verify
 from .warm_start import _hint_schedule, load_full_schedule
@@ -29,7 +29,11 @@ from .warm_start import _hint_schedule, load_full_schedule
 
 @dataclass(frozen=True)
 class DailyBenchmark:
-    """Workbook, scope, gap threshold and phase settings for a benchmark."""
+    """Workbook, scope, gap threshold and phase settings for a benchmark.
+
+    Set exact_seconds to None for unrestricted minute search without a
+    solver time limit, or to zero to skip that phase.
+    """
 
     structure: Path
     production: Path
@@ -47,7 +51,7 @@ class DailyBenchmark:
     reconstruction_seconds: float = 60
     repair_seconds: float = 120
     certificate_seconds: float = 1200
-    exact_seconds: float = 0
+    exact_seconds: float | None = 0
     repair_slack_days: int = 1
     daily_probing_level: int = 0
     daily_presolve_iterations: int = 1
@@ -124,9 +128,11 @@ def run_daily_benchmark(settings: DailyBenchmark, root: Path = Path(".")) -> Pat
     bound. An objective cap comes only from a verified incumbent.
     """
     budgets = (settings.planning_seconds, settings.reconstruction_seconds,
-               settings.repair_seconds, settings.certificate_seconds, settings.exact_seconds)
+               settings.repair_seconds, settings.certificate_seconds)
     if (settings.objective not in {"makespan", "cost"} or settings.policy not in
             {"sequential", "parallel"} or not all(isfinite(x) and x >= 0 for x in budgets)
+            or (settings.exact_seconds is not None
+                and (not isfinite(settings.exact_seconds) or settings.exact_seconds < 0))
             or settings.planning_seconds <= 0 or not 0 <= settings.gap_target < 1
             or settings.repair_slack_days < 0 or settings.workers < 1
             or settings.daily_probing_level < 0 or settings.daily_presolve_iterations < 1
@@ -153,7 +159,11 @@ def run_daily_benchmark(settings: DailyBenchmark, root: Path = Path(".")) -> Pat
     try:
         with (folder / "logs/certificate.csv").open("w", newline="", encoding="utf-8") as log:
             _benchmark(settings, root, folder, summary, csv.writer(log), log.flush, clock)
-    except BaseException as error:
+    except KeyboardInterrupt:
+        summary.update(status="INTERRUPTED", elapsed_seconds=perf_counter() - clock)
+        write_json(folder / "summary.json", summary)
+        raise
+    except Exception as error:
         summary.update(status="FAILED", error=repr(error), elapsed_seconds=perf_counter() - clock)
         write_json(folder / "summary.json", summary)
         raise
@@ -260,8 +270,16 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
             return best_values[1]
         return settings.finish_limit
 
-    def solve_phase(model: cp.CpModel, phase: str, budget: float, build_s: float,
-                    global_scope: bool) -> tuple[cp.CpSolver, cp.CpSolverStatus]:
+    def building(phase: str) -> None:
+        """Publish the phase before model construction starts."""
+        summary.update(active_phase=phase, active_stage="building")
+        record(phase, "build_start")
+        write_json(folder / "summary.json", summary)
+
+    def solve_phase(
+        model: cp.CpModel, phase: str, budget: float | None, build_s: float,
+        global_scope: bool, live_model: BuiltModel | None = None,
+    ) -> tuple[cp.CpSolver, cp.CpSolverStatus]:
         """Run a phase and persist its solver log, size and timing."""
         validation = model.validate()
         if validation:
@@ -269,7 +287,8 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
         solver = cp.CpSolver()
         solver.parameters.num_workers = settings.workers
         solver.parameters.random_seed = settings.random_seed
-        solver.parameters.max_time_in_seconds = budget
+        if budget is not None:
+            solver.parameters.max_time_in_seconds = budget
         solver.parameters.log_search_progress = True
         solver.parameters.log_to_stdout = False
         if phase.startswith("daily_"):
@@ -280,11 +299,33 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
             solver.parameters.max_presolve_iterations = 1
         if global_scope:
             solver.best_bound_callback = lambda value: bound(value, phase, solver)
+        callback = None
+        if live_model is not None:
+            class LiveIncumbents(cp.CpSolverSolutionCallback):
+                """Replay and publish improvements during the unrestricted search."""
+
+                def on_solution_callback(self) -> None:
+                    """Stop once the global bound and verified schedule meet the target."""
+                    values = tuple(self.value(expr) for expr in (
+                        live_model.cost, live_model.finish, live_model.parts["first_delivery"],
+                    ))
+                    with lock:
+                        if best_values is None or values[value_index] < best_values[value_index]:
+                            label = f"{phase}_{values[value_index]}"
+                            candidate(extract(instance, live_model, self), values, label)
+                        if summary["gap_certified_seconds"] is not None:
+                            self.stop_search()
+
+            callback = LiveIncumbents()
         path = folder / "logs" / f"{phase}.log"
-        print(f"{folder.name} | {phase} | {budget:g} s, {settings.workers} workers", flush=True)
+        budget_label = "no time limit" if budget is None else f"{budget:g} s"
+        summary.update(active_phase=phase, active_stage="searching")
+        record(phase, "search_start")
+        write_json(folder / "summary.json", summary)
+        print(f"{folder.name} | {phase} | {budget_label}, {settings.workers} workers", flush=True)
         with path.open("w", encoding="utf-8", buffering=1) as log:
             solver.log_callback = lambda line: log.write(line + "\n")
-            status = solver.solve(model)
+            status = solver.solve(model, callback)
         entry = dict(phase=phase, status=solver.status_name(status), build_seconds=build_s,
                      solver_seconds=solver.wall_time, budget_seconds=budget, global_scope=global_scope,
                      variables=len(model.proto.variables), constraints=len(model.proto.constraints),
@@ -295,6 +336,8 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
         if status in (cp.OPTIMAL, cp.FEASIBLE):
             entry["selected_objective"] = solver.objective_value
         summary["phases"].append(entry)
+        summary.pop("active_phase", None)
+        summary.pop("active_stage", None)
         write_json(folder / "summary.json", summary)
         if status == cp.MODEL_INVALID or (global_scope and status == cp.INFEASIBLE
                                          and best_values is not None):
@@ -305,6 +348,7 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
 
     def master(phase: str, budget: float, hint: dict | None) -> dict | None:
         """Solve the daily relaxation and archive its selected plan."""
+        building(phase)
         start = perf_counter()
         daily = build_daily(instance, objective, deadline(),
                             terminal_weld_bound=settings.terminal_weld_bound)
@@ -321,6 +365,8 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
                     daily.model.add_hint(var, value)
         bound(daily.floors[objective], "analytic")
         if summary["gap_certified_seconds"] is not None:
+            summary.pop("active_phase", None)
+            summary.pop("active_stage", None)
             return None
         solver, status = solve_phase(daily.model, phase, budget, perf_counter() - start, True)
         if status not in (cp.FEASIBLE, cp.OPTIMAL):
@@ -332,12 +378,13 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
         })
         return plan
 
-    def minute(phase: str, budget: float, plan: dict | None, *, strict: bool = False,
+    def minute(phase: str, budget: float | None, plan: dict | None, *, strict: bool = False,
                seed_repair: bool = False) -> bool:
         """Solve a reconstruction candidate or the unrestricted minute fallback."""
-        if (not budget or summary["gap_certified_seconds"] is not None
+        if (budget == 0 or summary["gap_certified_seconds"] is not None
                 or summary["global_infeasibility_proved"]):
             return False
+        building(phase)
         start = perf_counter()
         limit = deadline()
         if seed_repair:
@@ -362,10 +409,14 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
         if best_values is not None:
             built.model.add(selected <= best_values[value_index])
         solver, status = solve_phase(built.model, phase, budget, perf_counter() - start,
-                                    not seed_repair and plan is None)
+                                    not seed_repair and plan is None,
+                                    live_model=built if budget is None else None)
         if status in (cp.OPTIMAL, cp.FEASIBLE):
             values = tuple(solver.value(expr) for expr in
                            (built.cost, built.finish, built.parts["first_delivery"]))
+            if (budget is None and best_values is not None
+                    and values[value_index] >= best_values[value_index]):
+                return True
             return candidate(extract(instance, built, solver), values, phase)
         return False
 
