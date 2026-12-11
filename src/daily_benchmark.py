@@ -32,7 +32,8 @@ class DailyBenchmark:
     """Workbook, scope, gap threshold and phase settings for a benchmark.
 
     Set exact_seconds to None for unrestricted minute search without a
-    solver time limit, or to zero to skip that phase.
+    solver time limit, or to zero to skip that phase. Set planning_seconds
+    to zero to go directly to minute search when the exact phase is enabled.
     """
 
     structure: Path
@@ -133,7 +134,8 @@ def run_daily_benchmark(settings: DailyBenchmark, root: Path = Path(".")) -> Pat
             {"sequential", "parallel"} or not all(isfinite(x) and x >= 0 for x in budgets)
             or (settings.exact_seconds is not None
                 and (not isfinite(settings.exact_seconds) or settings.exact_seconds < 0))
-            or settings.planning_seconds <= 0 or not 0 <= settings.gap_target < 1
+            or (settings.planning_seconds == 0 and settings.exact_seconds == 0)
+            or not 0 <= settings.gap_target < 1
             or settings.repair_slack_days < 0 or settings.workers < 1
             or settings.daily_probing_level < 0 or settings.daily_presolve_iterations < 1
             or not 0 <= settings.random_seed < 2**31):
@@ -394,6 +396,12 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
                                       slack_days=settings.repair_slack_days)
         elif plan is None:
             built = build_model(instance, objective, finish_limit=limit)
+            objective_key = "cost_cu" if objective == "cost" else "completion_min"
+            bound(built.parts["objective_floors"][objective_key], "analytic")
+            if summary["gap_certified_seconds"] is not None:
+                summary.pop("active_phase", None)
+                summary.pop("active_stage", None)
+                return False
             if best_tables is not None:
                 _hint_schedule(built, instance, best_tables)
         else:
@@ -433,15 +441,18 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
         candidate(tables, values, "seed")
     if best_values is not None:
         minute("minute_seed_repair", settings.repair_seconds, None, seed_repair=True)
-    seed = None if best_tables is None else project_schedule(instance, best_tables, best_values[1])
-    initial = master("daily_planning", settings.planning_seconds, seed)
-    if initial is not None or seed is not None:
-        plan = initial if initial is not None else seed
-        strict_verified = minute("minute_strict", settings.reconstruction_seconds,
-                                 plan, strict=True)
-        if best_values is None or (settings.repair_daily_candidate and not strict_verified
-                                   and initial is not None and initial != seed):
-            minute("minute_repair", settings.repair_seconds, plan)
+    initial = None
+    if settings.planning_seconds:
+        seed = (None if best_tables is None else
+                project_schedule(instance, best_tables, best_values[1]))
+        initial = master("daily_planning", settings.planning_seconds, seed)
+        if initial is not None or seed is not None:
+            plan = initial if initial is not None else seed
+            strict_verified = minute("minute_strict", settings.reconstruction_seconds,
+                                     plan, strict=True)
+            if best_values is None or (settings.repair_daily_candidate and not strict_verified
+                                       and initial is not None and initial != seed):
+                minute("minute_repair", settings.repair_seconds, plan)
     if (settings.certificate_seconds and summary["gap_certified_seconds"] is None
             and not summary["global_infeasibility_proved"]):
         hint = (initial if best_tables is None

@@ -176,6 +176,11 @@ The benchmark checks the target against an independently replayed
 incumbent and a valid global bound. Follow the run in
 `logs/certificate.csv` and the active phase's solver log.
 
+To restart the unrestricted phase after an interruption, set
+`planning_seconds=0`, `repair_seconds=0`, and `reconstruction_seconds=0`.
+Set `seed_run` to the interrupted run's independently verified schedule
+folder to reuse its incumbent. The restart opens a new results folder.
+
 The reviewed makespan run uses the day-36 incumbent as its cap. The
 reviewed cost run keeps a 50-day horizon with no project deadline. Both
 verify the starting timetable, try a compact repair, then test a new

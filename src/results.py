@@ -8,6 +8,7 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
+from time import sleep
 from typing import Any
 
 import numpy as np
@@ -38,9 +39,18 @@ TABLE_HEADERS = {
 
 
 def write_json(path: Path, data: Any) -> None:
-    """Write JSON and replace the previous file only after a complete write."""
+    """Write JSON atomically, allowing brief Windows file-sharing conflicts."""
     pending = path.with_suffix(path.suffix + ".tmp")
     pending.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    for delay in (0.05, 0.1, 0.2, 0.4, 0.8):
+        try:
+            pending.replace(path)
+            return
+        except PermissionError as error:
+            # A reader or scanner can temporarily prevent replacement on Windows.
+            if getattr(error, "winerror", None) not in (5, 32, 33):
+                raise
+            sleep(delay)
     pending.replace(path)
 
 
