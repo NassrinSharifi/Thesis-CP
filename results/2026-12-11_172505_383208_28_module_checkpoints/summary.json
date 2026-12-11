@@ -1,0 +1,295 @@
+{
+  "ortools": "9.15.6755",
+  "workers": 4,
+  "seed": 0,
+  "checkpoint_minutes": [
+    720,
+    900
+  ],
+  "source_inputs": [
+    "results\\M14_diagnosis\\day_one\\2026-12-10_182913_858131_dummy_scale_M14_P20_L5_makespan\\inputs\\structure\\dummy_scale_M14_P20_L5.xlsx",
+    "results\\M14_diagnosis\\day_one\\2026-12-10_182913_858131_dummy_scale_M14_P20_L5_makespan\\inputs\\production\\production_one_day.xlsx",
+    "results\\M14_diagnosis\\day_one\\2026-12-10_182913_858131_dummy_scale_M14_P20_L5_makespan\\inputs\\logistics\\transport_storage.xlsx"
+  ],
+  "cases": {
+    "standard_makespan": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 552,
+          "constraints": 775,
+          "solver_s": 0.0227667,
+          "first_solver_incumbent_s": 0.020164699999895674,
+          "process_peak_rss_bytes": 121556992,
+          "bound": 0,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 308200000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6244,
+          "constraints": 10030,
+          "solver_s": 12.1826138,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 426729472,
+          "bound": 935
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6188,
+          "constraints": 9673,
+          "solver_s": 12.104954500000002,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 450195456,
+          "bound": 935
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 1866,
+          "constraints": 1946,
+          "solver_s": 0.1259848,
+          "first_solver_incumbent_s": 0.12014019999969605,
+          "process_peak_rss_bytes": 450195456,
+          "bound": 0,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 308200000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6244,
+          "constraints": 10030,
+          "solver_s": 12.145626400000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 450195456,
+          "bound": 935
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6188,
+          "constraints": 9673,
+          "solver_s": 12.1152303,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 471527424,
+          "bound": 935
+        }
+      }
+    },
+    "standard_cost": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 12,
+          "variables": 551,
+          "constraints": 774,
+          "solver_s": 0.0417509,
+          "first_solver_incumbent_s": 0.022162399999615445,
+          "process_peak_rss_bytes": 471527424,
+          "bound": 115454000000000,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 115454000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6300,
+          "constraints": 10101,
+          "solver_s": 12.1947335,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 471527424,
+          "bound": 115454000000000
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6188,
+          "constraints": 9673,
+          "solver_s": 12.131226600000002,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 488800256,
+          "bound": 115454000000000
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "FEASIBLE",
+          "budget_s": 12,
+          "variables": 1865,
+          "constraints": 1945,
+          "solver_s": 12.045805300000001,
+          "first_solver_incumbent_s": 0.15409279999994396,
+          "process_peak_rss_bytes": 488800256,
+          "bound": 115454000000000,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 116504000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6300,
+          "constraints": 10101,
+          "solver_s": 12.1510045,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 488800256,
+          "bound": 115454000000000
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6188,
+          "constraints": 9673,
+          "solver_s": 12.1632016,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 115454000000000
+        }
+      }
+    },
+    "four_assemblers_makespan": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 1030,
+          "constraints": 1342,
+          "solver_s": 0.1359667,
+          "first_solver_incumbent_s": 0.11925849999988714,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 1,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 377397037631560
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6315,
+          "constraints": 10124,
+          "solver_s": 12.1555722,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 2133
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6659,
+          "constraints": 10295,
+          "solver_s": 12.1666463,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 2069
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 3584,
+          "constraints": 3659,
+          "solver_s": 0.5675511000000001,
+          "first_solver_incumbent_s": 0.5504126999999244,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 1,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 377406116093099
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6315,
+          "constraints": 10124,
+          "solver_s": 12.157524100000002,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 2133
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6659,
+          "constraints": 10295,
+          "solver_s": 12.1473303,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 2069
+        }
+      }
+    },
+    "four_assemblers_cost": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 12,
+          "variables": 1029,
+          "constraints": 1341,
+          "solver_s": 11.7721295,
+          "first_solver_incumbent_s": 0.14367300000003524,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 117099347004075,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 117099347004075
+        },
+        "strict": {
+          "status": "INFEASIBLE",
+          "budget_s": 12,
+          "variables": 6387,
+          "constraints": 10211,
+          "solver_s": 0.2012188,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6659,
+          "constraints": 10295,
+          "solver_s": 12.1521872,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 113534000000000
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "FEASIBLE",
+          "budget_s": 12,
+          "variables": 3583,
+          "constraints": 3658,
+          "solver_s": 12.0468255,
+          "first_solver_incumbent_s": 0.6450807999999597,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 113534000000000,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 119558839433217
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6397,
+          "constraints": 10226,
+          "solver_s": 12.1631602,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 113534839433217
+        },
+        "repair": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6659,
+          "constraints": 10295,
+          "solver_s": 12.149954900000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 511799296,
+          "bound": 113534000000000
+        }
+      }
+    }
+  }
+}

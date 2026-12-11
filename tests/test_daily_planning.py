@@ -108,11 +108,13 @@ class DailyPlanning(TestCase):
         plan = project_schedule(instance, tables, checked["completion_min"])
         self.assertEqual(event_day(1440), 0)
         self.assertEqual(plan["trips", "FW", 0, 0], 1)
-        master = build_daily(instance, "cost")
-        for key, var in master.decisions.items():
-            master.model.add(var == plan.get(key, 0))
-        self.assertEqual(solver.solve(master.model), cp.OPTIMAL)
-        self.assertLessEqual(solver.value(master.cost), checked["total_cost_cu"])
+        for checkpoints in ((), (720, 900)):
+            with self.subTest(checkpoints=checkpoints):
+                master = build_daily(instance, "cost", checkpoints=checkpoints)
+                for key, var in master.decisions.items():
+                    master.model.add(var == plan.get(key, 0))
+                self.assertEqual(solver.solve(master.model), cp.OPTIMAL)
+                self.assertLessEqual(solver.value(master.cost), checked["total_cost_cu"])
         minute = build_reconstruction(instance, "makespan", plan)
         self.assertEqual(solver.solve(minute.model), cp.OPTIMAL)
         repaired, replay = self._verified(instance, minute, solver)

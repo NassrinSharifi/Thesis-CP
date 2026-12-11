@@ -1,0 +1,50 @@
+{
+  "checkpoint_run": "results\\2026-12-11_172505_383208_28_module_checkpoints",
+  "ortools": "9.15.6755",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "python": "3.11.15",
+  "workers": 4,
+  "seed": 0,
+  "time_limit_s": 22,
+  "solve": "feasibility",
+  "planner": "daily",
+  "reference_run": "results\\2026-12-11_121935_439084_day_planning_validation",
+  "cases": {
+    "four_assemblers": {
+      "plan": "results\\2026-12-11_172505_383208_28_module_checkpoints\\four_assemblers\\cost\\daily\\daily_plan.json",
+      "trials": {
+        "staffing_and_transport_and_dates": {
+          "status": "OPTIMAL",
+          "budget_s": 22,
+          "variables": 6659,
+          "constraints": 10297,
+          "solver_s": 12.974463700000001,
+          "first_solver_incumbent_s": 12.782489500000338,
+          "process_peak_rss_bytes": 423358464,
+          "bound": 0,
+          "schedule": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 2504,
+            "total_cost_cu": 165895778461539,
+            "first_site_delivery_min": 690,
+            "site_start_day": 0,
+            "completion_day": 2
+          },
+          "final_schedule_replay_s": 0.0029983000003994675,
+          "changed_daily_entries": 89
+        }
+      },
+      "terminal_weld_check": {
+        "day": 2,
+        "weld_open_min": 480,
+        "last_loading_start_min": 952,
+        "welders": 2,
+        "required_person_min": 1080,
+        "available_person_min": 944,
+        "shortfall_person_min": 136
+      }
+    }
+  }
+}

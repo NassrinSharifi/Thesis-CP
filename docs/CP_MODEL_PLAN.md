@@ -59,6 +59,19 @@ windows around independently replayed upstream commitments. The next
 implementation question is constructing an executable plan from new daily
 choices while preserving the general boundary state.
 
+The [28-module checkpoint pilot](DAY_PLANNING_VALIDATION.md#within-day-checkpoint-comparison)
+tested two within-day checkpoints under matched strict reconstruction
+and repair budgets. Neither planner produced a new replay-verified
+schedule. Keep checkpoints optional and diagnose the fixed decisions
+that prevent minute reconstruction on the 28-module case before testing
+larger instances.
+
+The [single-group diagnostic](DAY_PLANNING_VALIDATION.md#which-daily-commitments-block-reconstruction)
+identified insufficient welding capacity before the last factory loading
+start in both saved cost plans. Test a necessary final-day weld-to-load
+workload constraint on the 28-module inputs before spending another
+case-study run on general checkpoints.
+
 The [case-study solution](CASE_STUDY_SOLUTION.md) records the verified
 12-day schedule selected for its cost. Freeze this mathematical
 specification for the baseline. The bounded 11-day checks leave the

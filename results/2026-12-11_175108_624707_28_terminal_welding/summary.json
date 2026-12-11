@@ -1,0 +1,217 @@
+{
+  "inputs": "results/2026-12-11_172505_383208_28_module_checkpoints",
+  "reference": "results/2026-12-11_121935_439084_day_planning_validation",
+  "ortools": "9.15.6755",
+  "workers": 4,
+  "seed": 0,
+  "cases": {
+    "standard": {
+      "baseline": {
+        "saved_daily_plan": {
+          "status": "OPTIMAL",
+          "budget_s": 3,
+          "variables": 551,
+          "constraints": 1012,
+          "solver_s": 0.027313700000000003,
+          "first_solver_incumbent_s": 0.01558019999993121,
+          "process_peak_rss_bytes": 123772928,
+          "bound": 115454000000000
+        },
+        "verified_projection": {
+          "status": "OPTIMAL",
+          "budget_s": 3,
+          "variables": 551,
+          "constraints": 1012,
+          "solver_s": 0.0222696,
+          "first_solver_incumbent_s": 0.009007300000121177,
+          "process_peak_rss_bytes": 125100032,
+          "bound": 145532000000000
+        },
+        "new_daily_cost_plan": {
+          "status": "OPTIMAL",
+          "budget_s": 6,
+          "variables": 551,
+          "constraints": 774,
+          "solver_s": 0.0322415,
+          "first_solver_incumbent_s": 0.02048000000013417,
+          "process_peak_rss_bytes": 130740224,
+          "bound": 115454000000000,
+          "candidate_cost_cu": 115454000000000,
+          "terminal_weld_check": {
+            "day": 1,
+            "weld_open_min": 480,
+            "last_loading_start_min": 952,
+            "welders": 4,
+            "required_person_min": 2112,
+            "available_person_min": 1888,
+            "shortfall_person_min": 224
+          }
+        },
+        "strict_reconstruction": {
+          "status": "UNKNOWN",
+          "budget_s": 8,
+          "variables": 6300,
+          "constraints": 10101,
+          "solver_s": 7.704519,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 226254848,
+          "bound": 0
+        }
+      },
+      "terminal_weld_bound": {
+        "saved_daily_plan": {
+          "status": "INFEASIBLE",
+          "budget_s": 3,
+          "variables": 551,
+          "constraints": 1013,
+          "solver_s": 0.0030947,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 125100032
+        },
+        "verified_projection": {
+          "status": "OPTIMAL",
+          "budget_s": 3,
+          "variables": 551,
+          "constraints": 1013,
+          "solver_s": 0.0125739,
+          "first_solver_incumbent_s": 0.0088553999994474,
+          "process_peak_rss_bytes": 126160896,
+          "bound": 145532000000000
+        },
+        "new_daily_cost_plan": {
+          "status": "OPTIMAL",
+          "budget_s": 6,
+          "variables": 551,
+          "constraints": 775,
+          "solver_s": 0.0363196,
+          "first_solver_incumbent_s": 0.020768100000168488,
+          "process_peak_rss_bytes": 226254848,
+          "bound": 116852000000000,
+          "candidate_cost_cu": 116852000000000,
+          "terminal_weld_check": {
+            "day": 1,
+            "weld_open_min": 480,
+            "last_loading_start_min": 952,
+            "welders": 5,
+            "required_person_min": 2112,
+            "available_person_min": 2360,
+            "shortfall_person_min": 0
+          }
+        },
+        "strict_reconstruction": {
+          "status": "UNKNOWN",
+          "budget_s": 8,
+          "variables": 6300,
+          "constraints": 10101,
+          "solver_s": 7.525159100000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 232755200,
+          "bound": 0
+        }
+      }
+    },
+    "four_assemblers": {
+      "baseline": {
+        "saved_daily_plan": {
+          "status": "OPTIMAL",
+          "budget_s": 3,
+          "variables": 1029,
+          "constraints": 1767,
+          "solver_s": 0.0252145,
+          "first_solver_incumbent_s": 0.01494520000051125,
+          "process_peak_rss_bytes": 127627264,
+          "bound": 117099347004075
+        },
+        "verified_projection": {
+          "status": "OPTIMAL",
+          "budget_s": 3,
+          "variables": 1029,
+          "constraints": 1767,
+          "solver_s": 0.031235500000000003,
+          "first_solver_incumbent_s": 0.013659500000358094,
+          "process_peak_rss_bytes": 128233472,
+          "bound": 155703778461539
+        },
+        "new_daily_cost_plan": {
+          "status": "OPTIMAL",
+          "budget_s": 6,
+          "variables": 1029,
+          "constraints": 1341,
+          "solver_s": 3.2632328000000004,
+          "first_solver_incumbent_s": 0.14022320000003674,
+          "process_peak_rss_bytes": 232755200,
+          "bound": 117099347004075,
+          "candidate_cost_cu": 117099347004075,
+          "terminal_weld_check": {
+            "day": 2,
+            "weld_open_min": 480,
+            "last_loading_start_min": 952,
+            "welders": 2,
+            "required_person_min": 1080,
+            "available_person_min": 944,
+            "shortfall_person_min": 136
+          }
+        },
+        "strict_reconstruction": {
+          "status": "INFEASIBLE",
+          "budget_s": 8,
+          "variables": 6387,
+          "constraints": 10211,
+          "solver_s": 0.1972685,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 232755200
+        }
+      },
+      "terminal_weld_bound": {
+        "saved_daily_plan": {
+          "status": "INFEASIBLE",
+          "budget_s": 3,
+          "variables": 1029,
+          "constraints": 1769,
+          "solver_s": 0.005356400000000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 128233472
+        },
+        "verified_projection": {
+          "status": "OPTIMAL",
+          "budget_s": 3,
+          "variables": 1029,
+          "constraints": 1769,
+          "solver_s": 0.0320032,
+          "first_solver_incumbent_s": 0.014650699999947392,
+          "process_peak_rss_bytes": 129830912,
+          "bound": 155703778461539
+        },
+        "new_daily_cost_plan": {
+          "status": "OPTIMAL",
+          "budget_s": 6,
+          "variables": 1029,
+          "constraints": 1343,
+          "solver_s": 4.0087985,
+          "first_solver_incumbent_s": 0.14069419999941601,
+          "process_peak_rss_bytes": 232755200,
+          "bound": 117112659959544,
+          "candidate_cost_cu": 117112659959544,
+          "terminal_weld_check": {
+            "day": 2,
+            "weld_open_min": 480,
+            "last_loading_start_min": 952,
+            "welders": 2,
+            "required_person_min": 936,
+            "available_person_min": 944,
+            "shortfall_person_min": 0
+          }
+        },
+        "strict_reconstruction": {
+          "status": "INFEASIBLE",
+          "budget_s": 8,
+          "variables": 6405,
+          "constraints": 10233,
+          "solver_s": 0.2011873,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 232755200
+        }
+      }
+    }
+  }
+}

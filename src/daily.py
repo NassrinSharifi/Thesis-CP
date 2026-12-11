@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from ortools.sat.python import cp_model as cp
 
+from .day_planning.checkpoints import add_checkpoints
 from .instance import DAY, ROUTES, Instance, trip_start_windows
 from .model import _objective_floors
 from .schedule import Tables
@@ -40,9 +41,9 @@ def _cohorts(inst: Instance) -> dict:
 
 def _project_trips(
     inst: Instance, limit: int, days: range, integer, model: cp.CpModel, prices: list,
-) -> tuple[dict, dict]:
+) -> tuple[dict, dict, dict]:
     """Project C7–C8 to window arcs, manifest loads and fleet energy."""
-    receives, sends = defaultdict(list), defaultdict(list)
+    receives, sends, route_arcs = defaultdict(list), defaultdict(list), {}
     n = len(inst.modules)
     for route, (origin, destination) in ROUTES.items():
         data = inst.routes[route]
@@ -64,6 +65,7 @@ def _project_trips(
             if location in {"F", "S"}:
                 cap = min(cap, inst.storage[location]["capacity"])
         for (source, target), windows in arcs.items():
+            route_arcs[route, source, target] = windows
             lo, hi = windows[0][0], windows[-1][1]
             ceiling = min(n, data["trucks"] * (1 + (hi - lo) // cycle))
             count = integer(("trips", route, source, target), 0, ceiling)
@@ -97,7 +99,7 @@ def _project_trips(
                       <= data["trucks"] * (1 + (hi - lo) // cycle))
         for usage in energy.values():
             model.add(sum(usage) <= DAY * data["trucks"])
-    return receives, sends
+    return receives, sends, route_arcs
 
 
 def _daily_cuts(inst: Instance, days: range, integer, model: cp.CpModel, prices: list) -> dict:
@@ -194,12 +196,17 @@ def _daily_stocks(
             prices.append(occupied * data["holding"])
 
 
-def build_daily(inst: Instance, objective: str, finish_limit: int | None = None) -> DailyModel:
+def build_daily(
+    inst: Instance, objective: str, finish_limit: int | None = None, *,
+    checkpoints: tuple[int, ...] = (), terminal_weld_bound: bool = True,
+) -> DailyModel:
     """Build a relaxation of the reviewed minute model for either objective.
 
     All stocks close after midnight events. Staffing, work and cutting
     capacity use calendar days. Starts at midnight are split out explicitly.
     Every minute solution projects at the same finish and no greater cost.
+    Optional within-day minutes activate the checkpoint relaxation (R30–R34).
+    The final day's new welds must fit before factory loading closes (R35).
     """
     if objective not in {"makespan", "cost"}:
         raise ValueError(f"Unknown objective {objective!r}")
@@ -248,6 +255,8 @@ def build_daily(inst: Instance, objective: str, finish_limit: int | None = None)
 
     releases, completions = defaultdict(list), defaultdict(list)
     work, group_work, crane_minutes = defaultdict(list), defaultdict(list), defaultdict(list)
+    terminal_welds = defaultdict(list)
+    terminal_window = terminal_weld_window(inst) if terminal_weld_bound else 0
     contracts = {key: integer(("contract", key), 0, 1) for key in inst.cranes}
     model.add(sum(contracts.values()) <= inst.crane_limit)
     for key, crane in inst.cranes.items():
@@ -255,7 +264,8 @@ def build_daily(inst: Instance, objective: str, finish_limit: int | None = None)
             model.add(contracts[key] == crane["fixed"])
         prices.append(crane["contract"] * contracts[key])
 
-    for cohort, members in _cohorts(inst).items():
+    cohorts = _cohorts(inst)
+    for cohort, members in cohorts.items():
         op, kind = cohort[0], cohort[-1]
         group = cohort[1:3]
         sample = members[0]
@@ -305,6 +315,8 @@ def build_daily(inst: Instance, objective: str, finish_limit: int | None = None)
             model.add(load >= end)
             started, ended, credit = begun, done, worked
             work[op, day].append(load)
+            if terminal_weld_bound and op == "weld":
+                terminal_welds[day].append(effort * start)
             if op == "assembly":
                 group_work[group, day].append(load)
                 if placement:
@@ -349,6 +361,11 @@ def build_daily(inst: Instance, objective: str, finish_limit: int | None = None)
                                          (tariff["core_limit"] + tariff["temp_limit"]),
                                          f"labour_ot_{op}_{day}")
             model.add(load <= shift * pool)
+            if terminal_weld_bound and op == "weld":
+                last = [paid[day]]
+                if day != days[-1]:
+                    last.append(~paid[day + 1])
+                model.add(sum(terminal_welds[day]) <= terminal_window * pool).only_enforce_if(last)
             model.add(overtime >= load - regular * pool)
             prices.extend((core_paid * tariff["regular"], temp * tariff["temp"],
                            overtime * tariff["overtime"]))
@@ -367,12 +384,23 @@ def build_daily(inst: Instance, objective: str, finish_limit: int | None = None)
                        overtime * crane["overtime"]))
 
     cuts = _daily_cuts(inst, days, integer, model, prices)
-    receives, sends = _project_trips(inst, limit, days, integer, model, prices)
+    receives, sends, route_arcs = _project_trips(inst, limit, days, integer, model, prices)
     _daily_stocks(inst, days, model, prices, cuts, releases, completions, receives, sends)
+    if checkpoints:
+        add_checkpoints(inst, checkpoints, days, limit, model, decisions, route_arcs, cohorts)
     cost = cp.LinearExpr.sum(prices)
     model.add(cost >= cost_floor)
     model.minimize(finish if objective == "makespan" else cost)
     return DailyModel(model, finish, cost, decisions, {"makespan": time_floor, "cost": cost_floor})
+
+
+def terminal_weld_window(inst: Instance) -> int:
+    """Return optimistic welding minutes before the latest factory load (R35)."""
+    shortest_load = min((inst.routes[key]["load_min"] for key in ("FW", "FS")
+                         if inst.routes[key]["trucks"]), default=0)
+    shift = inst.labour["weld"]
+    latest = min(shift["end_min"], inst.cutting["regular_end_min"] - shortest_load)
+    return max(0, latest - shift["open_min"])
 
 
 def project_schedule(inst: Instance, tables: Tables, finish: int) -> dict[tuple, int]:

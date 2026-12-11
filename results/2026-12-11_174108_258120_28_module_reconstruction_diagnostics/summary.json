@@ -1,0 +1,115 @@
+{
+  "checkpoint_run": "results\\2026-12-11_172505_383208_28_module_checkpoints",
+  "ortools": "9.15.6755",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "python": "3.11.15",
+  "workers": 4,
+  "seed": 0,
+  "time_limit_s": 22,
+  "solve": "feasibility",
+  "planner": "daily",
+  "reference_run": "results\\2026-12-11_121935_439084_day_planning_validation",
+  "cases": {
+    "standard": {
+      "plan": "results\\2026-12-11_172505_383208_28_module_checkpoints\\standard\\cost\\daily\\daily_plan.json",
+      "trials": {
+        "staffing_and_transport": {
+          "status": "OPTIMAL",
+          "budget_s": 22,
+          "variables": 6188,
+          "constraints": 9787,
+          "solver_s": 10.6439079,
+          "first_solver_incumbent_s": 10.47732889999952,
+          "process_peak_rss_bytes": 418611200,
+          "bound": 0,
+          "schedule": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1058,
+            "total_cost_cu": 158594000000000,
+            "first_site_delivery_min": 690,
+            "site_start_day": 0,
+            "completion_day": 1
+          },
+          "final_schedule_replay_s": 0.0030907000000297558,
+          "changed_daily_entries": 37
+        },
+        "staffing_and_dates": {
+          "status": "UNKNOWN",
+          "budget_s": 22,
+          "variables": 6300,
+          "constraints": 9985,
+          "solver_s": 22.0922422,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 477876224,
+          "bound": 0
+        },
+        "staffing_and_transport_and_dates": {
+          "status": "OPTIMAL",
+          "budget_s": 22,
+          "variables": 6188,
+          "constraints": 9675,
+          "solver_s": 10.1526879,
+          "first_solver_incumbent_s": 9.993070600000465,
+          "process_peak_rss_bytes": 477876224,
+          "bound": 0,
+          "schedule": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1058,
+            "total_cost_cu": 158594000000000,
+            "first_site_delivery_min": 690,
+            "site_start_day": 0,
+            "completion_day": 1
+          },
+          "final_schedule_replay_s": 0.002619300000333169,
+          "changed_daily_entries": 37
+        }
+      },
+      "terminal_weld_check": {
+        "day": 1,
+        "weld_open_min": 480,
+        "last_loading_start_min": 952,
+        "welders": 4,
+        "required_person_min": 2112,
+        "available_person_min": 1888,
+        "shortfall_person_min": 224
+      }
+    },
+    "four_assemblers": {
+      "plan": "results\\2026-12-11_172505_383208_28_module_checkpoints\\four_assemblers\\cost\\daily\\daily_plan.json",
+      "trials": {
+        "staffing_and_transport": {
+          "status": "UNKNOWN",
+          "budget_s": 22,
+          "variables": 6195,
+          "constraints": 9801,
+          "solver_s": 22.0906625,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 477876224,
+          "bound": 0
+        },
+        "staffing_and_dates": {
+          "status": "UNKNOWN",
+          "budget_s": 22,
+          "variables": 6851,
+          "constraints": 10701,
+          "solver_s": 22.1183818,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 477876224,
+          "bound": 0
+        }
+      },
+      "terminal_weld_check": {
+        "day": 2,
+        "weld_open_min": 480,
+        "last_loading_start_min": 952,
+        "welders": 2,
+        "required_person_min": 1080,
+        "available_person_min": 944,
+        "shortfall_person_min": 136
+      }
+    }
+  }
+}

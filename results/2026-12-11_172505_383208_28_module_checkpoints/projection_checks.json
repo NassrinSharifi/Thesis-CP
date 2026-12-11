@@ -1,0 +1,44 @@
+{
+  "source": "results/2026-12-11_121935_439084_day_planning_validation",
+  "checks": {
+    "standard_28": {
+      "daily": {
+        "status": "OPTIMAL",
+        "finish_min": 1058,
+        "baseline_cost": 158444000000000,
+        "projected_cost": 145532000000000,
+        "projected_finish_min": 1058
+      },
+      "checkpoints": {
+        "status": "OPTIMAL",
+        "finish_min": 1058,
+        "baseline_cost": 158444000000000,
+        "projected_cost": 145532000000000,
+        "projected_finish_min": 1058
+      }
+    },
+    "staff_limit_28": {
+      "daily": {
+        "status": "OPTIMAL",
+        "finish_min": 2504,
+        "baseline_cost": 165895778461539,
+        "projected_cost": 155703778461539,
+        "projected_finish_min": 2504
+      },
+      "checkpoints": {
+        "status": "OPTIMAL",
+        "finish_min": 2504,
+        "baseline_cost": 165895778461539,
+        "projected_cost": 155703778461539,
+        "projected_finish_min": 2504
+      }
+    }
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.22621-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_cpus": 8,
+    "python": "3.11.15",
+    "ortools": "9.15.6755"
+  }
+}

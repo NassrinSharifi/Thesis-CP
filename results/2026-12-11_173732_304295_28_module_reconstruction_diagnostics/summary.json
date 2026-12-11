@@ -1,0 +1,121 @@
+{
+  "checkpoint_run": "results\\2026-12-11_172505_383208_28_module_checkpoints",
+  "ortools": "9.15.6755",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+  "python": "3.11.15",
+  "workers": 4,
+  "seed": 0,
+  "time_limit_s": 15,
+  "solve": "feasibility",
+  "planner": "daily",
+  "cases": {
+    "standard": {
+      "plan": "results\\2026-12-11_172505_383208_28_module_checkpoints\\standard\\cost\\daily\\daily_plan.json",
+      "trials": {
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 15,
+          "variables": 6300,
+          "constraints": 10101,
+          "solver_s": 15.0883336,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 459776000,
+          "bound": 0
+        },
+        "cuts": {
+          "status": "UNKNOWN",
+          "budget_s": 15,
+          "variables": 6300,
+          "constraints": 9989,
+          "solver_s": 15.098233100000002,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 459776000,
+          "bound": 0
+        },
+        "transport": {
+          "status": "UNKNOWN",
+          "budget_s": 15,
+          "variables": 6188,
+          "constraints": 9791,
+          "solver_s": 15.085569600000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 459776000,
+          "bound": 0
+        },
+        "staffing": {
+          "status": "UNKNOWN",
+          "budget_s": 15,
+          "variables": 6300,
+          "constraints": 10097,
+          "solver_s": 15.112776700000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 468873216,
+          "bound": 0
+        },
+        "dates": {
+          "status": "UNKNOWN",
+          "budget_s": 15,
+          "variables": 6300,
+          "constraints": 9989,
+          "solver_s": 15.085150500000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 493879296,
+          "bound": 0
+        }
+      }
+    },
+    "four_assemblers": {
+      "plan": "results\\2026-12-11_172505_383208_28_module_checkpoints\\four_assemblers\\cost\\daily\\daily_plan.json",
+      "trials": {
+        "strict": {
+          "status": "INFEASIBLE",
+          "budget_s": 15,
+          "variables": 6387,
+          "constraints": 10211,
+          "solver_s": 0.19604100000000002,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 493879296
+        },
+        "cuts": {
+          "status": "INFEASIBLE",
+          "budget_s": 15,
+          "variables": 6387,
+          "constraints": 10099,
+          "solver_s": 0.21199010000000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 493879296
+        },
+        "transport": {
+          "status": "INFEASIBLE",
+          "budget_s": 15,
+          "variables": 6195,
+          "constraints": 9807,
+          "solver_s": 0.18643,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 493879296
+        },
+        "staffing": {
+          "status": "UNKNOWN",
+          "budget_s": 15,
+          "variables": 6387,
+          "constraints": 10205,
+          "solver_s": 15.069910700000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 493879296,
+          "bound": 0
+        },
+        "dates": {
+          "status": "UNKNOWN",
+          "budget_s": 15,
+          "variables": 6851,
+          "constraints": 10707,
+          "solver_s": 15.090388200000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 493879296,
+          "bound": 0
+        }
+      }
+    }
+  }
+}

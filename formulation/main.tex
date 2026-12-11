@@ -268,6 +268,115 @@ The aggregate balances can use a same-day receipt to cover a same-day
 withdrawal. Whether the receipt occurs early enough is a minute-scheduling
 question.
 
+\paragraph{Final-day welding before factory loading.}
+Let $d^\star$ be the final installation day, $s^{W}_{gd}$ the count of new
+weld starts in cohort $g$ on day $d$, and $u_{Wd}$ the welding pool that
+day. Let $L_F$ be the available welding minutes from the welding shift
+opening to the earlier of its close and the regular factory loading close
+minus the shortest loading duration on an available factory route.
+The daily planner imposes
+\begin{equation}
+ \sum_{g\in\set G_W} E_g s^{W}_{g d^\star}
+ \le L_F u_{W d^\star}.
+ \tag{R35}\label{eq:terminal-weld-load}
+\end{equation}
+Every module first welded on the final day must finish welding and leave
+the factory before its installation. It must be ready when loading
+starts. Its full welding workload therefore fits before the latest
+permitted loading start. Work already started on earlier days and the
+time needed for kit release or transit only reduce the capacity available
+to these weld starts. The bound preserves every executable minute
+schedule. The implementation adds one conditional inequality per day
+and uses the existing final-day indicators. In the two 28-module cases
+this excluded the previously diagnosed daily plans and admitted both
+verified reference schedules. New relaxed cost candidates met the
+welding condition. Neither yielded a new minute schedule in the
+eight-second strict reconstruction checks.
+
+The revised 432-module benchmark warm-starts with independently verified
+minute timetables. It first retimes staffing, welding and assembly around
+fixed cutting and transport. It then tests a fresh daily plan by strict
+reconstruction and, when needed, by widening its date bands even when a
+verified incumbent already exists. The makespan search used a cap at
+minute 51,411 and retained that verified finish. The cost search used a
+50-day planning horizon with no completion deadline. Compact repair
+verified a day-37 cost of 3,187,309,809.127800 Toman. The fresh daily plans
+did not reconstruct within the bounded minute searches. The global bounds
+remain 23,703 minutes and 1,198,818,000 Toman, under the respective run
+inputs and horizons.
+
+\paragraph{Experimental within-day checkpoints.}
+Intermediate checkpoints subdivide each day into ordered buckets $b$.
+The pilot uses 12:00 and 15:00 local time. A trip start or receipt at a
+checkpoint belongs to the bucket closing there. Work credits measure
+minutes elapsed before the checkpoint. Retain the daily midnight
+convention for supplies and keep operation starts and work attributed to
+their workday.
+
+For any daily count or effort $y_d$ split into checkpoint quantities $y_b$,
+let $B_d$ contain the buckets of day $d$. Let $I_{\lambda b}$ be the
+nonnegative balance of plate stock, completed factory modules, warehouse
+stock or unstarted site stock after bucket $b$. The inflows and outflows
+$a_{\lambda b},b_{\lambda b}$ follow the same bills of material and
+handoffs used in \eqref{eq:review-stock}. Starts and finishes for cohort
+$g$ accumulate as $S_{gb},F_{gb}$, and $W_{gb}$ is its cumulative
+credited effort in person-minutes.
+\begin{align}
+ y_d &= \sum_{b\in B_d} y_b
+ && \tag{R30}\label{eq:checkpoint-split}\\
+ I_{\lambda b} &= I_{\lambda,b-1}+a_{\lambda b}-b_{\lambda b},\qquad
+ I_{\lambda b}\ge0
+ && \tag{R31}\label{eq:checkpoint-stock}\\
+ E_g F_{gb} &\le W_{gb}\le E_g S_{gb}, \qquad
+ \sum_{g\in\set G_o}(W_{gb}-W_{g,b-1})\le H_{ob}u_{od}
+ && \tag{R32}\label{eq:checkpoint-work}
+\end{align}
+At the interior checkpoints apply the storage limits in
+\eqref{eq:review-cap} to the post-event stock, including weld work in
+process in the factory and installation work in process at the site.
+$H_{ob}$ counts minutes of the operation's shift inside $b$, clipped
+at the horizon. For cutting, the number of plates completed in $b$ times
+the per-plate cut time cannot exceed the available line-minutes in $b$
+plus up to one less than a cut duration per line when a cut could carry
+in from an earlier bucket. Setup time is omitted from this bucket
+inequality. Daily setup costs and workload constraints still apply.
+
+Split each daily route arc into compatible departure--receipt pairs $v'$.
+The interval bounds for a pair use the loading and unloading calendars
+and the forward duration. Apply the aggregate nonempty and volume
+bounds of \eqref{eq:review-cargo} to each pair. Let $z_{v'}$ count trips
+and $\tau_{v'b}$ be the minimum truck occupation in bucket $b$ over
+that pair's possible departure times, including empty return. Let
+$z_{cgb}$ count crane $c$ placements starting in $b$, $p_g$ be their
+elapsed minutes, $U_{cb}$ be the remaining shared crane and assembly
+shift from the start of $b$ to the end of its day, clipped at the horizon,
+and $x_c$ indicate a contracted crane. The sum over $j$ includes buckets
+in the same day as $b$.
+\begin{align}
+ \sum_{v':r(v')=r}\tau_{v'b}z_{v'} &\le |b|N^T_r
+ && \tag{R33}\label{eq:checkpoint-fleet}\\
+ \sum_{\substack{j\ge b\\ j\in B_d}}\sum_g p_g z_{cgj}
+ &\le U_{cb}x_c
+ && \tag{R34}\label{eq:checkpoint-crane}
+\end{align}
+If a successor level has started by a checkpoint, all predecessor
+assemblies must have finished by that checkpoint. Same-bucket
+handoffs remain optimistic. An executable schedule projects by counting
+actual events and elapsed work in these buckets. A fleet interval
+occupies at least its assigned minimum overlap. Every lift started in
+the suffix consumes its full duration within that suffix. These
+conditions preserve the relaxation, while the minute scheduler still
+checks the actual event order, resource overlaps and peak storage.
+The reconstruction interface continues to use the daily sums.
+
+In the 28-module pilot, the standard and four-assembler cases each supplied
+a completion-day plan and a deadline-cost plan. The daily planner with
+checkpoints and the original planner both returned daily candidates for
+all four comparisons. Neither produced a replay-verified schedule through
+strict reconstruction or widened day-band repair with 12 solver seconds
+per attempt. Both previously verified schedules projected into the
+checkpoint model. The added constraints remain experimental.
+
 \paragraph{Minute scheduling and the interface.}
 % [STANDARD] Linked planning and scheduling with exact boundary states.
 Let $\Pi$ be the projection from a complete minute schedule to its daily

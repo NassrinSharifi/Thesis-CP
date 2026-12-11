@@ -1,0 +1,19 @@
+{
+  "group_size": 3,
+  "group_counts": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "max_modules_per_load": [
+    4,
+    3,
+    2
+  ],
+  "workers": 2,
+  "seed": 0,
+  "subproblem_limit_s": 1.25
+}

@@ -151,6 +151,26 @@ for planning, 60 for strict reconstruction, 120 for repair, and 1,200
 for daily certification. A different final daily plan can add one more
 60-second reconstruction call. Build and replay add wall time.
 
+The [28-module checkpoint comparison](docs/DAY_PLANNING_VALIDATION.md#within-day-checkpoint-comparison)
+tests optional within-day constraints with the existing minute scheduler.
+
+For the revised operating inputs in `data/parameters/review/`, run the
+short, verified-seed workflow from the project root in `MS_Thesis`.
+
+```python
+from src.daily_benchmark import reviewed_case_study_benchmark, run_daily_benchmark
+
+makespan_run = run_daily_benchmark(reviewed_case_study_benchmark("makespan"))
+cost_run = run_daily_benchmark(reviewed_case_study_benchmark("cost"))
+```
+
+The reviewed makespan run uses the day-36 incumbent as its cap. The
+reviewed cost run keeps a 50-day horizon with no project deadline. Both
+verify the starting timetable, try a compact repair, then test a new
+daily candidate with bounded minute reconstruction. These settings
+produce verified schedules with open global gaps. The runs record
+their workbook snapshots and solver settings.
+
 With a verified seed, the repair phase runs first. It keeps seed cuts,
 truck timings and manifests and reopens welding, assembly, staffing and
 crane decisions. Its best replayed witness is available as a hint for

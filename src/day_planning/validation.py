@@ -4,6 +4,7 @@ from dataclasses import asdict, replace
 from datetime import datetime
 from math import floor
 from pathlib import Path
+from shutil import copy2
 from time import perf_counter
 from zoneinfo import ZoneInfo
 
@@ -97,6 +98,58 @@ def _run_minute(
     record["schedule"] = _replay(inst, tables, values)
     record["final_schedule_replay_s"] = perf_counter() - clock
     return record, (tables, values)
+
+
+def run_checkpoint_validation(root: Path = Path("."), *, workers: int = 4) -> Path:
+    """Compare cold 28-module daily plans with and without R30–R34."""
+    source = [next((root / ROOT_28 / name).glob("*.xlsx"))
+              for name in ("structure", "production", "logistics")]
+    stamp = datetime.now(ZoneInfo("Asia/Tehran")).strftime("%Y-%m-%d_%H%M%S_%f")
+    folder = root / "results" / f"{stamp}_28_module_checkpoints"
+    input_folder = folder / "inputs"
+    input_folder.mkdir(parents=True)
+    paths = [Path(copy2(path, input_folder / path.name)) for path in source]
+    standard = load_instance(*paths, "sequential")
+    labour = standard.labour | {"assembly": standard.labour["assembly"] | {
+        "core_limit": 4, "temp_limit": 0,
+    }}
+    stress = replace(standard, days=2, labour=labour)
+    checkpoints = (720, 900)
+    summary = dict(
+        ortools=ortools.__version__, workers=workers, seed=0, checkpoint_minutes=checkpoints,
+        source_inputs=[str(path.relative_to(root)) for path in source], cases={},
+    )
+    for case, inst in (("standard", standard), ("four_assemblers", stress)):
+        for objective, budget in (("makespan", 8), ("cost", 12)):
+            scenarios = summary["cases"][f"{case}_{objective}"] = {}
+            for variant, minutes in (("daily", ()), ("checkpoints", checkpoints)):
+                target = folder / case / objective / variant
+                target.mkdir(parents=True)
+                created = build_daily(inst, objective, checkpoints=minutes)
+                if objective == "makespan":
+                    day = created.model.new_int_var(0, inst.days - 1, "finish_day_index")
+                    created.model.add_division_equality(day, created.finish - 1, DAY)
+                    created.model.minimize(day)
+                solver, master = _solve(created.model, budget, workers)
+                result = scenarios[variant] = {"daily": master}
+                if master["status"] in {"FEASIBLE", "OPTIMAL"}:
+                    plan = {key: solver.value(var) for key, var in created.decisions.items()}
+                    master.update(candidate_min=solver.value(created.finish),
+                                  candidate_cost_cu=solver.value(created.cost))
+                    write_json(target / "daily_plan.json", [
+                        [key, value] for key, value in plan.items() if value
+                    ])
+                    for strict in (True, False):
+                        phase = "strict" if strict else "repair"
+                        built = build_reconstruction(inst, objective, plan, strict=strict,
+                                                     slack_days=0 if strict else 1)
+                        record, solved = _run_minute(inst, built, 12, workers)
+                        result[phase] = record
+                        if solved:
+                            write_json(target / "schedule.json", solved[0])
+                            break
+                write_json(folder / "summary.json", summary)
+    return folder
 
 
 def _master(

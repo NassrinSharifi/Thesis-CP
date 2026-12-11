@@ -1,0 +1,15 @@
+{
+  "prefix_days": 34,
+  "deadline_days": 36,
+  "scope": "fixed prefix, line order, kits, routes and cargo",
+  "workers": 2,
+  "seed": 0,
+  "budget_s": 20,
+  "status": "OPTIMAL",
+  "tail_modules": 36,
+  "solver_seconds": 10.3895277,
+  "completion_min": 51411,
+  "total_cost_cu": 3217924929892000,
+  "first_site_delivery_min": 805,
+  "schedule_verified": true
+}

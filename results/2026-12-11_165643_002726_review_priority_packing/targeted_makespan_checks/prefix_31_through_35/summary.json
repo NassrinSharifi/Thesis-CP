@@ -1,0 +1,11 @@
+{
+  "status": "UNKNOWN",
+  "prefix_days": 31,
+  "deadline_days": 35,
+  "tail_modules": 72,
+  "scope": "fixed prefix, line order, kits, routes and cargo",
+  "workers": 2,
+  "seed": 0,
+  "budget_s": 25,
+  "solver_seconds": 25.013642200000003
+}

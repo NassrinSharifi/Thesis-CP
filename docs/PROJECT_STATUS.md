@@ -24,6 +24,105 @@ The December 10 daily relaxation, full-horizon minute reconstruction and
 compact seed repair are implemented. The earlier full runs finished with
 open global gaps. The December 9 results below are the comparison baseline.
 
+## December 11 checkpoint pilot
+
+The [28-module checkpoint comparison](DAY_PLANNING_VALIDATION.md#within-day-checkpoint-comparison)
+tested both objectives on the standard and four-assembler inputs. Neither
+planner's candidates yielded a new verified minute schedule within the
+matched strict and repair budgets. Both verified reference schedules
+projected into the checkpoint planner. The option remains experimental
+and the 432-module case was outside this trial's scope.
+
+The follow-up [reconstruction diagnostic](DAY_PLANNING_VALIDATION.md#which-daily-commitments-block-reconstruction)
+found final-day welding shortfalls of 224 and 136 person-minutes before
+factory loading. Reopening staffing and transport yielded a verified
+standard schedule. The four-assembler trial recovered a verified
+schedule when staffing, transport and dates were reopened together.
+Both repairs kept the original cut totals.
+
+## December 11 reviewed 432-module workflow
+
+[The final-day welding test](DAY_PLANNING_VALIDATION.md#final-day-weld-to-loading-bound)
+excluded the two diagnosed cost plans and preserved the two verified
+28-module projections. It added one inequality per day, with no new
+variables. Independent minute checks of fresh daily plans still did
+not produce a new timetable under the short budgets.
+
+On the 432-module workbooks, both reviewed runs verified their starting
+schedules in under 0.3 seconds. The 36-day makespan daily build had
+203,090 variables and 225,311 constraints. It finished with the verified
+day-36 incumbent and a global lower bound of day 17 (23,703 minutes).
+The 50-day cost daily build had 300,995 variables and 338,784 constraints.
+Within the 15-second compact repair setting it verified a lower-cost
+day-37 timetable at 3,187,309,809.127800 Toman. The cost lower bound
+remains 1,198,818,000 Toman. Both full daily candidates returned
+`UNKNOWN` in strict and widened minute reconstruction.
+
+A separate 27,276-variable cost repair held the day-36 schedule's cuts,
+routes, loads and truck timing fixed. It verified a cost of
+3,200,650,178.010324 Toman at the same finish, a saving of
+17,274,751.881676 Toman from that seed. These are executable alternatives.
+Global optimality and reconstruction of substantially different
+daily plans remain open.
+
+[Capped makespan run](../results/2026-12-11_175203_199116_daily_Structure-Data-v1_makespan/summary.json),
+[50-day cost run](../results/2026-12-11_175334_414504_daily_Structure-Data-v1_cost/summary.json),
+and [day-36 cost repair](../results/2026-12-11_175406_661620_432_day36_seed_cost/summary.json).
+Use `reviewed_case_study_benchmark` to reproduce both objectives from
+the best replayed schedules.
+
+## December 11 revised operating-input scenario
+
+The two workbooks under `data/parameters/review/` load all 432 modules.
+The site holding tariff is 18,000 Toman/m³/night and the workbook horizon
+is 40 days. The revised workload includes 1,728 cuts, 33,060 welding
+person-minutes, 53,380 assembly person-minutes, and 6,460 crane-minutes.
+The coupled release and workload bound is minute 23,703 on day 17.
+
+For makespan, use the verified finish at minute 51,411 (day 36 at 16:51)
+as the solver cap. This is an incumbent-derived search limit. The full
+project replay passed after retiming the final 36 modules within a
+fixed-prefix neighborhood. The day-35 neighborhood check timed out, so
+the global makespan remains between days 17 and 36. The capped daily model
+had 203,090 variables and 225,275 constraints before presolve, versus
+231,155 and 257,823 at the full 40-day horizon. Strict reconstruction of
+the capped run's new daily candidate was infeasible under its fixed choices.
+
+[Day-36 schedule and replay](../results/2026-12-11_165643_002726_review_priority_packing/targeted_makespan_checks/prefix_34_through_36/summary.json),
+[day-35 neighborhood check](../results/2026-12-11_165643_002726_review_priority_packing/targeted_makespan_checks/prefix_31_through_35/summary.json),
+and [capped makespan benchmark](../results/2026-12-11_170505_563259_daily_Structure-Data-v1_makespan/summary.json).
+
+A separate, unseeded full-case test capped the daily planner at day 35.
+It built 196,235 variables and 217,368 constraints and entered search after
+18.61 seconds. It returned `UNKNOWN` after 65.54 solver seconds with four
+workers and seed 0. The run produced neither a daily candidate to
+reconstruct nor an infeasibility proof. The global bound stayed at minute
+23,703, and the verified day-36 schedule remains the incumbent.
+[Full-case day-35 run](../results/2026-12-11_171355_399495_daily_Structure-Data-v1_makespan/summary.json).
+
+Cost comparisons use their own horizons. Reopening labour and crane
+timings around fixed cutting and shipping decisions gave verified costs
+of 3,195,151,284.030520 Toman at day 37 and 3,371,097,202.894468 Toman at
+day 40 from different starting schedules. The day-36 makespan incumbent
+costs 3,217,924,929.892000 Toman. These are costs of executable alternatives
+with open optimality gaps. A 50-day cost trial with two core welders and
+three core assemblers verified a 46-day warehouse-enabled plan at
+3,476,203,000 Toman. Direct-only daily packing exhausted 40 days and
+verified a 46-day plan at 3,697,588,000 Toman with a 50-day horizon.
+Both construction trials restrict scheduling to batches that complete each
+day. The longer-horizon cost trial leaves the unrestricted cost optimum
+open.
+
+[Day-37 cost run](../results/2026-12-11_165643_002726_review_priority_packing/cost_day_37/summary.json),
+[day-40 cost run](../results/2026-12-11_165420_641609_review_priority_packing/cost_day_40/summary.json),
+[50-day cost trial](../results/2026-12-11_170203_003473_review_cost_horizon/low_core/summary.json),
+and [direct-only comparison](../results/2026-12-11_165905_984933_review_direct_only_wider/direct_only/summary.json).
+
+The four-module check with revised tariffs matched the exact cost after
+one-day widened reconstruction. Strict reconstruction of the daily cost
+plan proved infeasible under its fixed decisions. The two exact objective
+schedules passed independent replay, and all 20 regression tests passed.
+
 ## December 10 stronger bounds and compact minute repair
 
 | 432-module objective | Best verified upper bound in smoke | Global lower bound | Gap | Time to verified improvement |

@@ -129,6 +129,14 @@ def _fix_cargo(built: BuiltModel, inst: Instance, plan: dict[tuple, int]) -> Non
             model.add(sum(trips[key[1:]]) == quantity)
 
 
+def _fix_workforce(built: BuiltModel, plan: dict[tuple, int]) -> None:
+    """Keep the workforce commitments of a daily plan."""
+    for (op, day), (core, temp, _) in built.parts["staff"].items():
+        if day == 0:
+            built.model.add(core == plan["core", op])
+        built.model.add(temp == plan.get(("temp", op, day), 0))
+
+
 def build_reconstruction(
     inst: Instance, objective: str, plan: dict[tuple, int],
     *, finish_limit: int | None = None, strict: bool = True, slack_days: int = 0,
@@ -149,10 +157,7 @@ def build_reconstruction(
         _fix_cargo(built, inst, plan)
         for key, contracted in built.parts["contracted"].items():
             built.model.add(contracted == plan.get(("contract", key), 0))
-        for (op, day), (core, temp, _) in built.parts["staff"].items():
-            if day == 0:
-                built.model.add(core == plan["core", op])
-            built.model.add(temp == plan.get(("temp", op, day), 0))
+        _fix_workforce(built, plan)
     return built
 
 

@@ -8,7 +8,7 @@ import os
 import platform
 import shutil
 import sys
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from math import floor, inf, isfinite, nextafter
 from pathlib import Path
@@ -41,6 +41,7 @@ class DailyBenchmark:
     results: Path = Path("results")
     currency: str = "workbook currency"
     finish_limit: int | None = None
+    horizon_days: int | None = None
     gap_target: float = 0.001
     planning_seconds: float = 60
     reconstruction_seconds: float = 60
@@ -50,6 +51,8 @@ class DailyBenchmark:
     repair_slack_days: int = 1
     daily_probing_level: int = 0
     daily_presolve_iterations: int = 1
+    terminal_weld_bound: bool = True
+    repair_daily_candidate: bool = False
     workers: int = 4
     random_seed: int = 0
 
@@ -69,6 +72,29 @@ def case_study_benchmark(objective: str, **overrides) -> DailyBenchmark:
         Path("data/parameters/production_assembly.xlsx"),
         Path("data/parameters/transport_storage.xlsx"), objective, **(defaults | overrides),
     )
+
+
+def reviewed_case_study_benchmark(objective: str, **overrides) -> DailyBenchmark:
+    """Use the revised workbooks and the replayed incumbent for each objective."""
+    review = Path("data/parameters/review")
+    results = Path("results")
+    seeds = {
+        "makespan": results / "2026-12-11_175406_661620_432_day36_seed_cost",
+        "cost": results / "2026-12-11_175334_414504_daily_Structure-Data-v1_cost"
+        / "plans/minute_seed_repair",
+    }
+    if objective not in seeds:
+        raise ValueError(f"Unknown objective {objective!r}")
+    defaults = dict(
+        production=review / "production_assembly.xlsx",
+        logistics=review / "transport_storage.xlsx",
+        seed_run=seeds[objective],
+        finish_limit=51_411 if objective == "makespan" else None,
+        horizon_days=50 if objective == "cost" else None,
+        planning_seconds=40, reconstruction_seconds=12, repair_seconds=15,
+        certificate_seconds=0, repair_daily_candidate=True,
+    )
+    return replace(case_study_benchmark(objective), **(defaults | overrides))
 
 
 def _integer_bound(value: float) -> int:
@@ -151,6 +177,11 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
                                       sha256=hashlib.sha256(target.read_bytes()).hexdigest())
     instance = load_instance(*(snapshots[key] for key in ("structure", "production", "logistics")),
                              settings.policy)
+    workbook_days = instance.days
+    if settings.horizon_days is not None:
+        if settings.horizon_days < workbook_days:
+            raise ValueError("Use a completion limit to search within the workbook horizon")
+        instance = replace(instance, days=settings.horizon_days)
     write_json(folder / "inputs/normalized.json", asdict(instance) | {"currency": settings.currency})
     summary.update(modules=len(instance.modules), currency_quantum=instance.currency_quantum,
                    first_verified_seconds=None, first_new_verified_seconds=None,
@@ -275,7 +306,8 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
     def master(phase: str, budget: float, hint: dict | None) -> dict | None:
         """Solve the daily relaxation and archive its selected plan."""
         start = perf_counter()
-        daily = build_daily(instance, objective, deadline())
+        daily = build_daily(instance, objective, deadline(),
+                            terminal_weld_bound=settings.terminal_weld_bound)
         selected = daily.cost if objective == "cost" else daily.finish
         if summary["global_lower_bound"] > daily.floors[objective]:
             daily.model.add(selected >= summary["global_lower_bound"])
@@ -301,11 +333,11 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
         return plan
 
     def minute(phase: str, budget: float, plan: dict | None, *, strict: bool = False,
-               seed_repair: bool = False) -> None:
+               seed_repair: bool = False) -> bool:
         """Solve a reconstruction candidate or the unrestricted minute fallback."""
         if (not budget or summary["gap_certified_seconds"] is not None
                 or summary["global_infeasibility_proved"]):
-            return
+            return False
         start = perf_counter()
         limit = deadline()
         if seed_repair:
@@ -334,10 +366,19 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
         if status in (cp.OPTIMAL, cp.FEASIBLE):
             values = tuple(solver.value(expr) for expr in
                            (built.cost, built.finish, built.parts["first_delivery"]))
-            candidate(extract(instance, built, solver), values, phase)
+            return candidate(extract(instance, built, solver), values, phase)
+        return False
 
     if settings.seed_run is not None:
         tables, values = load_full_schedule(root / settings.seed_run)
+        if instance.days > workbook_days:
+            core = {row["operation"]: row["core"] for row in tables["staff"] if not row["day"]}
+            present = {(row["operation"], row["day"]) for row in tables["staff"]}
+            tables["staff"].extend(
+                dict(operation=op, day=day, core=core[op], temporary=0)
+                for op in core for day in range(workbook_days, instance.days)
+                if (op, day) not in present
+            )
         candidate(tables, values, "seed")
     if best_values is not None:
         minute("minute_seed_repair", settings.repair_seconds, None, seed_repair=True)
@@ -345,8 +386,10 @@ def _benchmark(settings: DailyBenchmark, root: Path, folder: Path, summary: dict
     initial = master("daily_planning", settings.planning_seconds, seed)
     if initial is not None or seed is not None:
         plan = initial if initial is not None else seed
-        minute("minute_strict", settings.reconstruction_seconds, plan, strict=True)
-        if best_values is None:
+        strict_verified = minute("minute_strict", settings.reconstruction_seconds,
+                                 plan, strict=True)
+        if best_values is None or (settings.repair_daily_candidate and not strict_verified
+                                   and initial is not None and initial != seed):
             minute("minute_repair", settings.repair_seconds, plan)
     if (settings.certificate_seconds and summary["gap_certified_seconds"] is None
             and not summary["global_infeasibility_proved"]):

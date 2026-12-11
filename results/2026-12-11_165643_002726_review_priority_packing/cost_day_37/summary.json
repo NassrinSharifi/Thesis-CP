@@ -1,0 +1,20 @@
+{
+  "status": "FEASIBLE",
+  "deadline_day": 37,
+  "scope": "fixed cuts and shipments",
+  "workers": 4,
+  "random_seed": 0,
+  "time_limit_s": 40,
+  "ortools": "9.15.6755",
+  "objective": "cost",
+  "solver_wall_time_s": 40.1567628,
+  "variables": 27084,
+  "constraints": 33440,
+  "seed_cost_cu": 3271588000000000,
+  "analytic_cost_floor_cu": 1198818000000000,
+  "currency_quantum": "0.000001",
+  "total_cost_cu": 3195151284030520,
+  "completion_min": 52851,
+  "first_site_delivery_min": 805,
+  "schedule_verified": true
+}

@@ -1,0 +1,30 @@
+{
+  "status": "FEASIBLE",
+  "budget_s": 25,
+  "variables": 27276,
+  "constraints": 33699,
+  "solver_s": 25.0747338,
+  "first_solver_incumbent_s": 23.541165000000547,
+  "process_peak_rss_bytes": 391802880,
+  "bound": 2377668926447338,
+  "schedule": {
+    "passed": true,
+    "errors": [],
+    "completion_min": 51411,
+    "total_cost_cu": 3200650178010324,
+    "first_site_delivery_min": 805,
+    "site_start_day": 0,
+    "completion_day": 36
+  },
+  "final_schedule_replay_s": 0.07873230000041076,
+  "ortools": "9.15.6755",
+  "workers": 2,
+  "seed": 0,
+  "scope": "fixed cutting, routes, manifests and truck timings",
+  "source": "results/2026-12-11_165643_002726_review_priority_packing/targeted_makespan_checks/prefix_34_through_36",
+  "seed_cost_cu": 3217924929892000,
+  "currency_quantum": "0.000001",
+  "total_cost_cu": 3200650178010324,
+  "completion_min": 51411,
+  "first_site_delivery_min": 805
+}
