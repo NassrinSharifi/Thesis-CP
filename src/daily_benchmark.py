@@ -84,7 +84,7 @@ def reviewed_case_study_benchmark(objective: str, **overrides) -> DailyBenchmark
     results = Path("results")
     seeds = {
         "makespan": results / "2026-12-11_175406_661620_432_day36_seed_cost",
-        "cost": results / "2026-12-11_175334_414504_daily_Structure-Data-v1_cost"
+        "cost": results / "2026-12-11_185542_229252_daily_Structure-Data-v1_cost"
         / "plans/minute_seed_repair",
     }
     if objective not in seeds:

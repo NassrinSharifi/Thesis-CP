@@ -66,6 +66,16 @@ improvements and records global bound updates in the certificate log.
 Smoke tests of this stopping and reporting workflow certified both
 objectives on the two-module synthetic input.
 
+With a 180-second daily planning setting, neither objective raised its
+global lower bound. The makespan plan improved to a relaxed 50,977 minutes
+and proved infeasible under strict reconstruction. The verified makespan
+remains 51,411 minutes with a 53.90% gap. The cost run's 90-second compact
+repair verified 3,038,880,789.259344 Toman at minute 52,851 on day 37,
+saving 148,429,019.868456 Toman and reducing the global gap to 60.55%.
+The 1% notebook now starts from that cost witness.
+[Longer makespan run](../results/2026-12-11_185152_599436_daily_Structure-Data-v1_makespan/summary.json)
+and [longer cost run](../results/2026-12-11_185542_229252_daily_Structure-Data-v1_cost/summary.json).
+
 [The final-day welding test](DAY_PLANNING_VALIDATION.md#final-day-weld-to-loading-bound)
 excluded the two diagnosed cost plans and preserved the two verified
 28-module projections. It added one inequality per day, with no new
