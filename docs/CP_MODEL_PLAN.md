@@ -41,10 +41,10 @@ Record the hypothesis, comparison, result and decision before retaining code.
 Assembly person-minutes are estimated workload. Reserve the entire final crew
 through the first whole minute that covers the estimate across all workdays.
 
-### December 11 day-based redesign for review
+### December 11 day-based case-study formulation
 
-The [review formulation](../formulation/main.pdf) contains only the proposed
-day-based model, including the daily planner's retained constraints, the
+The [case-study formulation](../formulation/main.pdf) contains the day-based
+model, including the daily planner's retained constraints, the
 minute scheduling interface, and the two-module handoff. Use Git history
 to retrieve earlier formulations.
 
@@ -58,6 +58,11 @@ test daily choices with strict reconstruction and test one-day assembly
 windows around independently replayed upstream commitments. The next
 implementation question is constructing an executable plan from new daily
 choices while preserving the general boundary state.
+
+The [case-study solution](CASE_STUDY_SOLUTION.md) records the verified
+12-day schedule selected for its cost. Freeze this mathematical
+specification for the baseline. The bounded 11-day checks leave the
+global optimum unresolved.
 
 **[STANDARD] Objectives and scope.** Minimize project duration in days and
 total cost as separate objectives. Fabrication starts the project clock and

@@ -1,0 +1,41 @@
+{
+  "status": "OPTIMAL",
+  "budget_s": 12,
+  "solver_s": 0.3624038,
+  "workers": 4,
+  "seed": 0,
+  "prefix_days": 11,
+  "deadline_days": 12,
+  "tail_modules": 36,
+  "baselines": {
+    "earliest": {
+      "passed": true,
+      "errors": [],
+      "completion_min": 16774,
+      "total_cost_cu": 2010160000000000,
+      "first_site_delivery_min": 666,
+      "site_start_day": 0,
+      "source": "results/2026-12-10_212649_519386_daily_Structure-Data-v1_makespan/plans/minute_seed_repair"
+    },
+    "lowest_cost_by_day_12": {
+      "passed": true,
+      "errors": [],
+      "completion_min": 16800,
+      "total_cost_cu": 1816495579503324,
+      "first_site_delivery_min": 666,
+      "site_start_day": 0,
+      "source": "results/2026-12-10_221710_254999_daily_Structure-Data-v1_cost/plans/minute_seed_repair"
+    }
+  },
+  "variables": 2390,
+  "constraints": 3418,
+  "scope": "fixed prefix, plate order, kit matches, routes and cargo",
+  "verification": {
+    "passed": true,
+    "errors": [],
+    "completion_min": 16774,
+    "total_cost_cu": 2010160000000000,
+    "first_site_delivery_min": 666,
+    "site_start_day": 0
+  }
+}

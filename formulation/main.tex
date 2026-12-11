@@ -28,10 +28,10 @@
 \title{Mathematical Formulation: Multi-Objective Optimization of
        Prefabricated Steel Gridshell Construction}
 \author{}
-\date{Day-based formulation for review --- 11 December 2026}
+\date{Day-based case-study formulation --- 11 December 2026}
 \maketitle
 
-\section*{Day-based formulation for review}
+\section*{Day-based case-study formulation}
 \phantomsection
 \label{sec:day-review}
 
@@ -39,8 +39,8 @@ The project manager minimizes total cost and the number of project days from
 the start of fabrication through the last installation. A project-wide plan
 chooses daily quantities and resources. A minute scheduler turns those
 quantities into physical operations in short, linked windows. This document
-contains the proposed formulation for review. Earlier formulations are
-available in Git history.
+specifies the formulation used for the case study. Earlier formulations
+are available in Git history.
 
 \paragraph{How to read the model.}
 The planner makes a proposal for the whole project. The scheduler checks
@@ -530,12 +530,26 @@ bound round to 165,895,778 and 117,099,347 Toman. The windows carry 19
 modules into day two. Strict reconstruction of the standard cold daily
 cost plan remains unresolved. The fixed stress plan is infeasible.
 
-In the 432-module smoke test, assembly retiming lowers the cost of a
-verified 12-day witness from 2,010,190,000 to 2,005,410,000 Toman. The
-largest window has 180 original variables. A daily retry with a hint
-and reduced presolve finds a relaxed candidate whose reconstruction
-remains unresolved. Bounds are six to twelve days for completion and
-874,392,000 to 2,005,410,000 Toman under a day-12 deadline.
+\clearpage
+\subsection*{8. Selected 432-module solution}
+The best verified schedule under the day-12 deadline finishes at 15:59 on
+day 12 for approximately 1,805,020,580 Toman. Independent replay validates
+the entire schedule. Assembly retiming saves 6,375,000 Toman. Matching core
+and temporary staffing to the actual concurrent crew peaks saves a further
+5,100,000 Toman. The earliest verified finish is 15:34 on the same day and
+costs 2,010,160,000 Toman. Under the day objective, the selected schedule
+has equal duration and lower cost.
+
+The global 11-day relaxation timed out in 45 seconds. A separate 65-second
+incumbent search fixed the first six days and reopened cut and trip dates
+and times, welding and assembly for the remaining 216 modules while
+retaining plate order, kit matches, routes and manifests. Its cut durations
+include setup from the carried line state. Its transport intervals include
+empty return and its inventory intervals account for physical stock at all
+locations. A 36-module final-day control independently replayed a complete
+witness. The 216-module search ended unresolved. The global bounds are six
+to twelve days for completion and 874,392,000 to approximately 1,805,020,580
+Toman for cost under the day-12 deadline. The cost gap is 51.56\%.
 
 \begin{thebibliography}{2}
 \bibitem{hooker2007}

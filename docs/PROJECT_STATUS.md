@@ -14,6 +14,12 @@ scenarios and a fixed-logistics 432-module witness. The inexpensive daily
 cost candidates remain unresolved or infeasible in strict minute
 reconstruction. The 432-module global optimum remains open.
 
+The [case-study solution](CASE_STUDY_SOLUTION.md) now records the selected
+432-module schedule at 1,805,020,579.503324 Toman on day 12. Full replay
+passed. The global 11-day test and the restricted 216-module tail test
+both finished with unresolved feasibility. The formulation is frozen
+for this case-study baseline.
+
 The December 10 daily relaxation, full-horizon minute reconstruction and
 compact seed repair are implemented. The earlier full runs finished with
 open global gaps. The December 9 results below are the comparison baseline.

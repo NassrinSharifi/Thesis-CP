@@ -22,6 +22,8 @@ Start with the [two-module day-planning walkthrough](docs/TWO_MODULE_PILOT.md)
 for the new CP-SAT pilot and its full-minute comparison.
 The [day-planning validation](docs/DAY_PLANNING_VALIDATION.md) records the
 28-module comparisons and the bounded 432-module smoke run.
+The [case-study solution](docs/CASE_STUDY_SOLUTION.md) links the selected
+432-module schedule, its daily plan, and the certification bounds.
 
 The CP-SAT implementation runs each objective separately. Start with the small
 verification notebook, then use the case-study test with synthetic Toman

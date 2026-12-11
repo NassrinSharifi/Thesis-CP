@@ -1,0 +1,15 @@
+{
+  "status": "UNKNOWN",
+  "deadline_days": 11,
+  "variables": 65439,
+  "constraints": 71586,
+  "wall_time": 45.3066771,
+  "floors": {
+    "makespan": 8000,
+    "cost": 876042000000000
+  },
+  "workers": 4,
+  "seed": 0,
+  "time_limit_s": 45,
+  "ortools": "9.15.6755"
+}
