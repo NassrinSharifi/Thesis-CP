@@ -41,6 +41,80 @@ Record the hypothesis, comparison, result and decision before retaining code.
 Assembly person-minutes are estimated workload. Reserve the entire final crew
 through the first whole minute that covers the estimate across all workdays.
 
+### December 11 day-based redesign for review
+
+The [review formulation](../formulation/main.pdf) contains only the proposed
+day-based model, including the daily planner's retained constraints, the
+minute scheduling interface, and the two-module handoff. Use Git history
+to retrieve earlier formulations.
+
+**[STANDARD] Objectives and scope.** Minimize project duration in days and
+total cost as separate objectives. Fabrication starts the project clock and
+the last module installation ends it. Use deterministic operating inputs
+within each scenario and integer quantities, resource counts, and minute
+timing. Compare the best verified costs and valid bounds under successive
+completion-day deadlines. Use minutes for operation durations, resource
+occupancy, overtime, and verification. The case-study geometry and quantities
+are real. Operating inputs are synthetic and the engineer's three-month
+estimate gives context.
+
+**[ASSUMPTION] Day convention confirmed December 11.** Every calendar day
+is a working day, including weekends. Count the date of first fabrication
+work as day one and report the day of the final installation. If fabrication
+starts on Friday and the last module is installed on Monday, report four
+project days. Stage shifts and authorized overtime govern operation timing
+within each day.
+
+**[STANDARD] Day decisions and minute scheduling.** The day plan chooses
+outputs by type, truckloads and route, workforce and overtime, crane use,
+and installation progress by slice and level. Test short, linked scheduling
+windows for those choices. A weld consumes a complete plate kit. A trip
+can load only completed modules and occupies its truck through empty return.
+Assembly can use a module once unloading and its installation predecessors
+are complete. Actual shifts, shared resources and stock capacity determine
+whether any of these handoffs can occur on the same day. Carry line setup,
+type inventories, unfinished work, slice-level progress and any occupied
+trucks across windows. Check storage at every inventory event and charge
+holding at midnight. Preserve the existing rules for permitted overnight
+pauses and verify the reconstructed project schedule end to end.
+
+**[ASSUMPTION] Initial scheduling windows.** Try one day at a time. Reopen
+earlier decisions in a longer window when a boundary choice prevents
+continued scheduling. The window length is an experimental choice. Failure
+for a fixed boundary state or a fixed set of day decisions establishes
+failure under those restrictions when proved. A verified schedule supplies
+an upper bound. A global lower
+bound requires a valid relaxation or proved exclusions that hold across the
+full feasible set. The December 9 minute implementation remains the
+comparison baseline. On small instances, compare both objectives with the
+minute reference under matched assumptions and the same day convention
+before testing scale.
+
+#### Two-module hand calculation
+
+Assume a synthetic direct-delivery example with one cutting line, one welder,
+one crane and a one-person assembly crew. A and B need 45 minutes each with
+that crew, including five minutes of crane placement at the start, and A
+must be installed before B. The site assembly window closes at 16:00.
+Each truck can hold one module in this example. Loading, driving, unloading
+and returning take 10, 30, 10 and 30 minutes, respectively. The truck
+calendar allows the returns shown below.
+
+| Module | Cut full kit | Weld | Unloaded with one truck | Assembly with one truck |
+|---|---|---|---|---|
+| A | 12:00–12:40 | 12:40–13:40 | 14:30 | 14:30–15:15 |
+| B | 12:40–13:30 | 13:40–14:20 | 15:50 | 15:50–16:00, then 35 minutes on day two |
+
+A's truck loads at 13:40 and returns at 15:00. That return delays B's load
+until 15:00 even though B is welded by 14:20. The 90 minutes of total
+assembly easily fit the daily shift as a workload. Only ten minutes remain
+when B reaches the site. If a second truck is available, B can load at 14:20,
+finish unloading at 15:10 and assemble from 15:15 to 16:00 on day one. With
+one truck and 35 minutes of authorized assembly labour overtime, B could
+instead finish at 16:35 because placement ends before 16:00. The cost
+comparison must account for the
+relevant fleet, overtime and second-day charges under the scenario tariffs.
+
 ### December 10 deadline experiment and formulation decision
 
 - **[STANDARD] Keep the reviewed physical constraints at minute resolution.**

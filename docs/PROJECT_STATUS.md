@@ -1,9 +1,14 @@
 # Project status
 
-Updated: 2026-12-10. The daily relaxation and minute reconstruction are
-implemented. The tightened formulation and compact seed repair are ready
-for a full rerun. The earlier full runs finished with open global gaps.
-The December 9 results below are the comparison baseline.
+Updated: 2026-12-11. The [day-based formulation](../formulation/main.pdf)
+is ready for researcher review as a standalone specification. It includes the
+daily constraints, a short-window minute scheduling interface, the procedure
+for failed checks, and a two-module handoff. Earlier formulations remain in
+Git history. Implementation and computational validation follow review.
+
+The December 10 daily relaxation, full-horizon minute reconstruction and
+compact seed repair are implemented. The earlier full runs finished with
+open global gaps. The December 9 results below are the comparison baseline.
 
 ## December 10 stronger bounds and compact minute repair
 

@@ -8,9 +8,9 @@ and cost–time experiments. The [deadline results](docs/PROJECT_STATUS.md)
 include a replay-verified one-day schedule for the 28-installation diagnostic
 and a 12-day schedule for the 432-module case with synthetic operating inputs.
 
-In the December 9 baseline, `formulation/main.tex` and its compiled
-`formulation/main.pdf` describe the compact CP-SAT implementation.
-The formulation uses an exact-demand cutting sequence, trip manifests,
+The [formulation PDF](formulation/main.pdf) contains the day-based proposal
+for review and its two-module example. Earlier formulations remain in Git
+history. The existing implementation uses an exact-demand cutting sequence, trip manifests,
 pointwise storage intervals, and direct midnight holding charges. The
 first site delivery sets the site start day. Crane placement occupies
 only the start of assembly, and factory loading and site unloading fit
