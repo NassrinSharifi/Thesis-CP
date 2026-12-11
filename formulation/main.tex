@@ -305,6 +305,18 @@ did not reconstruct within the bounded minute searches. The global bounds
 remain 23,703 minutes and 1,198,818,000 Toman, under the respective run
 inputs and horizons.
 
+A separate experiment fixes the verified schedule through day 31 and
+tests a day-35 deadline for the remaining 72 modules. Its second arm
+allows trips feeding the final two installation levels to depart one
+additional day earlier and reassigns whole modules among the selected
+trips on their original route. Both arms enforce the same minute
+calendars, trip capacities, empty returns, material balances, kit
+releases, and installation order. Both searches returned
+\texttt{UNKNOWN} within 25 seconds each. At the known day-36 deadline,
+the reopened 36-module tail passed full replay at minute 51,411. A
+restricted tail check supplies a project upper bound only when it
+finds a timetable that passes full replay.
+
 \paragraph{Experimental within-day checkpoints.}
 Intermediate checkpoints subdivide each day into ordered buckets $b$.
 The pilot uses 12:00 and 15:00 local time. A trip start or receipt at a

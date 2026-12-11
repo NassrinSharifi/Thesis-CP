@@ -164,6 +164,11 @@ makespan_run = run_daily_benchmark(reviewed_case_study_benchmark("makespan"))
 cost_run = run_daily_benchmark(reviewed_case_study_benchmark("cost"))
 ```
 
+The [day-35 tail comparison](notebooks/10_reviewed_day35_tail.ipynb) tests
+two fixed-prefix minute neighborhoods from the reviewed day-36 schedule.
+The notebook records the budgets, solver status, and full replay of any
+new timetable.
+
 The reviewed makespan run uses the day-36 incumbent as its cap. The
 reviewed cost run keeps a 50-day horizon with no project deadline. Both
 verify the starting timetable, try a compact repair, then test a new

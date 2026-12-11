@@ -107,14 +107,19 @@ def _cuts(
 
 def build_tail(
     instance: Instance, seed: Tables, *, prefix_days: int, deadline_days: int,
+    reopen_levels: int = 0,
 ) -> tuple[Instance, BuiltModel]:
     """Build a bounded incumbent neighborhood with exact minute physics.
 
     The seed's per-line plate order, kit matches, route and manifests remain
-    fixed. Cut/trip dates and minute times, welds and assembly can move.
+    fixed by default. Cut/trip dates and minute times, welds and assembly can
+    move. With reopened levels, cargo feeding those levels can change trips
+    on the same route, and those trips can start one additional day earlier.
     """
     if not 0 <= prefix_days < deadline_days <= instance.days:
         raise ValueError("The deadline must follow the prefix within the planning horizon")
+    if reopen_levels < 0:
+        raise ValueError("The number of reopened installation levels cannot be negative")
     offset = prefix_days * DAY
     local = _window_instance(instance, seed, offset, deadline_days - prefix_days)
     model = cp.CpModel()
@@ -126,6 +131,12 @@ def build_tail(
     first = {key: min(row["start_min"] for row in rows) for key, rows in activity.items()}
     last = {key: max(row["end_min"] for row in rows) for key, rows in activity.items()}
     trips, loads, delivery, origins, weld_source = match_shipments(instance, seed, first, last)
+    levels = sorted({(m.slice, m.level) for m in local.modules})
+    terminal = set(levels[-reopen_levels:]) if reopen_levels else set()
+    open_trips = {
+        token[m.id][0] for m in local.modules if (m.slice, m.level) in terminal
+        for token in (origins, delivery)
+    }
     kit_types = {
         module.id: [plate for plate, count in local.bom[module.type].items()
                     for _ in range(count)]
@@ -141,7 +152,7 @@ def build_tail(
     }
     route_domains = {route: trip_start_windows(local, route) for route in local.routes}
     fleet = defaultdict(list)
-    scheduled, trip_parts = {}, {}
+    scheduled, trip_parts, trip_keys = {}, {}, {}
     for index, (name, trip) in enumerate(trips.items()):
         start_min = trip["start_min"]
         if start_min < offset:
@@ -151,6 +162,8 @@ def build_tail(
         forward = times["load_min"] + times["travel_min"] + times["unload_min"]
         cycle = forward + times["return_min"]
         lo, hi = _span(start_min, offset, local.horizon)
+        if name in open_trips:
+            lo = max(0, lo - DAY)
         choices = [(max(a, lo), min(b, hi - 1)) for a, b in route_domains[route]
                    if max(a, lo) <= min(b, hi - 1)]
         if not choices:
@@ -165,19 +178,24 @@ def build_tail(
             model.add_hint(start, start_min - offset)
         fleet[route].append(model.new_fixed_size_interval_var(start, cycle, name))
         scheduled[name] = start, arrival
+        trip_keys[name] = route, index
         trip_parts[route, index] = dict(active=True, start=start, arrival=arrival, end=returned,
                                         counts=Counter(loads[name]))
     for route, intervals in fleet.items():
         model.add_cumulative(intervals, [1] * len(intervals), local.routes[route]["trucks"])
     parts["trips"] = trip_parts
 
+    assigned_legs = _tail_manifests(
+        model, local, parts, open_trips, origins, delivery, scheduled, trip_keys,
+    )
+
     windows, shipments = {}, {}
     for module in local.modules:
         name = module.id
         factory_trip, site_trip = origins[name][0], delivery[name][0]
         via = trips[site_trip]["route"] == "WS"
-        load, warehouse_in = scheduled[factory_trip]
-        warehouse_out, received = scheduled[site_trip]
+        load, warehouse_in = assigned_legs.get((name, factory_trip), scheduled[factory_trip])
+        warehouse_out, received = assigned_legs.get((name, site_trip), scheduled[site_trip])
         if via:
             model.add(warehouse_in <= warehouse_out)
         shipments[name] = (load, received, model.new_constant(int(via)),
@@ -217,6 +235,53 @@ def build_tail(
     # replay after splicing; this solve searches for a deadline witness.
     add_inventory(model, local, parts)
     return local, BuiltModel(model, parts, cp.LinearExpr.sum(costs), finish)
+
+
+def _tail_manifests(
+    model: cp.CpModel, local: Instance, parts: dict, open_trips: set[str],
+    origins: dict, delivery: dict, scheduled: dict, trip_keys: dict,
+) -> dict:
+    """Reassign complete modules among selected trips on the same route (C7–C10)."""
+    legs = defaultdict(dict)
+    for module in local.modules:
+        for name in sorted({origins[module.id][0], delivery[module.id][0]} & open_trips):
+            legs[trip_keys[name][0]][module.id] = name
+    module_types = {module.id: module.type for module in local.modules}
+    endpoints = {}
+    for route, seed_assignments in legs.items():
+        names = [name for name, key in trip_keys.items()
+                 if name in open_trips and key[0] == route]
+        if len(names) < 2:
+            continue
+        pick = defaultdict(list)
+        payload = defaultdict(list)
+        for mid, original in seed_assignments.items():
+            module_type = module_types[mid]
+            load = model.new_int_var(0, local.horizon, f"{mid}_{route}_tail_load")
+            arrival = model.new_int_var(0, local.horizon, f"{mid}_{route}_tail_arrival")
+            choices = []
+            for name in names:
+                chosen = model.new_bool_var(f"{mid}_{name}_tail_cargo")
+                choices.append(chosen)
+                pick[name, module_type].append(chosen)
+                payload[name].append(local.module_volume[module_type] * chosen)
+                start, end = scheduled[name]
+                model.add(load == start).only_enforce_if(chosen)
+                model.add(arrival == end).only_enforce_if(chosen)
+                model.add_hint(chosen, int(name == original))
+            model.add_exactly_one(choices)
+            endpoints[mid, original] = load, arrival
+        types = sorted({kind for _, kind in pick})
+        for name in names:
+            model.add_linear_constraint(sum(payload[name]), 1, local.truck_capacity)
+            counts = {}
+            for kind in types:
+                assigned = pick[name, kind]
+                count = model.new_int_var(0, len(assigned), f"{name}_{kind}_tail_count")
+                model.add(count == sum(assigned))
+                counts[kind] = count
+            parts["trips"][trip_keys[name]]["counts"] = counts
+    return endpoints
 
 
 def _combine(seed: Tables, tail: Tables, offset: int, instance: Instance) -> Tables:

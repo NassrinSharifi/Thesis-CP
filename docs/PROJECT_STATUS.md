@@ -42,6 +42,19 @@ Both repairs kept the original cut totals.
 
 ## December 11 reviewed 432-module workflow
 
+The [day-35 tail comparison](../results/2026-12-11_184300_458572_reviewed_day35_tail_comparison/summary.json)
+held the first 31 days of the verified revised-input schedule fixed. With
+two workers, seed 0 and 25 solver seconds per arm, both the fixed-manifest
+and reopened-manifest neighborhoods returned `UNKNOWN`. Reopening cargo
+and allowing an additional earlier departure day for trips serving the
+final two installation levels grew the 72-module tail from 5,691 variables
+and 7,876 constraints to 6,695 and 9,204. In the
+[day-36 positive control](../results/2026-12-11_184454_544370_reviewed_day36_tail_positive_control/summary.json),
+the reopened 36-module tail independently replayed at 51,411 minutes.
+The day-35 experiment leaves the verified makespan and global lower bound
+unchanged. Reproduce it from the
+[tail comparison notebook](../notebooks/10_reviewed_day35_tail.ipynb).
+
 [The final-day welding test](DAY_PLANNING_VALIDATION.md#final-day-weld-to-loading-bound)
 excluded the two diagnosed cost plans and preserved the two verified
 28-module projections. It added one inequality per day, with no new
