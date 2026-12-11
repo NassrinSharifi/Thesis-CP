@@ -1,0 +1,162 @@
+{
+  "origin": "2026-12-11",
+  "days": 2,
+  "volume_quantum_mm3": "1",
+  "currency_quantum": "1",
+  "policy": "sequential",
+  "modules": [
+    {
+      "id": "A",
+      "type": "A",
+      "slice": 0,
+      "level": 0,
+      "band": "A"
+    },
+    {
+      "id": "B",
+      "type": "B",
+      "slice": 0,
+      "level": 1,
+      "band": "B"
+    }
+  ],
+  "bom": {
+    "A": {
+      "P": 4
+    },
+    "B": {
+      "P": 5
+    }
+  },
+  "plate_volume": {
+    "P": 1
+  },
+  "module_volume": {
+    "A": 5,
+    "B": 5
+  },
+  "plate_demand": {
+    "P": 9
+  },
+  "type_demand": {
+    "A": 1,
+    "B": 1
+  },
+  "labour": {
+    "weld": {
+      "open_min": 720,
+      "regular_end_min": 960,
+      "end_min": 960,
+      "core_limit": 1,
+      "temp_limit": 0,
+      "hire": 0,
+      "regular": 10,
+      "temp": 0,
+      "overtime": 1
+    },
+    "assembly": {
+      "open_min": 480,
+      "regular_end_min": 960,
+      "end_min": 960,
+      "core_limit": 1,
+      "temp_limit": 0,
+      "hire": 0,
+      "regular": 12,
+      "temp": 0,
+      "overtime": 1
+    }
+  },
+  "bands": {
+    "A": {
+      "weld_person_min": 60,
+      "weld_crew_limit": 1,
+      "assembly_crew_limit": 1
+    },
+    "B": {
+      "weld_person_min": 40,
+      "weld_crew_limit": 1,
+      "assembly_crew_limit": 1
+    }
+  },
+  "assembly": {
+    "0:A": {
+      "effort": 45,
+      "placement": 5
+    },
+    "1:B": {
+      "effort": 45,
+      "placement": 5
+    }
+  },
+  "cutting": {
+    "open_min": 720,
+    "regular_end_min": 960,
+    "end_min": 960,
+    "cut_min": 10,
+    "initial_setup_min": 0,
+    "changeover_min": 0
+  },
+  "lines": {
+    "L1": {
+      "daily": 3,
+      "operating": 0,
+      "overtime": 0
+    }
+  },
+  "cranes": {
+    "C1": {
+      "open_min": 480,
+      "regular_end_min": 960,
+      "end_min": 960,
+      "fixed": 1,
+      "lift": 5,
+      "contract": 4,
+      "daily": 4,
+      "operating": 1,
+      "overtime": 0
+    }
+  },
+  "crane_limit": 1,
+  "fixed_cranes": true,
+  "routes": {
+    "FS": {
+      "trucks": 1,
+      "load_min": 10,
+      "travel_min": 30,
+      "unload_min": 10,
+      "return_min": 30,
+      "price": 10
+    },
+    "FW": {
+      "trucks": 0,
+      "load_min": 10,
+      "travel_min": 30,
+      "unload_min": 10,
+      "return_min": 30,
+      "price": 10
+    },
+    "WS": {
+      "trucks": 0,
+      "load_min": 10,
+      "travel_min": 30,
+      "unload_min": 10,
+      "return_min": 30,
+      "price": 10
+    }
+  },
+  "storage": {
+    "F": {
+      "capacity": 10,
+      "holding": 1
+    },
+    "W": {
+      "capacity": 10,
+      "holding": 1
+    },
+    "S": {
+      "capacity": 10,
+      "holding": 1
+    }
+  },
+  "truck_capacity": 5
+}

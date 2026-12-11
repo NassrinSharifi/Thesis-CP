@@ -18,6 +18,9 @@ regular shifts.
 The [formulation review log](docs/FORMULATION_REVIEW_LOG.md) records the
 applied review changes. Identical repeated slices share one ordered level set.
 
+Start with the [two-module day-planning walkthrough](docs/TWO_MODULE_PILOT.md)
+for the new CP-SAT pilot and its full-minute comparison.
+
 The CP-SAT implementation runs each objective separately. Start with the small
 verification notebook, then use the case-study test with synthetic Toman
 parameters described in `data/README.md`. Agent configuration is under

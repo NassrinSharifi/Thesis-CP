@@ -1,0 +1,2530 @@
+{
+  "full_minute": {
+    "modules": [
+      {
+        "module": "A",
+        "type": "A",
+        "slice": 0,
+        "level": 0,
+        "band": "A",
+        "volume_vu": 5
+      },
+      {
+        "module": "B",
+        "type": "B",
+        "slice": 0,
+        "level": 1,
+        "band": "B",
+        "volume_vu": 5
+      }
+    ],
+    "cuts": [
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 0,
+        "plate": "P",
+        "start_min": 720,
+        "end_min": 730
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 1,
+        "plate": "P",
+        "start_min": 730,
+        "end_min": 740
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 2,
+        "plate": "P",
+        "start_min": 740,
+        "end_min": 750
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 3,
+        "plate": "P",
+        "start_min": 750,
+        "end_min": 760
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 4,
+        "plate": "P",
+        "start_min": 760,
+        "end_min": 770
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 5,
+        "plate": "P",
+        "start_min": 770,
+        "end_min": 780
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 6,
+        "plate": "P",
+        "start_min": 780,
+        "end_min": 790
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 7,
+        "plate": "P",
+        "start_min": 790,
+        "end_min": 800
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 8,
+        "plate": "P",
+        "start_min": 800,
+        "end_min": 810
+      }
+    ],
+    "work": [
+      {
+        "module": "A",
+        "operation": "weld",
+        "day": 0,
+        "start_min": 760,
+        "end_min": 820,
+        "crew": 1
+      },
+      {
+        "module": "B",
+        "operation": "weld",
+        "day": 0,
+        "start_min": 820,
+        "end_min": 860,
+        "crew": 1
+      },
+      {
+        "module": "A",
+        "operation": "assembly",
+        "day": 0,
+        "start_min": 870,
+        "end_min": 915,
+        "crew": 1
+      },
+      {
+        "module": "B",
+        "operation": "assembly",
+        "day": 0,
+        "start_min": 915,
+        "end_min": 959,
+        "crew": 1
+      },
+      {
+        "module": "B",
+        "operation": "assembly",
+        "day": 1,
+        "start_min": 1920,
+        "end_min": 1921,
+        "crew": 1
+      }
+    ],
+    "staff": [
+      {
+        "operation": "weld",
+        "day": 0,
+        "core": 1,
+        "temporary": 0
+      },
+      {
+        "operation": "weld",
+        "day": 1,
+        "core": 1,
+        "temporary": 0
+      },
+      {
+        "operation": "assembly",
+        "day": 0,
+        "core": 1,
+        "temporary": 0
+      },
+      {
+        "operation": "assembly",
+        "day": 1,
+        "core": 1,
+        "temporary": 0
+      }
+    ],
+    "crane_contracts": [
+      {
+        "crane": "C1",
+        "contracted": 1
+      }
+    ],
+    "placements": [
+      {
+        "crane": "C1",
+        "module": "A",
+        "day": 0,
+        "start_min": 870,
+        "end_min": 875
+      },
+      {
+        "crane": "C1",
+        "module": "B",
+        "day": 0,
+        "start_min": 915,
+        "end_min": 920
+      }
+    ],
+    "trips": [
+      {
+        "trip": "FS-1",
+        "route": "FS",
+        "start_min": 820,
+        "load_end_min": 830,
+        "unload_start_min": 860,
+        "arrival_min": 870,
+        "return_end_min": 900
+      },
+      {
+        "trip": "FS-2",
+        "route": "FS",
+        "start_min": 860,
+        "load_end_min": 870,
+        "unload_start_min": 900,
+        "arrival_min": 910,
+        "return_end_min": 940
+      }
+    ],
+    "cargo": [
+      {
+        "trip": "FS-1",
+        "type": "A",
+        "quantity": 1,
+        "volume_vu": 5
+      },
+      {
+        "trip": "FS-2",
+        "type": "B",
+        "quantity": 1,
+        "volume_vu": 5
+      }
+    ],
+    "inventory_events": [
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 730,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 730,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 740,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 740,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 750,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 750,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 760,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 760,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 770,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 770,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 780,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 780,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 790,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 790,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 800,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 800,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 810,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 810,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 760,
+        "change": -4,
+        "source": "A"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 760,
+        "change": 1,
+        "source": "A"
+      },
+      {
+        "balance": "F",
+        "key": "A",
+        "minute": 820,
+        "change": 1,
+        "source": "A"
+      },
+      {
+        "balance": "S",
+        "key": "A",
+        "minute": 870,
+        "change": -1,
+        "source": "A"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 915,
+        "change": -5,
+        "source": "A"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 820,
+        "change": -5,
+        "source": "B"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 820,
+        "change": 0,
+        "source": "B"
+      },
+      {
+        "balance": "F",
+        "key": "B",
+        "minute": 860,
+        "change": 1,
+        "source": "B"
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 915,
+        "change": -1,
+        "source": "B"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 1921,
+        "change": -5,
+        "source": "B"
+      },
+      {
+        "balance": "F",
+        "key": "A",
+        "minute": 820,
+        "change": -1,
+        "source": "FS-1"
+      },
+      {
+        "balance": "S",
+        "key": "A",
+        "minute": 870,
+        "change": 1,
+        "source": "FS-1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 820,
+        "change": -5,
+        "source": "FS-1"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 870,
+        "change": 5,
+        "source": "FS-1"
+      },
+      {
+        "balance": "F",
+        "key": "B",
+        "minute": 860,
+        "change": -1,
+        "source": "FS-2"
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 910,
+        "change": 1,
+        "source": "FS-2"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 860,
+        "change": -5,
+        "source": "FS-2"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 910,
+        "change": 5,
+        "source": "FS-2"
+      }
+    ],
+    "inventory_profile": [
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 730,
+        "balance_after": 1,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 740,
+        "balance_after": 2,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 750,
+        "balance_after": 3,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 760,
+        "balance_after": 0,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 770,
+        "balance_after": 1,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 780,
+        "balance_after": 2,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 790,
+        "balance_after": 3,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 800,
+        "balance_after": 4,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 810,
+        "balance_after": 5,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 820,
+        "balance_after": 0,
+        "capacity": 9
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 730,
+        "balance_after": 1,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 740,
+        "balance_after": 2,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 750,
+        "balance_after": 3,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 760,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 770,
+        "balance_after": 6,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 780,
+        "balance_after": 7,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 790,
+        "balance_after": 8,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 800,
+        "balance_after": 9,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 810,
+        "balance_after": 10,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 820,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 860,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 1440,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 2880,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "F",
+        "key": "A",
+        "minute": 820,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "S",
+        "key": "A",
+        "minute": 870,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 870,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 910,
+        "balance_after": 10,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 915,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 1440,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 1921,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 2880,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "F",
+        "key": "B",
+        "minute": 860,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 910,
+        "balance_after": 1,
+        "capacity": 1
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 915,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "volume",
+        "key": "W",
+        "minute": 1440,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "W",
+        "minute": 2880,
+        "balance_after": 0,
+        "capacity": 10
+      }
+    ],
+    "midnight_stock": [
+      {
+        "location": "F",
+        "day": 0,
+        "minute": 1440,
+        "volume_vu": 0
+      },
+      {
+        "location": "F",
+        "day": 1,
+        "minute": 2880,
+        "volume_vu": 0
+      },
+      {
+        "location": "S",
+        "day": 0,
+        "minute": 1440,
+        "volume_vu": 5
+      },
+      {
+        "location": "S",
+        "day": 1,
+        "minute": 2880,
+        "volume_vu": 0
+      },
+      {
+        "location": "W",
+        "day": 0,
+        "minute": 1440,
+        "volume_vu": 0
+      },
+      {
+        "location": "W",
+        "day": 1,
+        "minute": 2880,
+        "volume_vu": 0
+      }
+    ],
+    "costs": [
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "assembly",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_hiring",
+        "resource": "weld",
+        "day": null,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 10
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "weld",
+        "day": 1,
+        "cost_cu": 10
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "weld",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_hiring",
+        "resource": "assembly",
+        "day": null,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 12
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "assembly",
+        "day": 1,
+        "cost_cu": 12
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "assembly",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "crane_contract",
+        "resource": "C1",
+        "day": null,
+        "cost_cu": 4
+      },
+      {
+        "category": "crane_operating",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 5
+      },
+      {
+        "category": "crane_overtime",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "crane_operating",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 5
+      },
+      {
+        "category": "crane_overtime",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "trip",
+        "resource": "FS",
+        "day": 0,
+        "cost_cu": 10
+      },
+      {
+        "category": "trip",
+        "resource": "FS",
+        "day": 0,
+        "cost_cu": 10
+      },
+      {
+        "category": "line_daily",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 3
+      },
+      {
+        "category": "crane_daily",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 4
+      },
+      {
+        "category": "holding",
+        "resource": "F",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "F",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "S",
+        "day": 0,
+        "cost_cu": 5
+      },
+      {
+        "category": "holding",
+        "resource": "S",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "W",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "W",
+        "day": 1,
+        "cost_cu": 0
+      }
+    ],
+    "resource_profile": [
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 720,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 730,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 740,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 750,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 760,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 770,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 780,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 790,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 800,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 810,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "weld",
+        "day": 0,
+        "minute": 760,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "weld",
+        "day": 0,
+        "minute": 820,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "weld",
+        "day": 0,
+        "minute": 860,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 0,
+        "minute": 870,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 0,
+        "minute": 915,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 0,
+        "minute": 959,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 1,
+        "minute": 1920,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 1,
+        "minute": 1921,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 870,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 875,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 915,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 920,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 820,
+        "usage": 1,
+        "capacity": 2
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 860,
+        "usage": 2,
+        "capacity": 2
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 900,
+        "usage": 1,
+        "capacity": 2
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 940,
+        "usage": 0,
+        "capacity": 2
+      }
+    ]
+  },
+  "daily_plus_windows": {
+    "modules": [
+      {
+        "module": "A",
+        "type": "A",
+        "slice": 0,
+        "level": 0,
+        "band": "A",
+        "volume_vu": 5
+      },
+      {
+        "module": "B",
+        "type": "B",
+        "slice": 0,
+        "level": 1,
+        "band": "B",
+        "volume_vu": 5
+      }
+    ],
+    "cuts": [
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 0,
+        "plate": "P",
+        "start_min": 720,
+        "end_min": 730
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 1,
+        "plate": "P",
+        "start_min": 730,
+        "end_min": 740
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 2,
+        "plate": "P",
+        "start_min": 740,
+        "end_min": 750
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 3,
+        "plate": "P",
+        "start_min": 750,
+        "end_min": 760
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 4,
+        "plate": "P",
+        "start_min": 760,
+        "end_min": 770
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 5,
+        "plate": "P",
+        "start_min": 770,
+        "end_min": 780
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 6,
+        "plate": "P",
+        "start_min": 780,
+        "end_min": 790
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 7,
+        "plate": "P",
+        "start_min": 790,
+        "end_min": 800
+      },
+      {
+        "line": "L1",
+        "day": 0,
+        "slot": 8,
+        "plate": "P",
+        "start_min": 800,
+        "end_min": 810
+      }
+    ],
+    "staff": [
+      {
+        "operation": "weld",
+        "day": 0,
+        "core": 1,
+        "temporary": 0
+      },
+      {
+        "operation": "weld",
+        "day": 1,
+        "core": 1,
+        "temporary": 0
+      },
+      {
+        "operation": "assembly",
+        "day": 0,
+        "core": 1,
+        "temporary": 0
+      },
+      {
+        "operation": "assembly",
+        "day": 1,
+        "core": 1,
+        "temporary": 0
+      }
+    ],
+    "crane_contracts": [
+      {
+        "crane": "C1",
+        "contracted": 1
+      }
+    ],
+    "work": [
+      {
+        "module": "A",
+        "operation": "weld",
+        "day": 0,
+        "start_min": 760,
+        "end_min": 820,
+        "crew": 1
+      },
+      {
+        "module": "B",
+        "operation": "weld",
+        "day": 0,
+        "start_min": 820,
+        "end_min": 860,
+        "crew": 1
+      },
+      {
+        "module": "A",
+        "operation": "assembly",
+        "day": 0,
+        "start_min": 870,
+        "end_min": 915,
+        "crew": 1
+      },
+      {
+        "module": "B",
+        "operation": "assembly",
+        "day": 0,
+        "start_min": 915,
+        "end_min": 959,
+        "crew": 1
+      },
+      {
+        "module": "B",
+        "operation": "assembly",
+        "day": 1,
+        "start_min": 1920,
+        "end_min": 1921,
+        "crew": 1
+      }
+    ],
+    "placements": [
+      {
+        "crane": "C1",
+        "module": "A",
+        "day": 0,
+        "start_min": 870,
+        "end_min": 875
+      },
+      {
+        "crane": "C1",
+        "module": "B",
+        "day": 0,
+        "start_min": 915,
+        "end_min": 920
+      }
+    ],
+    "trips": [
+      {
+        "trip": "A",
+        "route": "FS",
+        "start_min": 820,
+        "load_end_min": 830,
+        "unload_start_min": 860,
+        "arrival_min": 870,
+        "return_end_min": 900
+      },
+      {
+        "trip": "B",
+        "route": "FS",
+        "start_min": 860,
+        "load_end_min": 870,
+        "unload_start_min": 900,
+        "arrival_min": 910,
+        "return_end_min": 940
+      }
+    ],
+    "cargo": [
+      {
+        "trip": "A",
+        "type": "A",
+        "quantity": 1,
+        "volume_vu": 5
+      },
+      {
+        "trip": "B",
+        "type": "B",
+        "quantity": 1,
+        "volume_vu": 5
+      }
+    ],
+    "inventory_events": [
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 730,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 730,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 740,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 740,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 750,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 750,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 760,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 760,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 770,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 770,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 780,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 780,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 790,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 790,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 800,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 800,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 810,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 810,
+        "change": 1,
+        "source": "L1"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 760,
+        "change": -4,
+        "source": "A"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 760,
+        "change": 1,
+        "source": "A"
+      },
+      {
+        "balance": "F",
+        "key": "A",
+        "minute": 820,
+        "change": 1,
+        "source": "A"
+      },
+      {
+        "balance": "S",
+        "key": "A",
+        "minute": 870,
+        "change": -1,
+        "source": "A"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 915,
+        "change": -5,
+        "source": "A"
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 820,
+        "change": -5,
+        "source": "B"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 820,
+        "change": 0,
+        "source": "B"
+      },
+      {
+        "balance": "F",
+        "key": "B",
+        "minute": 860,
+        "change": 1,
+        "source": "B"
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 915,
+        "change": -1,
+        "source": "B"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 1921,
+        "change": -5,
+        "source": "B"
+      },
+      {
+        "balance": "F",
+        "key": "A",
+        "minute": 820,
+        "change": -1,
+        "source": "A"
+      },
+      {
+        "balance": "S",
+        "key": "A",
+        "minute": 870,
+        "change": 1,
+        "source": "A"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 820,
+        "change": -5,
+        "source": "A"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 870,
+        "change": 5,
+        "source": "A"
+      },
+      {
+        "balance": "F",
+        "key": "B",
+        "minute": 860,
+        "change": -1,
+        "source": "B"
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 910,
+        "change": 1,
+        "source": "B"
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 860,
+        "change": -5,
+        "source": "B"
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 910,
+        "change": 5,
+        "source": "B"
+      }
+    ],
+    "inventory_profile": [
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 730,
+        "balance_after": 1,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 740,
+        "balance_after": 2,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 750,
+        "balance_after": 3,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 760,
+        "balance_after": 0,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 770,
+        "balance_after": 1,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 780,
+        "balance_after": 2,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 790,
+        "balance_after": 3,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 800,
+        "balance_after": 4,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 810,
+        "balance_after": 5,
+        "capacity": 9
+      },
+      {
+        "balance": "plate",
+        "key": "P",
+        "minute": 820,
+        "balance_after": 0,
+        "capacity": 9
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 730,
+        "balance_after": 1,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 740,
+        "balance_after": 2,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 750,
+        "balance_after": 3,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 760,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 770,
+        "balance_after": 6,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 780,
+        "balance_after": 7,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 790,
+        "balance_after": 8,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 800,
+        "balance_after": 9,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 810,
+        "balance_after": 10,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 820,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 860,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 1440,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "F",
+        "minute": 2880,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "F",
+        "key": "A",
+        "minute": 820,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "S",
+        "key": "A",
+        "minute": 870,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 870,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 910,
+        "balance_after": 10,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 915,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 1440,
+        "balance_after": 5,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 1921,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "S",
+        "minute": 2880,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "F",
+        "key": "B",
+        "minute": 860,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 910,
+        "balance_after": 1,
+        "capacity": 1
+      },
+      {
+        "balance": "S",
+        "key": "B",
+        "minute": 915,
+        "balance_after": 0,
+        "capacity": 1
+      },
+      {
+        "balance": "volume",
+        "key": "W",
+        "minute": 1440,
+        "balance_after": 0,
+        "capacity": 10
+      },
+      {
+        "balance": "volume",
+        "key": "W",
+        "minute": 2880,
+        "balance_after": 0,
+        "capacity": 10
+      }
+    ],
+    "midnight_stock": [
+      {
+        "location": "F",
+        "day": 0,
+        "minute": 1440,
+        "volume_vu": 0
+      },
+      {
+        "location": "F",
+        "day": 1,
+        "minute": 2880,
+        "volume_vu": 0
+      },
+      {
+        "location": "S",
+        "day": 0,
+        "minute": 1440,
+        "volume_vu": 5
+      },
+      {
+        "location": "S",
+        "day": 1,
+        "minute": 2880,
+        "volume_vu": 0
+      },
+      {
+        "location": "W",
+        "day": 0,
+        "minute": 1440,
+        "volume_vu": 0
+      },
+      {
+        "location": "W",
+        "day": 1,
+        "minute": 2880,
+        "volume_vu": 0
+      }
+    ],
+    "costs": [
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_operating",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "line_overtime",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "labour_overtime",
+        "resource": "assembly",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_hiring",
+        "resource": "weld",
+        "day": null,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 10
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "weld",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "weld",
+        "day": 1,
+        "cost_cu": 10
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "weld",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_hiring",
+        "resource": "assembly",
+        "day": null,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 12
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "assembly",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "core_pay",
+        "resource": "assembly",
+        "day": 1,
+        "cost_cu": 12
+      },
+      {
+        "category": "temporary_pay",
+        "resource": "assembly",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "crane_contract",
+        "resource": "C1",
+        "day": null,
+        "cost_cu": 4
+      },
+      {
+        "category": "crane_operating",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 5
+      },
+      {
+        "category": "crane_overtime",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "crane_operating",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 5
+      },
+      {
+        "category": "crane_overtime",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "trip",
+        "resource": "FS",
+        "day": 0,
+        "cost_cu": 10
+      },
+      {
+        "category": "trip",
+        "resource": "FS",
+        "day": 0,
+        "cost_cu": 10
+      },
+      {
+        "category": "line_daily",
+        "resource": "L1",
+        "day": 0,
+        "cost_cu": 3
+      },
+      {
+        "category": "crane_daily",
+        "resource": "C1",
+        "day": 0,
+        "cost_cu": 4
+      },
+      {
+        "category": "holding",
+        "resource": "F",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "F",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "S",
+        "day": 0,
+        "cost_cu": 5
+      },
+      {
+        "category": "holding",
+        "resource": "S",
+        "day": 1,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "W",
+        "day": 0,
+        "cost_cu": 0
+      },
+      {
+        "category": "holding",
+        "resource": "W",
+        "day": 1,
+        "cost_cu": 0
+      }
+    ],
+    "resource_profile": [
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 720,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 730,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 740,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 750,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 760,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 770,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 780,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 790,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 800,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "line",
+        "resource": "L1",
+        "day": 0,
+        "minute": 810,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "weld",
+        "day": 0,
+        "minute": 760,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "weld",
+        "day": 0,
+        "minute": 820,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "weld",
+        "day": 0,
+        "minute": 860,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 0,
+        "minute": 870,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 0,
+        "minute": 915,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 0,
+        "minute": 959,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 1,
+        "minute": 1920,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "labour",
+        "resource": "assembly",
+        "day": 1,
+        "minute": 1921,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 870,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 875,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 915,
+        "usage": 1,
+        "capacity": 1
+      },
+      {
+        "kind": "crane",
+        "resource": "C1",
+        "day": 0,
+        "minute": 920,
+        "usage": 0,
+        "capacity": 1
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 820,
+        "usage": 1,
+        "capacity": 2
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 860,
+        "usage": 2,
+        "capacity": 2
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 900,
+        "usage": 1,
+        "capacity": 2
+      },
+      {
+        "kind": "truck",
+        "resource": "FS",
+        "day": null,
+        "minute": 940,
+        "usage": 0,
+        "capacity": 2
+      }
+    ]
+  }
+}

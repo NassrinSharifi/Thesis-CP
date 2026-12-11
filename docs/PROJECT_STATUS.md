@@ -1,10 +1,11 @@
 # Project status
 
 Updated: 2026-12-11. The [day-based formulation](../formulation/main.pdf)
-is ready for researcher review as a standalone specification. It includes the
-daily constraints, a short-window minute scheduling interface, the procedure
-for failed checks, and a two-module handoff. Earlier formulations remain in
-Git history. Implementation and computational validation follow review.
+documents the daily constraints, short-window interface, and procedure
+for failed checks. The [two-module pilot](TWO_MODULE_PILOT.md) implements
+day planning and short-window scheduling in CP-SAT for the fixed-fabrication
+example. It matches the full-minute reference on all six scenario/finish-day
+comparisons. Earlier formulations remain in Git history.
 
 The December 10 daily relaxation, full-horizon minute reconstruction and
 compact seed repair are implemented. The earlier full runs finished with

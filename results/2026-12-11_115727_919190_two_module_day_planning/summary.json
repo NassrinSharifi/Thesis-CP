@@ -1,0 +1,1163 @@
+{
+  "ortools": "9.15.6755",
+  "python": "3.11.15",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "workers": 1,
+  "seed": 0,
+  "time_limit_seconds": 5,
+  "comparisons": [
+    {
+      "scenario": "one_truck_regular",
+      "exact_finish_day": 1,
+      "relaxed_cost": 63,
+      "daily": {
+        "status": "OPTIMAL",
+        "variables": 13,
+        "constraints": 25,
+        "solver_seconds": 0.0035748000000000004
+      },
+      "reference": {
+        "status": "INFEASIBLE",
+        "variables": 279,
+        "constraints": 405,
+        "solver_seconds": 0.0011002
+      },
+      "window_cost": null,
+      "window_finish_min": null,
+      "best_window_candidate": null,
+      "candidates": [
+        {
+          "plan": {
+            "starts": [
+              0,
+              0
+            ],
+            "finishes": [
+              0,
+              0
+            ],
+            "estimated_cost": 63
+          },
+          "status": "INFEASIBLE",
+          "blocks": [
+            {
+              "status": "INFEASIBLE",
+              "variables": 12,
+              "constraints": 24,
+              "solver_seconds": 0.0006737000000000001,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "one_truck_regular",
+      "exact_finish_day": 2,
+      "relaxed_cost": 90,
+      "daily": {
+        "status": "OPTIMAL",
+        "variables": 21,
+        "constraints": 43,
+        "solver_seconds": 0.0062521
+      },
+      "reference": {
+        "status": "OPTIMAL",
+        "variables": 308,
+        "constraints": 442,
+        "solver_seconds": 0.0199637,
+        "cost_bound": 90.0,
+        "tiebreak_seconds": 0.012466900000000001,
+        "verification": {
+          "passed": true,
+          "errors": [],
+          "completion_min": 1955,
+          "total_cost_cu": 90,
+          "first_site_delivery_min": 870,
+          "site_start_day": 0
+        }
+      },
+      "window_cost": 90,
+      "window_finish_min": 1955,
+      "best_window_candidate": 0,
+      "candidates": [
+        {
+          "plan": {
+            "starts": [
+              0,
+              0
+            ],
+            "finishes": [
+              0,
+              1
+            ],
+            "estimated_cost": 90
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 12,
+              "constraints": 23,
+              "solver_seconds": 0.002683,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 35
+              },
+              "outgoing_site_modules": [
+                "B"
+              ],
+              "outgoing_placed_modules": [
+                "B"
+              ]
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 5,
+              "constraints": 6,
+              "solver_seconds": 0.00042790000000000005,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 0,
+                "B": 35
+              },
+              "incoming_site_modules": [
+                "B"
+              ],
+              "incoming_placed_modules": [
+                "B"
+              ],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1955,
+            "total_cost_cu": 90,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 5
+        },
+        {
+          "plan": {
+            "starts": [
+              0,
+              1
+            ],
+            "finishes": [
+              0,
+              1
+            ],
+            "estimated_cost": 94
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 7,
+              "constraints": 14,
+              "solver_seconds": 0.0009295000000000001,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "B"
+              ],
+              "outgoing_placed_modules": []
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 5,
+              "constraints": 10,
+              "solver_seconds": 0.0004308,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 0,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "B"
+              ],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1965,
+            "total_cost_cu": 94,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 5
+        },
+        {
+          "plan": {
+            "starts": [
+              1,
+              1
+            ],
+            "finishes": [
+              1,
+              1
+            ],
+            "estimated_cost": 95
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 2,
+              "constraints": 3,
+              "solver_seconds": 0.0007069,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "A",
+                "B"
+              ],
+              "outgoing_placed_modules": []
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 10,
+              "constraints": 19,
+              "solver_seconds": 0.0011646,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "A",
+                "B"
+              ],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 2010,
+            "total_cost_cu": 95,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 10
+        },
+        {
+          "plan": {
+            "starts": [
+              0,
+              1
+            ],
+            "finishes": [
+              1,
+              1
+            ],
+            "estimated_cost": 99
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 7,
+              "constraints": 13,
+              "solver_seconds": 0.0013696000000000001,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 1,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "A",
+                "B"
+              ],
+              "outgoing_placed_modules": [
+                "A"
+              ]
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 10,
+              "constraints": 16,
+              "solver_seconds": 0.0011293,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 1,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "A",
+                "B"
+              ],
+              "incoming_placed_modules": [
+                "A"
+              ],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1966,
+            "total_cost_cu": 99,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 10
+        }
+      ]
+    },
+    {
+      "scenario": "one_truck_overtime",
+      "exact_finish_day": 1,
+      "relaxed_cost": 63,
+      "daily": {
+        "status": "OPTIMAL",
+        "variables": 13,
+        "constraints": 25,
+        "solver_seconds": 0.0005
+      },
+      "reference": {
+        "status": "OPTIMAL",
+        "variables": 279,
+        "constraints": 405,
+        "solver_seconds": 0.0078633,
+        "cost_bound": 98.0,
+        "tiebreak_seconds": 0.006817800000000001,
+        "verification": {
+          "passed": true,
+          "errors": [],
+          "completion_min": 995,
+          "total_cost_cu": 98,
+          "first_site_delivery_min": 870,
+          "site_start_day": 0
+        }
+      },
+      "window_cost": 98,
+      "window_finish_min": 995,
+      "best_window_candidate": 0,
+      "candidates": [
+        {
+          "plan": {
+            "starts": [
+              0,
+              0
+            ],
+            "finishes": [
+              0,
+              0
+            ],
+            "estimated_cost": 63
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 12,
+              "constraints": 24,
+              "solver_seconds": 0.0010492000000000001,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 995,
+            "total_cost_cu": 98,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 35,
+          "site_volume_nights": 0
+        }
+      ]
+    },
+    {
+      "scenario": "one_truck_overtime",
+      "exact_finish_day": 2,
+      "relaxed_cost": 90,
+      "daily": {
+        "status": "OPTIMAL",
+        "variables": 21,
+        "constraints": 43,
+        "solver_seconds": 0.005399800000000001
+      },
+      "reference": {
+        "status": "OPTIMAL",
+        "variables": 308,
+        "constraints": 442,
+        "solver_seconds": 0.021941600000000002,
+        "cost_bound": 90.0,
+        "tiebreak_seconds": 0.0114669,
+        "verification": {
+          "passed": true,
+          "errors": [],
+          "completion_min": 1955,
+          "total_cost_cu": 90,
+          "first_site_delivery_min": 870,
+          "site_start_day": 0
+        }
+      },
+      "window_cost": 90,
+      "window_finish_min": 1955,
+      "best_window_candidate": 0,
+      "candidates": [
+        {
+          "plan": {
+            "starts": [
+              0,
+              0
+            ],
+            "finishes": [
+              0,
+              1
+            ],
+            "estimated_cost": 90
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 12,
+              "constraints": 23,
+              "solver_seconds": 0.0035199000000000003,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 35
+              },
+              "outgoing_site_modules": [
+                "B"
+              ],
+              "outgoing_placed_modules": [
+                "B"
+              ]
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 5,
+              "constraints": 6,
+              "solver_seconds": 0.0007644,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 0,
+                "B": 35
+              },
+              "incoming_site_modules": [
+                "B"
+              ],
+              "incoming_placed_modules": [
+                "B"
+              ],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1955,
+            "total_cost_cu": 90,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 5
+        },
+        {
+          "plan": {
+            "starts": [
+              0,
+              1
+            ],
+            "finishes": [
+              0,
+              1
+            ],
+            "estimated_cost": 94
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 7,
+              "constraints": 14,
+              "solver_seconds": 0.0013758000000000002,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "B"
+              ],
+              "outgoing_placed_modules": []
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 5,
+              "constraints": 10,
+              "solver_seconds": 0.0010647,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 0,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "B"
+              ],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1965,
+            "total_cost_cu": 94,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 5
+        },
+        {
+          "plan": {
+            "starts": [
+              1,
+              1
+            ],
+            "finishes": [
+              1,
+              1
+            ],
+            "estimated_cost": 95
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 2,
+              "constraints": 3,
+              "solver_seconds": 0.000897,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "A",
+                "B"
+              ],
+              "outgoing_placed_modules": []
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 10,
+              "constraints": 19,
+              "solver_seconds": 0.0016986000000000002,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "A",
+                "B"
+              ],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 2010,
+            "total_cost_cu": 95,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 10
+        },
+        {
+          "plan": {
+            "starts": [
+              0,
+              1
+            ],
+            "finishes": [
+              1,
+              1
+            ],
+            "estimated_cost": 99
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 7,
+              "constraints": 13,
+              "solver_seconds": 0.0013141000000000001,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 1,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "A",
+                "B"
+              ],
+              "outgoing_placed_modules": [
+                "A"
+              ]
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 10,
+              "constraints": 16,
+              "solver_seconds": 0.0016457000000000002,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 1,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "A",
+                "B"
+              ],
+              "incoming_placed_modules": [
+                "A"
+              ],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1966,
+            "total_cost_cu": 99,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 10
+        }
+      ]
+    },
+    {
+      "scenario": "two_trucks_regular",
+      "exact_finish_day": 1,
+      "relaxed_cost": 63,
+      "daily": {
+        "status": "OPTIMAL",
+        "variables": 13,
+        "constraints": 25,
+        "solver_seconds": 0.0005069
+      },
+      "reference": {
+        "status": "OPTIMAL",
+        "variables": 279,
+        "constraints": 405,
+        "solver_seconds": 0.0063058,
+        "cost_bound": 63.0,
+        "tiebreak_seconds": 0.0068536000000000005,
+        "verification": {
+          "passed": true,
+          "errors": [],
+          "completion_min": 960,
+          "total_cost_cu": 63,
+          "first_site_delivery_min": 870,
+          "site_start_day": 0
+        }
+      },
+      "window_cost": 63,
+      "window_finish_min": 960,
+      "best_window_candidate": 0,
+      "candidates": [
+        {
+          "plan": {
+            "starts": [
+              0,
+              0
+            ],
+            "finishes": [
+              0,
+              0
+            ],
+            "estimated_cost": 63
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 12,
+              "constraints": 24,
+              "solver_seconds": 0.0007243000000000001,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 960,
+            "total_cost_cu": 63,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 0
+        }
+      ]
+    },
+    {
+      "scenario": "two_trucks_regular",
+      "exact_finish_day": 2,
+      "relaxed_cost": 90,
+      "daily": {
+        "status": "OPTIMAL",
+        "variables": 21,
+        "constraints": 43,
+        "solver_seconds": 0.0066042
+      },
+      "reference": {
+        "status": "OPTIMAL",
+        "variables": 308,
+        "constraints": 442,
+        "solver_seconds": 0.0409367,
+        "cost_bound": 90.0,
+        "tiebreak_seconds": 0.0154946,
+        "verification": {
+          "passed": true,
+          "errors": [],
+          "completion_min": 1921,
+          "total_cost_cu": 90,
+          "first_site_delivery_min": 870,
+          "site_start_day": 0
+        }
+      },
+      "window_cost": 90,
+      "window_finish_min": 1921,
+      "best_window_candidate": 0,
+      "candidates": [
+        {
+          "plan": {
+            "starts": [
+              0,
+              0
+            ],
+            "finishes": [
+              0,
+              1
+            ],
+            "estimated_cost": 90
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 12,
+              "constraints": 23,
+              "solver_seconds": 0.0018051,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 1
+              },
+              "outgoing_site_modules": [
+                "B"
+              ],
+              "outgoing_placed_modules": [
+                "B"
+              ]
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 5,
+              "constraints": 6,
+              "solver_seconds": 0.0004215,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 0,
+                "B": 1
+              },
+              "incoming_site_modules": [
+                "B"
+              ],
+              "incoming_placed_modules": [
+                "B"
+              ],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1921,
+            "total_cost_cu": 90,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 5
+        },
+        {
+          "plan": {
+            "starts": [
+              0,
+              1
+            ],
+            "finishes": [
+              0,
+              1
+            ],
+            "estimated_cost": 94
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 7,
+              "constraints": 14,
+              "solver_seconds": 0.00045610000000000003,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "B"
+              ],
+              "outgoing_placed_modules": []
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 5,
+              "constraints": 10,
+              "solver_seconds": 0.0004083,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 0,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "B"
+              ],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1965,
+            "total_cost_cu": 94,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 5
+        },
+        {
+          "plan": {
+            "starts": [
+              1,
+              1
+            ],
+            "finishes": [
+              1,
+              1
+            ],
+            "estimated_cost": 95
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 2,
+              "constraints": 3,
+              "solver_seconds": 0.00035360000000000003,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "A",
+                "B"
+              ],
+              "outgoing_placed_modules": []
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 10,
+              "constraints": 19,
+              "solver_seconds": 0.0010362000000000001,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "A",
+                "B"
+              ],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 2010,
+            "total_cost_cu": 95,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 10
+        },
+        {
+          "plan": {
+            "starts": [
+              0,
+              1
+            ],
+            "finishes": [
+              1,
+              1
+            ],
+            "estimated_cost": 99
+          },
+          "status": "VERIFIED",
+          "blocks": [
+            {
+              "status": "OPTIMAL",
+              "variables": 7,
+              "constraints": 13,
+              "solver_seconds": 0.0005002,
+              "day": 1,
+              "incoming_remaining_min": {
+                "A": 45,
+                "B": 45
+              },
+              "incoming_site_modules": [],
+              "incoming_placed_modules": [],
+              "outgoing_remaining_min": {
+                "A": 1,
+                "B": 45
+              },
+              "outgoing_site_modules": [
+                "A",
+                "B"
+              ],
+              "outgoing_placed_modules": [
+                "A"
+              ]
+            },
+            {
+              "status": "OPTIMAL",
+              "variables": 10,
+              "constraints": 16,
+              "solver_seconds": 0.0009314000000000001,
+              "day": 2,
+              "incoming_remaining_min": {
+                "A": 1,
+                "B": 45
+              },
+              "incoming_site_modules": [
+                "A",
+                "B"
+              ],
+              "incoming_placed_modules": [
+                "A"
+              ],
+              "outgoing_remaining_min": {
+                "A": 0,
+                "B": 0
+              },
+              "outgoing_site_modules": [],
+              "outgoing_placed_modules": []
+            }
+          ],
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "completion_min": 1966,
+            "total_cost_cu": 99,
+            "first_site_delivery_min": 870,
+            "site_start_day": 0
+          },
+          "assembly_overtime_min": 0,
+          "site_volume_nights": 10
+        }
+      ]
+    }
+  ]
+}

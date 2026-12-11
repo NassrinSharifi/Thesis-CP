@@ -48,6 +48,11 @@ day-based model, including the daily planner's retained constraints, the
 minute scheduling interface, and the two-module handoff. Use Git history
 to retrieve earlier formulations.
 
+The [two-module pilot](TWO_MODULE_PILOT.md) checks the interface with fixed
+fabrication and day-one deliveries under one-truck, overtime and two-truck
+scenarios. The full-minute reference certifies the results for the matched
+inputs. Larger instances and broader decision choices remain to be tested.
+
 **[STANDARD] Objectives and scope.** Minimize project duration in days and
 total cost as separate objectives. Fabrication starts the project clock and
 the last module installation ends it. Use deterministic operating inputs

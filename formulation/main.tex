@@ -370,7 +370,9 @@ the call. Handle the result as follows.
       or try a different candidate without ruling out the current one.
 \end{enumerate}
 The window length and how much to reopen are experimental. Varying them
-does not change the physical model.
+preserves the physical model. The use of aggregate capacity and detailed
+short-horizon schedules follows the general planning approach studied by
+Li and Ierapetritou \cite{li2010}.
 
 \paragraph{Feasibility and bounds.}
 An independently replayed full schedule gives an upper bound. Dropping
@@ -482,15 +484,42 @@ matched budgets, recording active cohorts and arcs, master and peak
 block sizes, total reconstruction effort including retries, memory,
 time to a verified schedule, and global day and cost bounds. Keep the
 December 9 implementation as a comparison baseline and disclose the
-differences in objectives and assumptions. The two-module arithmetic
-above is a hand check of the proposed interface. Solver validation of
-this design follows formulation review.
+differences in objectives and assumptions.
 
-\begin{thebibliography}{1}
+\paragraph{Two-module CP-SAT pilot.}
+The pilot fixes fabrication and both direct day-one deliveries. It uses
+four identical plate copies for A and five for B, each requiring ten cutting
+minutes. The daily CP-SAT planner enumerates each assembly start/finish
+day profile at a specified exact finish day. The CP-SAT minute scheduler
+fixes that profile and chooses trip times, assembly intervals and the
+actual amount of work each day. It passes the site's remaining work,
+inventory and completed placement status at midnight. The existing
+full-minute model uses the same fixed commitments and minimizes cost
+for each tested finish day, breaking ties by the last installation minute.
+
+The daily planner admits a day-one regular-hours plan with one truck.
+Both minute models prove that choice infeasible in the fixed example.
+Both find the day-two schedule ending at 08:35 at cost 90 synthetic units.
+With one truck and overtime, both find a day-one schedule at 16:35 costing
+98. With two trucks and regular time, both finish on day one at 16:00
+at cost 63. The independent schedule replay confirms the cost and timing
+of each feasible result. The daily model has 13--21 original variables,
+the largest window has 12, and the full-minute reference has 279--308.
+These counts reflect the scope of the fixed two-module example. The pilot
+enumerates daily profiles and adds no Benders cuts. Broader logistics choices,
+memory use and runtime at project scale remain open.
+
+\begin{thebibliography}{2}
 \bibitem{hooker2007}
 J. N. Hooker (2007).
 Planning and Scheduling by Logic-Based Benders Decomposition.
 \emph{Operations Research}, 55(3), 588--602.
 \href{https://doi.org/10.1287/opre.1060.0371}{doi:10.1287/opre.1060.0371}.
+\bibitem{li2010}
+Z. Li and M. G. Ierapetritou (2010).
+Rolling horizon based planning and scheduling integration with production
+capacity consideration.
+\emph{Chemical Engineering Science}, 65(22), 5887--5900.
+\href{https://doi.org/10.1016/j.ces.2010.08.010}{doi:10.1016/j.ces.2010.08.010}.
 \end{thebibliography}
 \end{document}
