@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
+from openpyxl import load_workbook
 from ortools.sat.python import cp_model as cp
 
 from src.case_test import plan_case_test
@@ -84,6 +85,24 @@ class ModelVerification(TestCase):
         result = verify(instance, tables, *values)
         self.assertFalse(result["passed"])
         self.assertTrue(any("balance" in error for error in result["errors"]))
+
+    def test_loader_accepts_mixed_crane_needs_at_one_level(self) -> None:
+        """A low level may need a crane only for its large modules."""
+        parameters = ROOT / "data/parameters"
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "mixed_placement.xlsx"
+            workbook = load_workbook(parameters / "production_assembly.xlsx")
+            for level, band, _, placement in workbook["Assembly"].iter_rows(min_row=2):
+                if level.value == 2:
+                    placement.value = 12 if band.value == "large" else 0
+            workbook.save(path)
+            workbook.close()
+            inst = load_instance(ROOT / "data/raw/Structure-Data-v1.xlsx", path,
+                                 parameters / "transport_storage.xlsx", "sequential")
+        level_two = [m for m in inst.modules if m.level == 2]
+        self.assertEqual({inst.assembly_at(m)["placement"] for m in level_two}, {0, 12})
+        self.assertTrue(all(inst.assembly_at(m)["placement"] == (12 if m.band == "large" else 0)
+                            for m in level_two))
 
     def test_work_windows_follow_the_slice_policy(self) -> None:
         """Only sequential assembly propagates windows between distinct slices (C9)."""

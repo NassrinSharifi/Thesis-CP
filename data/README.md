@@ -15,7 +15,8 @@ Toman for a test on the real structure. Fill in copies for an engineering run:
   times, truck capacity, trip charges, and storage capacities and rates.
 
 The templates open on an Instructions sheet. Leave unused crane rows blank.
-For crane-free levels use a placement duration of zero. Use zero trucks to
+Set the placement duration to zero for a level and volume band that needs
+no crane. Other bands on the same level may have a positive duration. Use zero trucks to
 disable a route. Volume bands are lower inclusive and upper exclusive.
 Add assembly rows for every installed level and volume-band combination used
 by the selected structure. All cost coefficients must be whole currency
@@ -29,6 +30,9 @@ The case-study test uses 5 m³ at the factory, 20 m³ at the warehouse and
 largest module (1.102007685 m³). Levels 0–2 are crane-free. The thickness
 assumption is carried over from `archive/rev3/data/cp_parameters.json`.
 The other operating and economic inputs are synthetic.
+
+The [parameter review](parameters/review/README.md) tracks the new case
+assumptions in working copies and identifies inputs awaiting approval.
 
 `parameters/verification/` contains filled **synthetic** inputs for
 `dummy_scale_M2_P4_L2.xlsx`. These inputs verify implementation and have

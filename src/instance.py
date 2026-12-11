@@ -284,12 +284,6 @@ def load_instance(
             modules.append(Module(f"S{slice_no}-M{index}", module, slice_no, level, band))
         for plate, count in bom[module].items():
             demand[plate] += count * slices
-    for level in {module.level for module in modules}:
-        needs_crane = {bool(assembly[f"{level}:{m.band}"]["placement"])
-                       for m in modules if m.level == level}
-        if len(needs_crane) > 1:
-            raise InputError(f"{production.name} / Assembly: inconsistent crane use at level {level}")
-
     labour = {}
     for key, row in _indexed(_rows(prod, "Labour"), "operation").items():
         labour[key] = _time_window(row) | {

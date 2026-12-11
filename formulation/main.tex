@@ -326,7 +326,10 @@ The physical constraints make each block check the following.
 \item Assembly starts only after unloading and completion of the required
       predecessor levels. If placement is required, its crane is reserved
       at assembly start for the placement interval. The crane is released
-      after placement. Crews and cranes obey their own calendars.
+      after placement. The placement duration is specified by original
+      installation level and module volume band. A zero duration permits
+      crane-free assembly for that band even when another band on the
+      same level needs a lift. Crews and cranes obey their own calendars.
 \item Process stock changes at their actual event times and enforce each
       location's volume cap throughout the day. Charge holding using
       occupancy after events at midnight.
