@@ -1,0 +1,215 @@
+{
+  "ortools": "9.15.6755",
+  "workers": 4,
+  "seed": 0,
+  "checkpoint_minutes": [
+    720,
+    900
+  ],
+  "source_inputs": [
+    "results\\M14_diagnosis\\day_one\\2026-12-10_182913_858131_dummy_scale_M14_P20_L5_makespan\\inputs\\structure\\dummy_scale_M14_P20_L5.xlsx",
+    "results\\M14_diagnosis\\day_one\\2026-12-10_182913_858131_dummy_scale_M14_P20_L5_makespan\\inputs\\production\\production_one_day.xlsx",
+    "results\\M14_diagnosis\\day_one\\2026-12-10_182913_858131_dummy_scale_M14_P20_L5_makespan\\inputs\\logistics\\transport_storage.xlsx"
+  ],
+  "cases": {
+    "standard_makespan": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 552,
+          "constraints": 775,
+          "solver_s": 0.023585000000000002,
+          "first_solver_incumbent_s": 0.020358600000236038,
+          "process_peak_rss_bytes": 121880576,
+          "bound": 0,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 308200000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6244,
+          "constraints": 10030,
+          "solver_s": 12.163281600000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 397074432,
+          "bound": 935
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 1866,
+          "constraints": 1940,
+          "solver_s": 0.1064456,
+          "first_solver_incumbent_s": 0.10050039999987348,
+          "process_peak_rss_bytes": 397074432,
+          "bound": 0,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 308200000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6244,
+          "constraints": 10030,
+          "solver_s": 12.157380300000002,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 420999168,
+          "bound": 935
+        }
+      }
+    },
+    "standard_cost": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 12,
+          "variables": 551,
+          "constraints": 774,
+          "solver_s": 0.0446632,
+          "first_solver_incumbent_s": 0.021376900000177557,
+          "process_peak_rss_bytes": 420999168,
+          "bound": 115454000000000,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 115454000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6300,
+          "constraints": 10101,
+          "solver_s": 12.1755711,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 426323968,
+          "bound": 115454000000000
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 12,
+          "variables": 1865,
+          "constraints": 1939,
+          "solver_s": 6.708023000000001,
+          "first_solver_incumbent_s": 0.130026799999996,
+          "process_peak_rss_bytes": 426323968,
+          "bound": 116504000000000,
+          "candidate_min": 1080,
+          "candidate_cost_cu": 116504000000000
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6300,
+          "constraints": 10101,
+          "solver_s": 12.172645300000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 426323968,
+          "bound": 115454000000000
+        }
+      }
+    },
+    "four_assemblers_makespan": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 1030,
+          "constraints": 1342,
+          "solver_s": 0.1464801,
+          "first_solver_incumbent_s": 0.1333860999998251,
+          "process_peak_rss_bytes": 426323968,
+          "bound": 1,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 377397037631560
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6315,
+          "constraints": 10124,
+          "solver_s": 12.140198700000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 426323968,
+          "bound": 2133
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 8,
+          "variables": 3584,
+          "constraints": 3647,
+          "solver_s": 0.5735372000000001,
+          "first_solver_incumbent_s": 0.5580964999999196,
+          "process_peak_rss_bytes": 426323968,
+          "bound": 1,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 398138789534415
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6488,
+          "constraints": 10349,
+          "solver_s": 12.20016,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 434491392,
+          "bound": 2161
+        }
+      }
+    },
+    "four_assemblers_cost": {
+      "daily": {
+        "daily": {
+          "status": "OPTIMAL",
+          "budget_s": 12,
+          "variables": 1029,
+          "constraints": 1341,
+          "solver_s": 4.2145567,
+          "first_solver_incumbent_s": 0.15126009999994494,
+          "process_peak_rss_bytes": 434491392,
+          "bound": 117099347004075,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 117099347004075
+        },
+        "strict": {
+          "status": "INFEASIBLE",
+          "budget_s": 12,
+          "variables": 6387,
+          "constraints": 10211,
+          "solver_s": 0.2722079,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 434491392
+        }
+      },
+      "checkpoints": {
+        "daily": {
+          "status": "FEASIBLE",
+          "budget_s": 12,
+          "variables": 3583,
+          "constraints": 3646,
+          "solver_s": 12.0322697,
+          "first_solver_incumbent_s": 0.6710818999999901,
+          "process_peak_rss_bytes": 434491392,
+          "bound": 113534000000000,
+          "candidate_min": 2520,
+          "candidate_cost_cu": 118441747692309
+        },
+        "strict": {
+          "status": "UNKNOWN",
+          "budget_s": 12,
+          "variables": 6363,
+          "constraints": 10184,
+          "solver_s": 12.168314800000001,
+          "first_solver_incumbent_s": null,
+          "process_peak_rss_bytes": 442417152,
+          "bound": 113534747692309
+        }
+      }
+    }
+  }
+}

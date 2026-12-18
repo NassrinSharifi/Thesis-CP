@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "run_id": "2026-12-18_113107_200331_dummy_scale_M5_P7_L2_makespan",
+  "started_at": "2026-12-18T11:31:07.200331+03:30",
+  "status": "UNKNOWN",
+  "pipeline_status": "COMPLETE",
+  "search_scope": "reviewed_model",
+  "settings": {
+    "structure": "data\\derived\\verification_mm3\\dummy_scale_M5_P7_L2.xlsx",
+    "production": "data\\parameters\\verification\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\verification\\transport_storage.xlsx",
+    "notebook": "notebooks\\22_validation_ladder.ipynb",
+    "results": "results",
+    "policy": "sequential",
+    "objective": "makespan",
+    "time_limit_s": 30,
+    "relative_gap": 0.0,
+    "absolute_gap": 0.0,
+    "workers": 1,
+    "seed": 0,
+    "console_log": false,
+    "case_test": false,
+    "currency": "workbook currency",
+    "show_progress": false,
+    "warm_start_run": null,
+    "warm_start_time_limit_s": 120.0,
+    "cp_model_probing_level": null,
+    "assembly_relaxation": false,
+    "neighborhood_levels": 0,
+    "neighborhood_lookback_days": 1,
+    "finish_limit": null
+  },
+  "versions": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0"
+  },
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\22_validation_ladder.ipynb",
+      "snapshot": "notebook/22_validation_ladder.ipynb",
+      "sha256": "043bdd8a17f96f924461675f7567089401d8cd2cd4bc439796371565e7534c66"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\derived\\verification_mm3\\dummy_scale_M5_P7_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M5_P7_L2.xlsx",
+      "sha256": "8c6ccd30c3b43678a5a1febfebd5be678767a679942901375c8b250a2f19fc90"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "8c2318e1a8b7713564486a622830ea96acb4cea7cc3e537940af69b471fc0e79"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "files": [
+    "inputs/logistics/transport_storage.xlsx",
+    "inputs/normalized.json",
+    "inputs/production/production_assembly.xlsx",
+    "inputs/structure/dummy_scale_M5_P7_L2.xlsx",
+    "logs/bounds.csv",
+    "logs/progress.csv",
+    "logs/run.log",
+    "logs/solver.log",
+    "notebook/22_validation_ladder.ipynb",
+    "plots/search_bounds.png",
+    "summary.json"
+  ],
+  "build_time_s": 0.05806740000002719,
+  "model_variables": 2246,
+  "model_constraints": 3503,
+  "candidate_work_segments": 20,
+  "analytic_lower_bounds": {
+    "cost_cu": 172000000000,
+    "completion_min": 593
+  },
+  "ortools_parameters": "random_seed: 0\nmax_time_in_seconds: 30\nlog_search_progress: true\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false\nnum_workers: 1",
+  "search_start_s": 0.9,
+  "first_solution_s": null,
+  "solve_time_s": 30.007452500000003,
+  "best_bound": 593.0,
+  "has_solution": false,
+  "total_time_s": 30.396490900000117
+}

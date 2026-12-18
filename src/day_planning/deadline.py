@@ -18,7 +18,8 @@ from src.inventory import add_inventory
 from src.model import BuiltModel, _assembly_order, _work
 from src.results import write_json
 from src.schedule import Tables, extract, verify
-from src.warm_start import _match, load_full_schedule, match_shipments
+from src.transport import add_transport
+from src.warm_start import _match, _transport_hints, load_full_schedule, match_shipments
 
 from .assembly_windows import retime_assembly_windows
 
@@ -107,7 +108,7 @@ def _cuts(
 
 def build_tail(
     instance: Instance, seed: Tables, *, prefix_days: int, deadline_days: int,
-    reopen_levels: int = 0,
+    reopen_levels: int = 0, reroute: bool = False,
 ) -> tuple[Instance, BuiltModel]:
     """Build a bounded incumbent neighborhood with exact minute physics.
 
@@ -115,11 +116,15 @@ def build_tail(
     fixed by default. Cut/trip dates and minute times, welds and assembly can
     move. With reopened levels, cargo feeding those levels can change trips
     on the same route, and those trips can start one additional day earlier.
+    With reroute, C7–C8 choose all tail trips and routes, and labour may
+    move anywhere in the suffix. Cut sequences and kit matches remain fixed.
     """
     if not 0 <= prefix_days < deadline_days <= instance.days:
         raise ValueError("The deadline must follow the prefix within the planning horizon")
     if reopen_levels < 0:
         raise ValueError("The number of reopened installation levels cannot be negative")
+    if reroute and reopen_levels:
+        raise ValueError("Choose either selected manifest changes or full tail routing")
     offset = prefix_days * DAY
     local = _window_instance(instance, seed, offset, deadline_days - prefix_days)
     model = cp.CpModel()
@@ -150,6 +155,22 @@ def build_tail(
                for index, plate in enumerate(types)]
         for name, types in kit_types.items()
     }
+    if reroute:
+        built = _finish_tail(model, local, parts, seed, weld_source, offset, {})
+        tail_trips = {name for name, trip in trips.items() if trip["start_min"] >= offset}
+        if all(trips[name]["arrival_min"] <= offset + local.horizon for name in tail_trips):
+            tail_tables = {
+                "trips": [
+                    {key: value - offset if key.endswith("_min") else value
+                     for key, value in trip.items()}
+                    for name, trip in trips.items() if name in tail_trips
+                ],
+                "cargo": [row for row in seed["cargo"] if row["trip"] in tail_trips],
+            }
+            _transport_hints(built, local, tail_tables,
+                             {key: value - offset for key, value in first.items()},
+                             {key: value - offset for key, value in last.items()})
+        return local, built
     route_domains = {route: trip_start_windows(local, route) for route in local.routes}
     fleet = defaultdict(list)
     scheduled, trip_parts, trip_keys = {}, {}, {}
@@ -207,11 +228,21 @@ def build_tail(
     parts["shipments"] = shipments
     parts["first_delivery"] = model.new_int_var(0, local.horizon, "first_site_delivery")
     model.add_min_equality(parts["first_delivery"], [row[1] for row in shipments.values()])
+    return local, _finish_tail(model, local, parts, seed, weld_source, offset, windows)
+
+
+def _finish_tail(
+    model: cp.CpModel, local: Instance, parts: dict, seed: Tables,
+    weld_source: dict, offset: int, windows: dict,
+) -> BuiltModel:
+    """Attach C1–C4 and C9–C10 to fixed manifests or fresh C7–C8 decisions."""
     finish = model.new_int_var(1, local.horizon, "completion")
     costs = _work(model, local, parts, finish, None, windows)
     _assembly_order(model, local, parts, finish)
     costs.extend(add_cranes(model, local, parts))
-    for name, (load, received, _, _, _) in shipments.items():
+    if "shipments" not in parts:
+        costs.extend(add_transport(model, local, parts))
+    for name, (load, received, _, _, _) in parts["shipments"].items():
         weld_start, weld_end = parts["endpoints"][name, "weld"]
         for _, cut in parts["plate_kits"][name]:
             model.add(weld_start >= cut)
@@ -226,7 +257,7 @@ def build_tail(
     seed_work = {(row["module"], row["operation"], row["day"]): row for row in seed["work"]}
     for (name, op, day), entry in parts["work"].items():
         owner = weld_source[name] if op == "weld" else name
-        row = seed_work.get((owner, op, day + prefix_days))
+        row = seed_work.get((owner, op, day + offset // DAY))
         if row is not None:
             for variable, value in (("start", row["start_min"] - offset),
                                     ("end", row["end_min"] - offset), ("crew", row["crew"])):
@@ -234,7 +265,7 @@ def build_tail(
     # Storage uses the existing interval encoding. Cost is recomputed by full
     # replay after splicing; this solve searches for a deadline witness.
     add_inventory(model, local, parts)
-    return local, BuiltModel(model, parts, cp.LinearExpr.sum(costs), finish)
+    return BuiltModel(model, parts, cp.LinearExpr.sum(costs), finish)
 
 
 def _tail_manifests(
@@ -287,6 +318,16 @@ def _tail_manifests(
 def _combine(seed: Tables, tail: Tables, offset: int, instance: Instance) -> Tables:
     """Splice the new tail and preserve time, cargo identity and payroll."""
     tables = {"modules": deepcopy(seed["modules"])}
+    retained = {row["trip"] for row in seed["trips"] if row["start_min"] < offset}
+    taken = retained.copy()
+    trip_ids = {}
+    for row in tail["trips"]:
+        original = row["trip"]
+        label = f"tail-{original}"
+        while label in taken:
+            label = f"tail-{label}"
+        trip_ids[original] = label
+        taken.add(label)
     for name in ("work", "cuts", "placements", "staff", "trips"):
         entries = [row.copy() for row in seed[name]
                    if (row["day"] * DAY if name == "staff" else row["start_min"]) < offset]
@@ -295,12 +336,11 @@ def _combine(seed: Tables, tail: Tables, offset: int, instance: Instance) -> Tab
                          value + offset // DAY if key == "day" else value)
                    for key, value in row.items()}
             if name == "trips":
-                new["trip"] = f"tail-{new['trip']}"
+                new["trip"] = trip_ids[row["trip"]]
             entries.append(new)
         tables[name] = entries
-    retained = {row["trip"] for row in tables["trips"] if not row["trip"].startswith("tail-")}
     tables["cargo"] = [row.copy() for row in seed["cargo"] if row["trip"] in retained]
-    tables["cargo"].extend(row | {"trip": f"tail-{row['trip']}"} for row in tail["cargo"])
+    tables["cargo"].extend(row | {"trip": trip_ids[row["trip"]]} for row in tail["cargo"])
     tables["crane_contracts"] = deepcopy(tail["crane_contracts"])
     core = {row["operation"]: row["core"] for row in tables["staff"] if not row["day"]}
     paid_rows = {(row["operation"], row["day"]) for row in tables["staff"]}

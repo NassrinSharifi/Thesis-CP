@@ -1,0 +1,64 @@
+{
+  "inputs": {
+    "structure": {
+      "original": "data\\derived\\verification_mm3\\dummy_scale_M2_P4_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M2_P4_L2.xlsx",
+      "sha256": "6859e666e3b80b5c891d158f7d07155b678fcdc858400f7fc4a52a2b9b72216a"
+    },
+    "production": {
+      "original": "data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ab7b532fb6075ca01ae5532257ead6f2e9ab3d08d683266aa1f219313f5a09cb"
+    },
+    "logistics": {
+      "original": "data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "policy": "sequential",
+  "ortools": "9.15.6755",
+  "python": "3.11.15",
+  "started": "2026-12-18T11:44:14.153507+03:30",
+  "workers": 1,
+  "seed": 0,
+  "horizon": 2,
+  "installations": 4,
+  "verified_candidates": 128,
+  "passed": true,
+  "errors": [],
+  "completion_min": 596,
+  "total_cost_cu": 88000000000,
+  "first_site_delivery_min": 548,
+  "site_start_day": 0,
+  "recipe": [
+    true,
+    1,
+    true,
+    true,
+    true,
+    0
+  ],
+  "earliest_witness": 560,
+  "projection": {
+    "status": "OPTIMAL",
+    "bound": 88000000000.0,
+    "elapsed_s": 0.0056138,
+    "variables": 218,
+    "constraints": 389,
+    "cost": 88000000000,
+    "finish": 596
+  },
+  "daily": {
+    "status": "OPTIMAL",
+    "bound": 88000000000.0,
+    "elapsed_s": 0.037285200000000004,
+    "variables": 218,
+    "constraints": 307,
+    "cost": 88000000000,
+    "finish": 542
+  },
+  "cost_lb_cu": 88000000000,
+  "elapsed_s": 0.3774928000000273,
+  "peak_bytes": 130674688
+}

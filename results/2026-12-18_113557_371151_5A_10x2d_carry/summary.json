@@ -1,0 +1,88 @@
+{
+  "inputs": {
+    "structure": {
+      "original": "data\\derived\\verification_mm3\\dummy_scale_M5_P7_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M5_P7_L2.xlsx",
+      "sha256": "8c6ccd30c3b43678a5a1febfebd5be678767a679942901375c8b250a2f19fc90"
+    },
+    "production": {
+      "original": "data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "63765b1e390a1b9b90c4f6172aff8d7dbfb659abbc54c8bcbed376629e400255"
+    },
+    "logistics": {
+      "original": "data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "policy": "sequential",
+  "ortools": "9.15.6755",
+  "python": "3.11.15",
+  "started": "2026-12-18T11:35:57.371151+03:30",
+  "workers": 1,
+  "seed": 0,
+  "horizon": 2,
+  "installations": 10,
+  "verified_candidates": 576,
+  "passed": true,
+  "errors": [],
+  "completion_min": 2029,
+  "total_cost_cu": 189803100000,
+  "first_site_delivery_min": 560,
+  "site_start_day": 0,
+  "recipe": [
+    [
+      [
+        "M2",
+        "M2"
+      ],
+      [
+        "M1",
+        "M3"
+      ],
+      [
+        "M0",
+        "M4"
+      ],
+      [
+        "M1",
+        "M3"
+      ],
+      [
+        "M0",
+        "M4"
+      ]
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    6
+  ],
+  "earliest_witness": 2029,
+  "projection": {
+    "status": "OPTIMAL",
+    "bound": 189803100000.0,
+    "elapsed_s": 0.0067643,
+    "variables": 402,
+    "constraints": 716,
+    "cost": 189803100000,
+    "finish": 2029
+  },
+  "daily": {
+    "status": "OPTIMAL",
+    "bound": 188000000000.0,
+    "elapsed_s": 0.3144791,
+    "variables": 402,
+    "constraints": 552,
+    "cost": 188000000000,
+    "finish": 2100
+  },
+  "cost_lb_cu": 188000000000,
+  "elapsed_s": 6.938894300000129,
+  "peak_bytes": 220856320
+}

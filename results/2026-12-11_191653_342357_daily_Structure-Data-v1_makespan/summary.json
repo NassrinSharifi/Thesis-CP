@@ -1,0 +1,128 @@
+{
+  "status": "FAILED",
+  "started_at": "2026-12-11T19:16:53.342357+03:30",
+  "objective": "makespan",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\review\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\review\\transport_storage.xlsx",
+    "objective": "makespan",
+    "policy": "sequential",
+    "seed_run": "results\\2026-12-11_175406_661620_432_day36_seed_cost",
+    "notebook": "notebooks\\11_reviewed_gap_search.ipynb",
+    "results": "results",
+    "currency": "Toman",
+    "finish_limit": 51411,
+    "horizon_days": null,
+    "gap_target": 0.01,
+    "planning_seconds": 180,
+    "reconstruction_seconds": 25,
+    "repair_seconds": 90,
+    "certificate_seconds": 0,
+    "exact_seconds": null,
+    "repair_slack_days": 1,
+    "daily_probing_level": 0,
+    "daily_presolve_iterations": 1,
+    "terminal_weld_bound": true,
+    "repair_daily_candidate": true,
+    "workers": 4,
+    "random_seed": 0
+  },
+  "environment": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_cpus": 8,
+    "starting_process_peak_rss_bytes": 155074560
+  },
+  "phases": [
+    {
+      "phase": "minute_seed_repair",
+      "status": "OPTIMAL",
+      "build_seconds": 0.809672700000192,
+      "solver_seconds": 1.8881467,
+      "budget_seconds": 90,
+      "global_scope": false,
+      "variables": 27120,
+      "constraints": 33524,
+      "process_peak_rss_bytes": 380047360,
+      "selected_objective": 51411.0
+    },
+    {
+      "phase": "daily_planning",
+      "status": "FEASIBLE",
+      "build_seconds": 9.221784200000002,
+      "solver_seconds": 181.44983000000002,
+      "budget_seconds": 180,
+      "global_scope": true,
+      "variables": 203090,
+      "constraints": 225311,
+      "process_peak_rss_bytes": 2269614080,
+      "lower_bound": 23703,
+      "selected_objective": 50937.0
+    },
+    {
+      "phase": "minute_strict",
+      "status": "INFEASIBLE",
+      "build_seconds": 6.337699500000326,
+      "solver_seconds": 8.7418229,
+      "budget_seconds": 25,
+      "global_scope": false,
+      "variables": 243049,
+      "constraints": 347366,
+      "process_peak_rss_bytes": 2269614080
+    },
+    {
+      "phase": "minute_repair",
+      "status": "UNKNOWN",
+      "build_seconds": 5.399265100000321,
+      "solver_seconds": 93.22290170000001,
+      "budget_seconds": 90,
+      "global_scope": false,
+      "variables": 203942,
+      "constraints": 305904,
+      "process_peak_rss_bytes": 3047374848
+    }
+  ],
+  "inputs": {
+    "structure": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs\\structure\\Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\review\\production_assembly.xlsx",
+      "snapshot": "inputs\\production\\production_assembly.xlsx",
+      "sha256": "5e47ad8df504d4af74039d620a6c8dc256b1ccc5690eff137c18e56b1bab967e"
+    },
+    "logistics": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\review\\transport_storage.xlsx",
+      "snapshot": "inputs\\logistics\\transport_storage.xlsx",
+      "sha256": "0692326ac24548d566d6cad6122bc49ea29d6138215b5805db070ba1395def47"
+    },
+    "notebook": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\notebooks\\11_reviewed_gap_search.ipynb",
+      "snapshot": "inputs\\notebook\\11_reviewed_gap_search.ipynb",
+      "sha256": "97c4a5041ffb0c2c06a434b535cea4dd3ab9da35b57db1be6ac416147a49e532"
+    }
+  },
+  "modules": 432,
+  "currency_quantum": "0.000001",
+  "first_verified_seconds": 0.5473994000003586,
+  "first_new_verified_seconds": 3.4978773000002548,
+  "first_improvement_seconds": null,
+  "gap_certified_seconds": null,
+  "best_verified_schedule": "plans\\minute_seed_repair",
+  "global_lower_bound": 23703,
+  "verified_upper_bound": 51411,
+  "global_relative_gap": 0.5389508081927992,
+  "global_infeasibility_proved": false,
+  "total_cost_cu": 3200650178010324,
+  "completion_min": 51411,
+  "first_site_delivery_min": 805,
+  "active_phase": "minute_unrestricted",
+  "active_stage": "building",
+  "error": "PermissionError(13, 'Access is denied')",
+  "elapsed_seconds": 310.7515778000002
+}

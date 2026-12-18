@@ -1,0 +1,33 @@
+{
+  "stage": "3C",
+  "control": "results\\2026-12-18_105328_703681_2C_dispatch",
+  "inputs": {
+    "structure": {
+      "original": "C:\\Users\\NASSRI~1\\AppData\\Local\\Temp\\tmp2v92znwe\\M14_one_slice.xlsx",
+      "snapshot": "inputs/structure/M14_one_slice.xlsx",
+      "sha256": "e634997404fab81ecd234c33bbe242bdde35604f16a40d6e9a86d5e93f5d283f"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "started": "2026-12-18T10:55:37.542462+03:30",
+  "python": "3.11.15",
+  "solver": null,
+  "workers": null,
+  "seed": null,
+  "scope": "Historical input schedules, sequential slices",
+  "cost_floor_cu": 93976000000000,
+  "total_cost_cu": 111561883643756,
+  "completion_min": 5203,
+  "time_floor_min": 646,
+  "elapsed_s": 0.05685540000013134,
+  "peak_process_bytes": 114556928
+}

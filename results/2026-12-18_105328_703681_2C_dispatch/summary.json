@@ -1,0 +1,39 @@
+{
+  "source": "results\\2026-12-10_181014_739132_M14_one_slice_cost",
+  "control": "results\\2026-12-18_103933_176550_2B_welding",
+  "inputs": {
+    "structure": {
+      "original": "C:\\Users\\NASSRI~1\\AppData\\Local\\Temp\\tmp2v92znwe\\M14_one_slice.xlsx",
+      "snapshot": "inputs/structure/M14_one_slice.xlsx",
+      "sha256": "e634997404fab81ecd234c33bbe242bdde35604f16a40d6e9a86d5e93f5d283f"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "started": "2026-12-18T10:53:28.703681+03:30",
+  "python": "3.11.15",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "ortools": "9.15.6755",
+  "status": "Verified construction",
+  "solver": null,
+  "workers": null,
+  "seed": null,
+  "available_bytes": 1898381312,
+  "elapsed_s": 0.16593709999960993,
+  "peak_process_bytes": 115662848,
+  "total_cost_cu": 111561883643756,
+  "cutting_cost_cu": 16840000000000,
+  "completion_min": 5203,
+  "first_site_delivery_min": 792,
+  "day_one_delay_min": 27,
+  "currency_quantum": "0.000001",
+  "day_one_cutting_lb_cu": 16840000000000
+}

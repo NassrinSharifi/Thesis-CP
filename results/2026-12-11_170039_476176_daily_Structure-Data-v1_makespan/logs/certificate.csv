@@ -1,0 +1,4 @@
+elapsed_seconds,phase,event,global_lb,verified_ub,gap
+0.9006254000000808,seed,verified_schedule,0,52851,1.0
+3.7997675999999956,minute_seed_repair,verified_schedule,0,52851,1.0
+13.237599799999998,analytic,bound,23703,52851,0.5515127433728785

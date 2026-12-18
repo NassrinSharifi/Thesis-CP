@@ -1,0 +1,9 @@
+module,operation,day,start_min,end_min,crew
+S1-M1,weld,0,499,505,2
+S2-M1,weld,0,514,520,2
+S1-M2,weld,0,505,511,2
+S2-M2,weld,0,522,528,2
+S1-M1,assembly,0,518,524,2
+S2-M1,assembly,0,541,547,2
+S1-M2,assembly,0,535,541,2
+S2-M2,assembly,0,547,553,2

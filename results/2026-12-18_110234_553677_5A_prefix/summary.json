@@ -1,0 +1,109 @@
+{
+  "control": "results\\2026-12-18_105911_978969_dummy_scale_M3_P4_L2_cost",
+  "inputs": {
+    "notebook": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\notebooks\\22_validation_ladder.ipynb",
+      "snapshot": "notebook/22_validation_ladder.ipynb",
+      "sha256": "043bdd8a17f96f924461675f7567089401d8cd2cd4bc439796371565e7534c66"
+    },
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\dummy_scale_M3_P4_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M3_P4_L2.xlsx",
+      "sha256": "370909b7cd2d571042c6493c9b08ba146130d5e26dcb37907e3279fb7571f6a4"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "8c2318e1a8b7713564486a622830ea96acb4cea7cc3e537940af69b471fc0e79"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "python": "3.11.15",
+  "started": "2026-12-18T11:02:34.553677+03:30",
+  "witness": {
+    "sequence": [
+      "P-0",
+      "P-1",
+      "P-1",
+      "P-3",
+      "P-2",
+      "P-2",
+      "P-2",
+      "P-3",
+      "P-3",
+      "P-0",
+      "P-0",
+      "P-0",
+      "P-1",
+      "P-1",
+      "P-1",
+      "P-1",
+      "P-2",
+      "P-2",
+      "P-2",
+      "P-3",
+      "P-3",
+      "P-3",
+      "P-0",
+      "P-0"
+    ],
+    "changes": 9,
+    "release": [
+      507,
+      519,
+      531,
+      543,
+      555,
+      567
+    ],
+    "welded": [
+      507,
+      519,
+      531,
+      543,
+      555,
+      567
+    ],
+    "arrivals": [
+      520,
+      544,
+      568,
+      591
+    ],
+    "plan": [
+      {
+        "M0": 0,
+        "M1": 1,
+        "M2": 0
+      },
+      {
+        "M0": 1,
+        "M1": 0,
+        "M2": 1
+      },
+      {
+        "M0": 1,
+        "M1": 1,
+        "M2": 0
+      },
+      {
+        "M0": 0,
+        "M1": 0,
+        "M2": 1
+      }
+    ],
+    "finish": 604
+  },
+  "worker_count": 1,
+  "solver": null,
+  "seed": null,
+  "lower_cu": 130000000000,
+  "control_upper_cu": 140000000000,
+  "other_floor_cu": 130000000000,
+  "elapsed_s": 1.4151384000006146,
+  "peak_process_bytes": 120950784
+}

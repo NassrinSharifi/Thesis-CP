@@ -1,5 +1,59 @@
 # Project status
 
+2026-12-18 — The [multi-day verification](MULTIDAY_VERIFICATION.md)
+supersedes the calendar decision below. The earliest completion day is
+proved through 14 installations. Flexible-horizon costs are proved for
+4, 6, 8 and 10. Cost proofs remain open for 12 and 14, as do the separate
+earliest-day costs for 8 and 10. Do not assume a cost tolerance.
+Case-study readiness remains pending.
+
+2026-12-18 — Option A approved and applied. Resume at the [5A calendar
+decision](CAMPAIGN_2C_5A.md). Eight installations fit Day 1. Their
+one-day cost is bounded by 176 and 249. Continue diagnosing this gap
+before scaling cost. The 12 and 14 installation one-day verification
+scenarios are provably infeasible. No case-study inputs changed.
+
+2026-12-18 — [Experiment 2B](../results/2026-12-18_103933_176550_2B_welding/interpretation.md)
+proved a restricted cutting optimum of 18,120,000 Toman by retiming
+Day 1 welding with unchanged staffing and dispatch. One line sufficed
+with four extra changes. Replay improved the archived 14-installation
+project upper bound to 112,841,883.643756 Toman. FW-1 has no time buffer.
+The unrestricted cost optimum remains open.
+
+2026-12-18 — Experiment 2A on the archived 14-installation instance.
+The [control](../results/2026-12-18_003625_223251_2A0_cutting/interpretation.md)
+reproduced the original 56 cuts. [Two lines](../results/2026-12-18_003634_155786_2A1_cutting/interpretation.md)
+were necessary and sufficient with welding starts fixed.
+[Batching by first deadline](../results/2026-12-18_003705_264150_2A2_cutting/interpretation.md)
+proved a restricted cutting optimum of 21,904,000 Toman. Full replay
+saved 6,344,000 Toman with no downstream changes. Global cost remains open.
+
+2026-12-18 — The [Schedule B projection](../results/2026-12-18_001723_653487_1C2_projection_B/interpretation.md)
+preserved 88 units. Unrestricted daily bounds were
+[09:02](../results/2026-12-18_001755_531826_1C3_daily_makespan/interpretation.md) and
+[88 units](../results/2026-12-18_001755_814224_1C3_daily_cost/interpretation.md), both equal to the initial floors.
+The [14-installation overnight check](../results/2026-12-18_001912_282920_1C4_overnight_14/interpretation.md)
+preserved stock and unfinished assembly across midnight. The restricted
+cutting estimate was 11,408,000 Toman below replay. Global validity and
+the feasibility of that line consolidation remain open.
+
+2026-12-18 — [Experiment 1C.1](../results/2026-12-18_000626_555255_1C1_projection_A/interpretation.md)
+preserved all 47 fixed daily decisions of Schedule A. The restricted
+daily cost was 158 versus 163 in replay. Three changes would delay the
+first kit until 08:31. Overnight inventory remains untested by this case.
+
+2026-12-17 — [Experiment 1A.2](../results/2026-12-17_230222_928003_dummy_scale_M2_P4_L2_cost/interpretation.md)
+passed. Unrestricted cost search without hints attained the analytical
+floor of 88 synthetic units in 1.02 solver seconds. Replay confirmed a
+Day 1 finish at 09:56. No additional deadline solve is needed for this
+one-day workbook.
+
+2026-12-17 — [Experiment 1A.1](../results/2026-12-17_223047_090461_dummy_scale_M2_P4_L2_makespan/interpretation.md)
+passed. Unrestricted minute search without a supplied schedule proved
+553 minutes from midnight in 4.51 seconds on one worker. Independent
+replay passed. This one-day fixture leaves multi-day performance open.
+Stopped before cost optimization.
+
 Updated: 2026-12-11. The [day-based formulation](../formulation/main.pdf)
 documents the daily constraints, short-window interface, and procedure
 for failed checks. The [two-module pilot](TWO_MODULE_PILOT.md) implements

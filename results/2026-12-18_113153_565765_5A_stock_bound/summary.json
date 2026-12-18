@@ -1,0 +1,73 @@
+{
+  "control": "results\\2026-12-18_113058_327094_5A_10x2d",
+  "inputs": {
+    "structure": {
+      "original": "data\\derived\\verification_mm3\\dummy_scale_M5_P7_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M5_P7_L2.xlsx",
+      "sha256": "8c6ccd30c3b43678a5a1febfebd5be678767a679942901375c8b250a2f19fc90"
+    },
+    "production": {
+      "original": "data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "71269ba342731742bd92387e740267c4ca31eed4ddc3cabff63c72f16a321826"
+    },
+    "logistics": {
+      "original": "data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "plans": 30,
+  "best": [
+    1623100000,
+    [
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    3,
+    [
+      1,
+      1,
+      2,
+      1,
+      1
+    ]
+  ],
+  "lower_cu": 189000000000,
+  "upper_cu": 201157500000,
+  "elapsed_s": 0.19569910000018353,
+  "peak_bytes": 114962432
+}

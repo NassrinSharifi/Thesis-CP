@@ -1,0 +1,55 @@
+{
+  "source": "results\\2026-12-17_223047_090461_dummy_scale_M2_P4_L2_makespan",
+  "started": "2026-12-18T00:06:26.555255+03:30",
+  "scope": "fixed daily projection only",
+  "ortools": "9.15.6755",
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "available_before_bytes": 1909702656,
+  "revision": "f6f09bf9f55bd027e0da33014b7d51fa5caa85fa",
+  "changes": "M .agents/rules/01-identity.md\n M .claude/rules/01-identity.md\n M README.md\n M docs/PROJECT_STATUS.md\n M formulation/main.tex\n M notebooks/11_reviewed_gap_search.ipynb\n M requirements.txt\n M src/day_planning/deadline.py\n?? docs/GAP_CLOSURE_PLAN.md\n?? docs/MAKESPAN_MODEL_AUDIT.md\n?? notebooks/12_experiment_1A1.ipynb\n?? notebooks/13_experiment_1A2.ipynb\n?? notebooks/14_experiment_1C1.ipynb\n?? results/2026-12-11_165320_873139_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_170039_476176_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_172038_425101_28_module_checkpoints/\n?? results/2026-12-11_172301_445824_28_module_checkpoints/\n?? results/2026-12-11_191653_342357_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_193606_922199_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_194027_355633_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_211952_949196_compact_makespan_certificate/\n?? results/2026-12-11_212245_789450_rerouted_makespan_tail/\n?? results/2026-12-11_212339_979485_rerouted_day36_control/\n?? results/2026-12-17_223047_090461_dummy_scale_M2_P4_L2_makespan/\n?? results/2026-12-17_230222_928003_dummy_scale_M2_P4_L2_cost/\n?? results/2026-12-18_000626_555255_1C1_projection_A/",
+  "inputs": {
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\dummy_scale_M2_P4_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M2_P4_L2.xlsx",
+      "sha256": "e207f9767c1f200ba992202e360903e97eed5b0901acdbc16235a8e2e2e71155"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "8c2318e1a8b7713564486a622830ea96acb4cea7cc3e537940af69b471fc0e79"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "table_hashes": {
+    "modules": "938826dce07b5ab665c686c5922892e95dca821dd407f3326d8c22d8a5f2445a",
+    "cuts": "3b7045e3891e88c7be1856537882625f051839d804e49668ffc00b0673b3f81c",
+    "work": "eea1c7eaef62cbf71a37f5fbddcc8066dc430dffecb2d92fca662090be161666",
+    "staff": "755e21ddd27ef12b31a2faedcd8fc0a837f40ea56e98257881ba0979fa65c805",
+    "crane_contracts": "a65387b330103bc54c7382c123433dfc573c921b2e54565c46aa3eaa6e6a63b2",
+    "placements": "0b1e9d570c84ec9463cfd0a4e1d422989466313e5a026782b0c1b0d08c14d1de",
+    "trips": "6dceab9a165bafd0859ec58ec3a2a7ce8e8fb7e3d74860ba820484acd01661f2",
+    "cargo": "b306bffd780f42a56be99f025b20bfb6e260ad8bbea4e4ddd6fe74b2c29a6510"
+  },
+  "build_s": 0.006821400000262656,
+  "parameters": "random_seed: 0\nmax_time_in_seconds: 30\nlog_search_progress: true\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false\nnum_workers: 1",
+  "fixed": 47,
+  "variables": 116,
+  "constraints": 219,
+  "status": "OPTIMAL",
+  "solve_s": 0.0043116000000000005,
+  "lower_bound_cu": 158000000000.0,
+  "available_after_bytes": 1924272128,
+  "peak_process_bytes": 120057856,
+  "elapsed_s": 0.07064610000088578,
+  "finish_min": 553,
+  "upper_bound_cu": 158000000000,
+  "currency_quantum": "1E-9",
+  "gap": 0.0,
+  "changed": 0,
+  "missing_nonzero": 0
+}

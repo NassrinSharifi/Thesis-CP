@@ -1,0 +1,76 @@
+{
+  "source": "results\\2026-12-10_181014_739132_M14_one_slice_cost",
+  "control": "results\\2026-12-18_003705_264150_2A2_cutting",
+  "inputs": {
+    "structure": {
+      "original": "C:\\Users\\NASSRI~1\\AppData\\Local\\Temp\\tmp2v92znwe\\M14_one_slice.xlsx",
+      "snapshot": "inputs/structure/M14_one_slice.xlsx",
+      "sha256": "e634997404fab81ecd234c33bbe242bdde35604f16a40d6e9a86d5e93f5d283f"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "started": "2026-12-18T10:39:33.176550+03:30",
+  "python": "3.11.15",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "ortools": "9.15.6755",
+  "status": "Analytical proof with independently replayed witness",
+  "solver": null,
+  "workers": null,
+  "seed": null,
+  "budget_s": 30,
+  "scope": "Day 1 cutting and Day 1 weld timing and crews, same staffing and cargo",
+  "total_cost_cu": 112841883643756,
+  "completion_min": 5203,
+  "first_site_delivery_min": 765,
+  "cutting_cost_cu": 18120000000000,
+  "cutting_lb_cu": 18120000000000,
+  "cutting_gap": 0,
+  "currency_quantum": "0.000001",
+  "latest_kit": 652,
+  "urgent_plates": {
+    "P-7": 2,
+    "P-11": 1,
+    "P-18": 1,
+    "P-19": 1,
+    "P-3": 1,
+    "P-12": 1,
+    "P-14": 1,
+    "P-17": 1,
+    "P-1": 1,
+    "P-9": 1,
+    "P-15": 1
+  },
+  "maximum_prefix": 20,
+  "deferred_min": 10,
+  "returns_lb": 4,
+  "minutes": 410,
+  "peak_factory_vu": 7436923077,
+  "capacity_vu": 10000000000,
+  "available_bytes": 2024882176,
+  "peak_process_bytes": 115093504,
+  "elapsed_s": 0.18613530000038736,
+  "table_hashes": {
+    "cargo": "fcc63453e88dee3da727e31630fcc88422f6a302b5aa3b5b1c4392bd5ecac318",
+    "costs": "33906a8fd834ed2be041da19e3f7722343bd9fae3a630d063d0863de7c885fc6",
+    "crane_contracts": "535b74fe01f0b4a9828db6caa0f2787e9f1887e51dcf602cbaccbc5718fc38b8",
+    "cuts": "d917e907f96f77f676220b3efa34d1175b1f4d730bc5fa4c40670d890a8847b7",
+    "inventory_events": "869b0ac6189bddb9a5c26cf451261af1b82dcbb19378f2bf50328601aa72c023",
+    "inventory_profile": "d0e5ec6a94bd20814116bdd5a7ddee159a89b8f972fc5a1f96aec4a6543643f5",
+    "midnight_stock": "f807025132fb198ece7171873885f56d24fcd93a9a87c49633c93759fdc9dc94",
+    "modules": "b268c5e554e7aeb3f0d494526b8110e6ef3cc0d2b7581e8249c964f696a72094",
+    "placements": "0be48ec4dbdb596d49ca3045df5be3e821ffe6b1eb9bab8df4756dfd0b58199a",
+    "resource_profile": "1503accfbfc3f0ffa7613949aaa43450bd08e6ddde36d052a6bc66d7b914f582",
+    "staff": "078bc87934aa50383f0184457b18f0bdb308423eb67d9e03f43115348d279199",
+    "trips": "d886109f18e9e233962a9674d03e50df15fec7446f5859c67aa7052be866641b",
+    "work": "0091e2432e49d6598d10b081a25528c739a5b9d2241f8c3d1e06acba1dc8e593"
+  }
+}

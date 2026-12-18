@@ -11,3 +11,6 @@ matplotlib>=3.7
 
 # Solver progress display
 tqdm>=4
+
+# Experiment process memory
+psutil

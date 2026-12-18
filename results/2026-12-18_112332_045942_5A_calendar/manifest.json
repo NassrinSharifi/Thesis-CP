@@ -1,0 +1,608 @@
+{
+  "thickness_mm": "3",
+  "rounding": "nearest mm3, half up",
+  "production_sha256": "8c2318e1a8b7713564486a622830ea96acb4cea7cc3e537940af69b471fc0e79",
+  "logistics_sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2",
+  "structures": [
+    {
+      "source": "data/raw/dummy_scale_M2_P4_L2.xlsx",
+      "original_sha256": "e207f9767c1f200ba992202e360903e97eed5b0901acdbc16235a8e2e2e71155",
+      "copy_sha256": "6859e666e3b80b5c891d158f7d07155b678fcdc858400f7fc4a52a2b9b72216a",
+      "installations": 4,
+      "edits": [
+        {
+          "sheet": "Steel Plates",
+          "cell": "B3",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B4",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B7",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B8",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        }
+      ]
+    },
+    {
+      "source": "data/raw/dummy_scale_M3_P4_L2.xlsx",
+      "original_sha256": "370909b7cd2d571042c6493c9b08ba146130d5e26dcb37907e3279fb7571f6a4",
+      "copy_sha256": "711f94f0ceefd4a518f5ac27cdfa1b7a6ebd14dfd8425259847ee1f723991cef",
+      "installations": 6,
+      "edits": [
+        {
+          "sheet": "Steel Plates",
+          "cell": "B3",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B4",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B7",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B8",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B11",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B12",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        }
+      ]
+    },
+    {
+      "source": "data/raw/dummy_scale_M4_P6_L2.xlsx",
+      "original_sha256": "148846d5af39236fca968b655429d1cb7eeff15051fe1cc29a8a1234a466a0bc",
+      "copy_sha256": "a329a04942a81012018ed1a949dfa77689a1d1da4c6af472db8417ee032f461b",
+      "installations": 8,
+      "edits": [
+        {
+          "sheet": "Modules (for a half)",
+          "cell": "H3",
+          "original": "336666666.6666666",
+          "original_mm3": "336666666.6666666",
+          "new_mm3": 336666667,
+          "delta_mm3": "0.3333334"
+        },
+        {
+          "sheet": "Modules (for a half)",
+          "cell": "H4",
+          "original": "493333333.3333333",
+          "original_mm3": "493333333.3333333",
+          "new_mm3": 493333333,
+          "delta_mm3": "-0.3333333"
+        }
+      ]
+    },
+    {
+      "source": "data/raw/dummy_scale_M5_P7_L2.xlsx",
+      "original_sha256": "561b6b76ea3822cbc650980d6daff3224b194d9cd7938203a001c5477b8a77c5",
+      "copy_sha256": "8c6ccd30c3b43678a5a1febfebd5be678767a679942901375c8b250a2f19fc90",
+      "installations": 10,
+      "edits": [
+        {
+          "sheet": "Steel Plates",
+          "cell": "B3",
+          "original": "766666.6666666666",
+          "original_mm3": "2299999.9999999998",
+          "new_mm3": 2300000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B4",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B5",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B7",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B8",
+          "original": "233333.3333333333",
+          "original_mm3": "699999.9999999999",
+          "new_mm3": 700000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B10",
+          "original": "766666.6666666666",
+          "original_mm3": "2299999.9999999998",
+          "new_mm3": 2300000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B12",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B13",
+          "original": "233333.3333333333",
+          "original_mm3": "699999.9999999999",
+          "new_mm3": 700000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B15",
+          "original": "766666.6666666666",
+          "original_mm3": "2299999.9999999998",
+          "new_mm3": 2300000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B17",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B18",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B20",
+          "original": "233333.3333333333",
+          "original_mm3": "699999.9999999999",
+          "new_mm3": 700000,
+          "delta_mm3": "1E-10"
+        }
+      ]
+    },
+    {
+      "source": "data/raw/dummy_scale_M6_P8_L2.xlsx",
+      "original_sha256": "9e7f3e50e3ffca490aaa01e7085cb0a899861e530c80838538fa121c3b9d9e51",
+      "copy_sha256": "c6de78d1e8f65559f990dbdbbc3e84d379402e3afd4069483cdc721dbc8e4807",
+      "installations": 12,
+      "edits": [
+        {
+          "sheet": "Steel Plates",
+          "cell": "B2",
+          "original": "557142.8571428572",
+          "original_mm3": "1671428.5714285716",
+          "new_mm3": 1671429,
+          "delta_mm3": "0.4285714284"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B3",
+          "original": "442857.1428571428",
+          "original_mm3": "1328571.4285714284",
+          "new_mm3": 1328571,
+          "delta_mm3": "-0.4285714284"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B4",
+          "original": "328571.4285714285",
+          "original_mm3": "985714.2857142855",
+          "new_mm3": 985714,
+          "delta_mm3": "-0.2857142855"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B6",
+          "original": "671428.5714285714",
+          "original_mm3": "2014285.7142857142",
+          "new_mm3": 2014286,
+          "delta_mm3": "0.2857142858"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B7",
+          "original": "557142.8571428572",
+          "original_mm3": "1671428.5714285716",
+          "new_mm3": 1671429,
+          "delta_mm3": "0.4285714284"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B8",
+          "original": "214285.7142857143",
+          "original_mm3": "642857.1428571429",
+          "new_mm3": 642857,
+          "delta_mm3": "-0.1428571429"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B11",
+          "original": "671428.5714285714",
+          "original_mm3": "2014285.7142857142",
+          "new_mm3": 2014286,
+          "delta_mm3": "0.2857142858"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B12",
+          "original": "442857.1428571428",
+          "original_mm3": "1328571.4285714284",
+          "new_mm3": 1328571,
+          "delta_mm3": "-0.4285714284"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B13",
+          "original": "328571.4285714285",
+          "original_mm3": "985714.2857142855",
+          "new_mm3": 985714,
+          "delta_mm3": "-0.2857142855"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B15",
+          "original": "785714.2857142857",
+          "original_mm3": "2357142.8571428571",
+          "new_mm3": 2357143,
+          "delta_mm3": "0.1428571429"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B16",
+          "original": "557142.8571428572",
+          "original_mm3": "1671428.5714285716",
+          "new_mm3": 1671429,
+          "delta_mm3": "0.4285714284"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B19",
+          "original": "785714.2857142857",
+          "original_mm3": "2357142.8571428571",
+          "new_mm3": 2357143,
+          "delta_mm3": "0.1428571429"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B20",
+          "original": "671428.5714285714",
+          "original_mm3": "2014285.7142857142",
+          "new_mm3": 2014286,
+          "delta_mm3": "0.2857142858"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B21",
+          "original": "214285.7142857143",
+          "original_mm3": "642857.1428571429",
+          "new_mm3": 642857,
+          "delta_mm3": "-0.1428571429"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B22",
+          "original": "785714.2857142857",
+          "original_mm3": "2357142.8571428571",
+          "new_mm3": 2357143,
+          "delta_mm3": "0.1428571429"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B23",
+          "original": "442857.1428571428",
+          "original_mm3": "1328571.4285714284",
+          "new_mm3": 1328571,
+          "delta_mm3": "-0.4285714284"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B24",
+          "original": "328571.4285714285",
+          "original_mm3": "985714.2857142855",
+          "new_mm3": 985714,
+          "delta_mm3": "-0.2857142855"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B25",
+          "original": "214285.7142857143",
+          "original_mm3": "642857.1428571429",
+          "new_mm3": 642857,
+          "delta_mm3": "-0.1428571429"
+        }
+      ]
+    },
+    {
+      "source": "data/raw/dummy_scale_M7_P10_L2.xlsx",
+      "original_sha256": "165ead95c7b99d17cb3cecb7841e65e02e9f9ed260e4bbad840ca5894088e121",
+      "copy_sha256": "43263fd692a9eeceeaf1ccb6f7882c441f61c31128876ce19481c1fa91c2ed67",
+      "installations": 14,
+      "edits": [
+        {
+          "sheet": "Steel Plates",
+          "cell": "B2",
+          "original": "544444.4444444445",
+          "original_mm3": "1633333.3333333335",
+          "new_mm3": 1633333,
+          "delta_mm3": "-0.3333333335"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B3",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B4",
+          "original": "188888.8888888889",
+          "original_mm3": "566666.6666666667",
+          "new_mm3": 566667,
+          "delta_mm3": "0.3333333333"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B6",
+          "original": "811111.1111111111",
+          "original_mm3": "2433333.3333333333",
+          "new_mm3": 2433333,
+          "delta_mm3": "-0.3333333333"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B7",
+          "original": "722222.2222222222",
+          "original_mm3": "2166666.6666666666",
+          "new_mm3": 2166667,
+          "delta_mm3": "0.3333333334"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B8",
+          "original": "544444.4444444445",
+          "original_mm3": "1633333.3333333335",
+          "new_mm3": 1633333,
+          "delta_mm3": "-0.3333333335"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B9",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B10",
+          "original": "811111.1111111111",
+          "original_mm3": "2433333.3333333333",
+          "new_mm3": 2433333,
+          "delta_mm3": "-0.3333333333"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B11",
+          "original": "722222.2222222222",
+          "original_mm3": "2166666.6666666666",
+          "new_mm3": 2166667,
+          "delta_mm3": "0.3333333334"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B12",
+          "original": "455555.5555555556",
+          "original_mm3": "1366666.6666666668",
+          "new_mm3": 1366667,
+          "delta_mm3": "0.3333333332"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B13",
+          "original": "277777.7777777778",
+          "original_mm3": "833333.3333333334",
+          "new_mm3": 833333,
+          "delta_mm3": "-0.3333333334"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B15",
+          "original": "811111.1111111111",
+          "original_mm3": "2433333.3333333333",
+          "new_mm3": 2433333,
+          "delta_mm3": "-0.3333333333"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B16",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B17",
+          "original": "366666.6666666666",
+          "original_mm3": "1099999.9999999998",
+          "new_mm3": 1100000,
+          "delta_mm3": "2E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B19",
+          "original": "722222.2222222222",
+          "original_mm3": "2166666.6666666666",
+          "new_mm3": 2166667,
+          "delta_mm3": "0.3333333334"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B20",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B22",
+          "original": "544444.4444444445",
+          "original_mm3": "1633333.3333333335",
+          "new_mm3": 1633333,
+          "delta_mm3": "-0.3333333335"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B23",
+          "original": "455555.5555555556",
+          "original_mm3": "1366666.6666666668",
+          "new_mm3": 1366667,
+          "delta_mm3": "0.3333333332"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B24",
+          "original": "277777.7777777778",
+          "original_mm3": "833333.3333333334",
+          "new_mm3": 833333,
+          "delta_mm3": "-0.3333333334"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B25",
+          "original": "188888.8888888889",
+          "original_mm3": "566666.6666666667",
+          "new_mm3": 566667,
+          "delta_mm3": "0.3333333333"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B27",
+          "original": "633333.3333333333",
+          "original_mm3": "1899999.9999999999",
+          "new_mm3": 1900000,
+          "delta_mm3": "1E-10"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B28",
+          "original": "455555.5555555556",
+          "original_mm3": "1366666.6666666668",
+          "new_mm3": 1366667,
+          "delta_mm3": "0.3333333332"
+        },
+        {
+          "sheet": "Steel Plates",
+          "cell": "B29",
+          "original": "277777.7777777778",
+          "original_mm3": "833333.3333333334",
+          "new_mm3": 833333,
+          "delta_mm3": "-0.3333333334"
+        },
+        {
+          "sheet": "Modules (for a half)",
+          "cell": "H3",
+          "original": "258333333.3333333",
+          "original_mm3": "258333333.3333333",
+          "new_mm3": 258333333,
+          "delta_mm3": "-0.3333333"
+        },
+        {
+          "sheet": "Modules (for a half)",
+          "cell": "H4",
+          "original": "336666666.6666666",
+          "original_mm3": "336666666.6666666",
+          "new_mm3": 336666667,
+          "delta_mm3": "0.3333334"
+        },
+        {
+          "sheet": "Modules (for a half)",
+          "cell": "H6",
+          "original": "493333333.3333333",
+          "original_mm3": "493333333.3333333",
+          "new_mm3": 493333333,
+          "delta_mm3": "-0.3333333"
+        },
+        {
+          "sheet": "Modules (for a half)",
+          "cell": "H7",
+          "original": "571666666.6666666",
+          "original_mm3": "571666666.6666666",
+          "new_mm3": 571666667,
+          "delta_mm3": "0.3333334"
+        }
+      ]
+    }
+  ]
+}

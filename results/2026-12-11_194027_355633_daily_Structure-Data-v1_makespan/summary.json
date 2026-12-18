@@ -1,0 +1,78 @@
+{
+  "status": "RUNNING",
+  "started_at": "2026-12-11T19:40:27.355633+03:30",
+  "objective": "makespan",
+  "settings": {
+    "structure": "data\\raw\\Structure-Data-v1.xlsx",
+    "production": "data\\parameters\\review\\production_assembly.xlsx",
+    "logistics": "data\\parameters\\review\\transport_storage.xlsx",
+    "objective": "makespan",
+    "policy": "sequential",
+    "seed_run": "results\\2026-12-11_191653_342357_daily_Structure-Data-v1_makespan\\plans\\minute_seed_repair",
+    "notebook": "notebooks\\11_reviewed_gap_search.ipynb",
+    "results": "results",
+    "currency": "Toman",
+    "finish_limit": 51411,
+    "horizon_days": null,
+    "gap_target": 0.01,
+    "planning_seconds": 0,
+    "reconstruction_seconds": 0,
+    "repair_seconds": 0,
+    "certificate_seconds": 0,
+    "exact_seconds": null,
+    "repair_slack_days": 1,
+    "daily_probing_level": 0,
+    "daily_presolve_iterations": 1,
+    "terminal_weld_bound": true,
+    "repair_daily_candidate": true,
+    "workers": 4,
+    "random_seed": 0
+  },
+  "environment": {
+    "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+    "ortools": "9.15.6755",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "logical_cpus": 8,
+    "starting_process_peak_rss_bytes": 161419264
+  },
+  "phases": [],
+  "inputs": {
+    "structure": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\raw\\Structure-Data-v1.xlsx",
+      "snapshot": "inputs\\structure\\Structure-Data-v1.xlsx",
+      "sha256": "c82a10d6c9ce014686175d9750b954f2940ab260acc39eaf6c6b543b5b5dbaa9"
+    },
+    "production": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\review\\production_assembly.xlsx",
+      "snapshot": "inputs\\production\\production_assembly.xlsx",
+      "sha256": "5e47ad8df504d4af74039d620a6c8dc256b1ccc5690eff137c18e56b1bab967e"
+    },
+    "logistics": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\review\\transport_storage.xlsx",
+      "snapshot": "inputs\\logistics\\transport_storage.xlsx",
+      "sha256": "0692326ac24548d566d6cad6122bc49ea29d6138215b5805db070ba1395def47"
+    },
+    "notebook": {
+      "source": "d:\\My_Python_Projects\\Thesis-CP\\notebooks\\11_reviewed_gap_search.ipynb",
+      "snapshot": "inputs\\notebook\\11_reviewed_gap_search.ipynb",
+      "sha256": "14e923bbdaf90f6c721356d367029832f900ad9f2487aee94c17100e2a8f38fa"
+    }
+  },
+  "modules": 432,
+  "currency_quantum": "0.000001",
+  "first_verified_seconds": 0.40095710000059626,
+  "first_new_verified_seconds": null,
+  "first_improvement_seconds": null,
+  "gap_certified_seconds": null,
+  "best_verified_schedule": "plans\\seed",
+  "global_lower_bound": 23703,
+  "verified_upper_bound": 51411,
+  "global_relative_gap": 0.5389508081927992,
+  "global_infeasibility_proved": false,
+  "total_cost_cu": 3200650178010324,
+  "completion_min": 51411,
+  "first_site_delivery_min": 805,
+  "active_phase": "minute_unrestricted",
+  "active_stage": "searching"
+}

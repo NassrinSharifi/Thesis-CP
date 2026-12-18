@@ -1,0 +1,579 @@
+[
+  {
+    "key": [
+      "cargo",
+      "FS",
+      0,
+      0,
+      "M0"
+    ],
+    "manual": 2,
+    "projected": 2,
+    "represented": true,
+    "accepted": 2
+  },
+  {
+    "key": [
+      "cargo",
+      "FS",
+      0,
+      0,
+      "M1"
+    ],
+    "manual": 2,
+    "projected": 2,
+    "represented": true,
+    "accepted": 2
+  },
+  {
+    "key": [
+      "cargo",
+      "FW",
+      0,
+      0,
+      "M0"
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  },
+  {
+    "key": [
+      "cargo",
+      "FW",
+      0,
+      0,
+      "M1"
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  },
+  {
+    "key": [
+      "cargo",
+      "WS",
+      0,
+      0,
+      "M0"
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  },
+  {
+    "key": [
+      "cargo",
+      "WS",
+      0,
+      0,
+      "M1"
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  },
+  {
+    "key": [
+      "contract",
+      "C1"
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "core",
+      "assembly"
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "core",
+      "weld"
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "cut",
+      "P-0",
+      0
+    ],
+    "manual": 4,
+    "projected": 4,
+    "represented": true,
+    "accepted": 4
+  },
+  {
+    "key": [
+      "cut",
+      "P-1",
+      0
+    ],
+    "manual": 4,
+    "projected": 4,
+    "represented": true,
+    "accepted": 4
+  },
+  {
+    "key": [
+      "cut",
+      "P-2",
+      0
+    ],
+    "manual": 4,
+    "projected": 4,
+    "represented": true,
+    "accepted": 4
+  },
+  {
+    "key": [
+      "cut",
+      "P-3",
+      0
+    ],
+    "manual": 4,
+    "projected": 4,
+    "represented": true,
+    "accepted": 4
+  },
+  {
+    "key": [
+      "effort",
+      "assembly",
+      1,
+      0,
+      "M0",
+      0
+    ],
+    "manual": 12,
+    "projected": 12,
+    "represented": true,
+    "accepted": 12
+  },
+  {
+    "key": [
+      "effort",
+      "assembly",
+      1,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 12,
+    "projected": 12,
+    "represented": true,
+    "accepted": 12
+  },
+  {
+    "key": [
+      "effort",
+      "assembly",
+      2,
+      0,
+      "M0",
+      0
+    ],
+    "manual": 12,
+    "projected": 12,
+    "represented": true,
+    "accepted": 12
+  },
+  {
+    "key": [
+      "effort",
+      "assembly",
+      2,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 12,
+    "projected": 12,
+    "represented": true,
+    "accepted": 12
+  },
+  {
+    "key": [
+      "effort",
+      "weld",
+      "M0",
+      0
+    ],
+    "manual": 24,
+    "projected": 24,
+    "represented": true,
+    "accepted": 24
+  },
+  {
+    "key": [
+      "effort",
+      "weld",
+      "M1",
+      0
+    ],
+    "manual": 24,
+    "projected": 24,
+    "represented": true,
+    "accepted": 24
+  },
+  {
+    "key": [
+      "end",
+      "assembly",
+      1,
+      0,
+      "M0",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "end",
+      "assembly",
+      1,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "end",
+      "assembly",
+      2,
+      0,
+      "M0",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "end",
+      "assembly",
+      2,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "end",
+      "weld",
+      "M0",
+      0
+    ],
+    "manual": 2,
+    "projected": 2,
+    "represented": true,
+    "accepted": 2
+  },
+  {
+    "key": [
+      "end",
+      "weld",
+      "M1",
+      0
+    ],
+    "manual": 2,
+    "projected": 2,
+    "represented": true,
+    "accepted": 2
+  },
+  {
+    "key": [
+      "finish"
+    ],
+    "manual": 596,
+    "projected": 596,
+    "represented": true,
+    "accepted": 596
+  },
+  {
+    "key": [
+      "level_end",
+      1,
+      0
+    ],
+    "manual": 80,
+    "projected": 80,
+    "represented": true,
+    "accepted": 80
+  },
+  {
+    "key": [
+      "level_end",
+      1,
+      1
+    ],
+    "manual": 92,
+    "projected": 92,
+    "represented": true,
+    "accepted": 92
+  },
+  {
+    "key": [
+      "level_end",
+      2,
+      0
+    ],
+    "manual": 104,
+    "projected": 104,
+    "represented": true,
+    "accepted": 104
+  },
+  {
+    "key": [
+      "level_end",
+      2,
+      1
+    ],
+    "manual": 116,
+    "projected": 116,
+    "represented": true,
+    "accepted": 116
+  },
+  {
+    "key": [
+      "level_start",
+      1,
+      0
+    ],
+    "manual": 68,
+    "projected": 68,
+    "represented": true,
+    "accepted": 68
+  },
+  {
+    "key": [
+      "level_start",
+      1,
+      1
+    ],
+    "manual": 80,
+    "projected": 80,
+    "represented": true,
+    "accepted": 80
+  },
+  {
+    "key": [
+      "level_start",
+      2,
+      0
+    ],
+    "manual": 92,
+    "projected": 92,
+    "represented": true,
+    "accepted": 92
+  },
+  {
+    "key": [
+      "level_start",
+      2,
+      1
+    ],
+    "manual": 104,
+    "projected": 104,
+    "represented": true,
+    "accepted": 104
+  },
+  {
+    "key": [
+      "placement",
+      "C1",
+      "assembly",
+      1,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "placement",
+      "C1",
+      "assembly",
+      2,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "start",
+      "assembly",
+      1,
+      0,
+      "M0",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "start",
+      "assembly",
+      1,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "start",
+      "assembly",
+      2,
+      0,
+      "M0",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "start",
+      "assembly",
+      2,
+      1,
+      "M1",
+      0
+    ],
+    "manual": 1,
+    "projected": 1,
+    "represented": true,
+    "accepted": 1
+  },
+  {
+    "key": [
+      "start",
+      "weld",
+      "M0",
+      0
+    ],
+    "manual": 2,
+    "projected": 2,
+    "represented": true,
+    "accepted": 2
+  },
+  {
+    "key": [
+      "start",
+      "weld",
+      "M1",
+      0
+    ],
+    "manual": 2,
+    "projected": 2,
+    "represented": true,
+    "accepted": 2
+  },
+  {
+    "key": [
+      "temp",
+      "assembly",
+      0
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  },
+  {
+    "key": [
+      "temp",
+      "weld",
+      0
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  },
+  {
+    "key": [
+      "trips",
+      "FS",
+      0,
+      0
+    ],
+    "manual": 2,
+    "projected": 2,
+    "represented": true,
+    "accepted": 2
+  },
+  {
+    "key": [
+      "trips",
+      "FW",
+      0,
+      0
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  },
+  {
+    "key": [
+      "trips",
+      "WS",
+      0,
+      0
+    ],
+    "manual": 0,
+    "projected": 0,
+    "represented": true,
+    "accepted": 0
+  }
+]

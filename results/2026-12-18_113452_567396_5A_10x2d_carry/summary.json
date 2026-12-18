@@ -1,0 +1,87 @@
+{
+  "inputs": {
+    "structure": {
+      "original": "data\\derived\\verification_mm3\\dummy_scale_M5_P7_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M5_P7_L2.xlsx",
+      "sha256": "8c6ccd30c3b43678a5a1febfebd5be678767a679942901375c8b250a2f19fc90"
+    },
+    "production": {
+      "original": "data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "9d26c04935462d1099ba8ac3710822dac38ea5f93bad636f865a3d9e43a5d6be"
+    },
+    "logistics": {
+      "original": "data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "policy": "sequential",
+  "ortools": "9.15.6755",
+  "python": "3.11.15",
+  "started": "2026-12-18T11:34:52.567396+03:30",
+  "workers": 1,
+  "seed": 0,
+  "horizon": 2,
+  "installations": 10,
+  "verified_candidates": 32,
+  "passed": true,
+  "errors": [],
+  "completion_min": 2035,
+  "total_cost_cu": 190100600000,
+  "first_site_delivery_min": 560,
+  "site_start_day": 0,
+  "recipe": [
+    [
+      [
+        "M2",
+        "M2"
+      ],
+      [
+        "M1",
+        "M3"
+      ],
+      [
+        "M0",
+        "M4"
+      ],
+      [
+        "M1",
+        "M3"
+      ],
+      [
+        "M0",
+        "M4"
+      ]
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "earliest_witness": 2035,
+  "projection": {
+    "status": "OPTIMAL",
+    "bound": 190100600000.0,
+    "elapsed_s": 0.0083434,
+    "variables": 402,
+    "constraints": 716,
+    "cost": 190100600000,
+    "finish": 2035
+  },
+  "daily": {
+    "status": "OPTIMAL",
+    "bound": 188000000000.0,
+    "elapsed_s": 0.35900180000000004,
+    "variables": 402,
+    "constraints": 552,
+    "cost": 188000000000,
+    "finish": 2100
+  },
+  "cost_lb_cu": 188000000000,
+  "elapsed_s": 2.2572540000001027,
+  "peak_bytes": 130109440
+}

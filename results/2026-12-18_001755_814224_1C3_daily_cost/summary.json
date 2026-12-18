@@ -1,0 +1,48 @@
+{
+  "source": "results\\2026-12-17_230222_928003_dummy_scale_M2_P4_L2_cost",
+  "started": "2026-12-18T00:17:55.814224+03:30",
+  "scope": "unrestricted daily model",
+  "ortools": "9.15.6755",
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "available_before_bytes": 1951219712,
+  "revision": "f6f09bf9f55bd027e0da33014b7d51fa5caa85fa",
+  "changes": "M .agents/rules/01-identity.md\n M .claude/rules/01-identity.md\n M README.md\n M docs/PROJECT_STATUS.md\n M formulation/main.tex\n M notebooks/11_reviewed_gap_search.ipynb\n M requirements.txt\n M src/day_planning/deadline.py\n?? docs/GAP_CLOSURE_PLAN.md\n?? docs/MAKESPAN_MODEL_AUDIT.md\n?? notebooks/12_experiment_1A1.ipynb\n?? notebooks/13_experiment_1A2.ipynb\n?? notebooks/14_experiment_1C1.ipynb\n?? notebooks/15_experiment_1C2.ipynb\n?? notebooks/16_experiment_1C3.ipynb\n?? results/2026-12-11_165320_873139_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_170039_476176_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_172038_425101_28_module_checkpoints/\n?? results/2026-12-11_172301_445824_28_module_checkpoints/\n?? results/2026-12-11_191653_342357_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_193606_922199_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_194027_355633_daily_Structure-Data-v1_makespan/\n?? results/2026-12-11_211952_949196_compact_makespan_certificate/\n?? results/2026-12-11_212245_789450_rerouted_makespan_tail/\n?? results/2026-12-11_212339_979485_rerouted_day36_control/\n?? results/2026-12-17_223047_090461_dummy_scale_M2_P4_L2_makespan/\n?? results/2026-12-17_230222_928003_dummy_scale_M2_P4_L2_cost/\n?? results/2026-12-18_000626_555255_1C1_projection_A/\n?? results/2026-12-18_001723_653487_1C2_projection_B/\n?? results/2026-12-18_001755_531826_1C3_daily_makespan/\n?? results/2026-12-18_001755_814224_1C3_daily_cost/",
+  "inputs": {
+    "structure": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\raw\\dummy_scale_M2_P4_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M2_P4_L2.xlsx",
+      "sha256": "e207f9767c1f200ba992202e360903e97eed5b0901acdbc16235a8e2e2e71155"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "8c2318e1a8b7713564486a622830ea96acb4cea7cc3e537940af69b471fc0e79"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "build_s": 0.004999099999622558,
+  "objective": "cost",
+  "floors": {
+    "makespan": 542,
+    "cost": 88000000000
+  },
+  "exact_minute_model": 88000000000,
+  "currency_quantum": "1E-9",
+  "parameters": "random_seed: 0\nmax_time_in_seconds: 30\nlog_search_progress: true\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false\nnum_workers: 1",
+  "fixed": 0,
+  "variables": 116,
+  "constraints": 172,
+  "status": "OPTIMAL",
+  "solve_s": 0.0061741,
+  "daily_bound_raw": 88000000000.0,
+  "available_after_bytes": 1961746432,
+  "peak_process_bytes": 121520128,
+  "elapsed_s": 0.045404899999994086,
+  "daily_value_raw": 88000000000,
+  "daily_solver_gap": 0.0
+}

@@ -1,0 +1,28 @@
+{
+  "revision": "f6f09bf9f55bd027e0da33014b7d51fa5caa85fa",
+  "changes": [
+    " M .agents/rules/01-identity.md",
+    " M .claude/rules/01-identity.md",
+    " M formulation/main.tex",
+    " M notebooks/11_reviewed_gap_search.ipynb",
+    " M requirements.txt",
+    " M src/day_planning/deadline.py",
+    "?? docs/GAP_CLOSURE_PLAN.md",
+    "?? docs/MAKESPAN_MODEL_AUDIT.md",
+    "?? notebooks/12_experiment_1A1.ipynb",
+    "?? results/2026-12-11_165320_873139_daily_Structure-Data-v1_makespan/",
+    "?? results/2026-12-11_170039_476176_daily_Structure-Data-v1_makespan/",
+    "?? results/2026-12-11_172038_425101_28_module_checkpoints/",
+    "?? results/2026-12-11_172301_445824_28_module_checkpoints/",
+    "?? results/2026-12-11_191653_342357_daily_Structure-Data-v1_makespan/",
+    "?? results/2026-12-11_193606_922199_daily_Structure-Data-v1_makespan/",
+    "?? results/2026-12-11_194027_355633_daily_Structure-Data-v1_makespan/",
+    "?? results/2026-12-11_211952_949196_compact_makespan_certificate/",
+    "?? results/2026-12-11_212245_789450_rerouted_makespan_tail/",
+    "?? results/2026-12-11_212339_979485_rerouted_day36_control/"
+  ],
+  "available_before_bytes": 1385963520,
+  "elapsed_s": 8.81575040000007,
+  "peak_process_working_set_bytes": 179204096,
+  "available_after_bytes": 1313513472
+}

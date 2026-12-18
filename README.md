@@ -3,6 +3,39 @@
 Standalone CP-SAT project for prefabricated steel gridshell production,
 transportation, storage, and construction scheduling.
 
+The [multi-day verification](docs/MULTIDAY_VERIFICATION.md) covers
+notebooks 26–36 and the remaining cost proofs.
+The [campaign record](docs/CAMPAIGN_2C_5A.md) covers notebooks 20–25,
+[integer-volume benchmarks](data/derived/verification_mm3/README.md)
+and the current [validation roadmap](docs/GAP_CLOSURE_PLAN.md).
+
+[Experiment 2B](notebooks/19_experiment_2B.ipynb) retimes Day 1 welding.
+The [verified one-line schedule](results/2026-12-18_103933_176550_2B_welding/interpretation.md)
+attains the restricted cutting cost floor with the same trucks and staffing.
+
+[Experiment 2A](notebooks/18_experiment_2A.ipynb) isolates Day 1 cutting
+on the 14-installation schedule. Set `experiment_stage` in a preceding
+cell to 0, 1 or 2 for the control, feasibility or cost run respectively.
+See the [restricted cost proof](results/2026-12-18_003705_264150_2A2_cutting/interpretation.md).
+
+[Experiment 1C.1](results/2026-12-18_000626_555255_1C1_projection_A/interpretation.md)
+checks the fastest four-installation schedule against the daily relaxation.
+[The projection notebook](notebooks/14_experiment_1C1.ipynb) reuses its
+saved tables and fixes all 47 daily decisions.
+Follow with [Schedule B](notebooks/15_experiment_1C2.ipynb),
+[unrestricted daily bounds](notebooks/16_experiment_1C3.ipynb) and
+[overnight inventory](notebooks/17_experiment_1C4.ipynb).
+See [project status](docs/PROJECT_STATUS.md) for the saved interpretations.
+
+[Experiment 1A.1](results/2026-12-17_223047_090461_dummy_scale_M2_P4_L2_makespan/interpretation.md)
+proved the four-installation verification case finishes no earlier than
+09:13 and replayed a schedule attaining it. Run
+[the single-objective notebook](notebooks/12_experiment_1A1.ipynb)
+from a fresh Windows MS_Thesis kernel to reproduce the experiment.
+[Experiment 1A.2](results/2026-12-17_230222_928003_dummy_scale_M2_P4_L2_cost/interpretation.md)
+proved a minimum cost of 88 synthetic units on the same inputs using
+[the cost notebook](notebooks/13_experiment_1A2.ipynb).
+
 The [December 10 research plan](docs/CP_MODEL_PLAN.md) guides scalability
 and cost–time experiments. The [deadline results](docs/PROJECT_STATUS.md)
 include a replay-verified one-day schedule for the 28-installation diagnostic

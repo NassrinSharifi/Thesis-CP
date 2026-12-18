@@ -1,0 +1,7 @@
+trip,route,start_min,load_end_min,unload_start_min,arrival_min,return_end_min
+FS-1,FS,538,541,548,551,561
+FS-2,FS,562,565,572,575,585
+FS-3,FS,586,589,596,599,609
+FS-4,FS,1944,1947,1954,1957,1967
+FS-5,FS,1968,1971,1978,1981,1991
+FS-6,FS,1992,1995,2002,2005,2015

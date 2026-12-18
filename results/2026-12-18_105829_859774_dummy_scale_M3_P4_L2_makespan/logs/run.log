@@ -1,0 +1,56 @@
+Loading workbook snapshots
+Loaded 6 module instances
+Building CP-SAT model
+optimization model '': (model_fingerprint: 0xa660805c118130da)
+#Variables: 1'158 (#ints: 1 in objective) (882 primary variables)
+  - 212 Booleans in [0,1]
+  - 6 in [0][494,587]
+  - 2 in [0][513,636]
+  - 1 in [0][527,642]
+  - 2 in [0][535,654]
+  - 1 in [0][551,660]
+  - 14 in [0,2]
+  - 28 in [0,3]
+  - 36 in [0,6]
+  - 36 in [0,12]
+  - 12 in [0,13]
+  - 48 in [0,23]
+  - 72 in [0,60]
+  - 60 in [0,1439]
+  - 190 in [0,1440]
+  - 2 in [0,1443]
+  - 18 in [0,1450]
+  - 96 in [0,10086]
+  - 114 in [0,650000000]
+  - 18 in [0,900000000]
+  - 3 in [0,2000000000]
+  - 6 in [1,2]
+  - 1 in [1,1440]
+  - 24 in [2,4]
+  - 12 in [471,588][1440]
+  - 12 in [480,587][1440]
+  - 12 in [480,597][1440]
+  - 6 in [493,586][1440]
+  - 2 in [512,635][1440]
+  - 1 in [526,641][1440]
+  - 2 in [534,653][1440]
+  - 1 in [550,659][1440]
+  - 108 constants in {0} 
+#kBoolAnd: 35 (#enforced: 35) (#literals: 70)
+#kCumulative: 8 (#intervals: 72, #optional: 36, #variable_sizes: 54, #variable_demands: 12)
+#kElement: 48
+#kExactlyOne: 8 (#literals: 8)
+#kIntDiv: 60
+#kIntProd: 24
+#kInterval: 74 (#enforced: 38)
+#kInverse: 1
+#kLinMax: 166 (#expressions: 315)
+#kLinear1: 362 (#enforced: 345 #multi: 46)
+#kLinear2: 764 (#enforced: 587 #multi: 30) (#complex_domain: 23)
+#kLinear3: 173 (#enforced: 87 #multi: 15)
+#kLinearN: 52 (#enforced: 46) (#terms: 377)
+#kNoOverlap: 1 (#intervals: 2, #optional: 2)
+Solving objective makespan
+Solver status: FEASIBLE
+Independently replaying schedule
+Run finished

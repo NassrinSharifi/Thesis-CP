@@ -317,6 +317,26 @@ the reopened 36-module tail passed full replay at minute 51,411. A
 restricted tail check supplies a project upper bound only when it
 finds a timetable that passes full replay.
 
+The full-routing tail variant keeps a verified prefix at a boundary
+with empty buffers and no occupied trucks. It preserves the prefix's
+line settings and payroll commitments, and retains the suffix cut order
+and kit matches. Within the suffix it applies the existing C7--C8 trip
+assignment with free routes, cargo, departure times and trip counts.
+Welding and assembly can move across all remaining days. Independent
+replay prices and checks the combined timetable against the whole
+project. Its fixed prefix, cut order and kit matches restrict the
+search, so only an independently replayed timetable can improve a
+project bound from this variant.
+
+The assembly relaxation gives a separate global deadline certificate.
+It retains site work, shift, staffing, crane and level precedence
+constraints and uses optimistic fabrication and delivery releases.
+Every executable timetable by a given deadline projects into this
+relaxation. Infeasibility at minute 23,703 therefore raises the global
+lower bound to minute 23,704. The compact deadline model used 7,354
+variables and 12,300 constraints. A second check through day 17
+used 9,924 variables and returned `UNKNOWN` under 120 solver seconds.
+
 \paragraph{Experimental within-day checkpoints.}
 Intermediate checkpoints subdivide each day into ordered buckets $b$.
 The pilot uses 12:00 and 15:00 local time. A trip start or receipt at a

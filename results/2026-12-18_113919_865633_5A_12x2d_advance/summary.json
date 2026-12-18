@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "structure": {
+      "original": "data\\derived\\verification_mm3\\dummy_scale_M6_P8_L2.xlsx",
+      "snapshot": "inputs/structure/dummy_scale_M6_P8_L2.xlsx",
+      "sha256": "c6de78d1e8f65559f990dbdbbc3e84d379402e3afd4069483cdc721dbc8e4807"
+    },
+    "production": {
+      "original": "data\\parameters\\verification\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ab1b1c83141870a37cedfb745e9756f33507fdd1c16435e7a4b5ed883fdee687"
+    },
+    "logistics": {
+      "original": "data\\parameters\\verification\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "66f45aed1b30f8e02014a81402291e52281ce9aa8da0fdda08bd3ce05c5519e2"
+    }
+  },
+  "policy": "sequential",
+  "ortools": "9.15.6755",
+  "python": "3.11.15",
+  "started": "2026-12-18T11:39:19.865633+03:30",
+  "workers": 1,
+  "seed": 0,
+  "horizon": 2,
+  "installations": 12,
+  "verified_candidates": 0
+}

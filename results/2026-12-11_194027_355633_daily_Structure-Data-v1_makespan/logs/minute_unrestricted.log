@@ -1,0 +1,227 @@
+
+Starting CP-SAT solver v9.15.6755
+Parameters: random_seed: 0 log_search_progress: true log_to_stdout: false num_workers: 4
+
+Initial optimization model '': (model_fingerprint: 0x20b225835ff0b1d3)
+#Variables: 381'496 (#ints: 1 in objective) (279'909 primary variables)
+  - 73'874 Booleans in [0,1]
+  - 418 different domains in [0,1600000000000] with a largest complexity of 41.
+#kBoolAnd: 2'909 (#enforced: 2'909) (#literals: 5'818)
+#kCumulative: 78 (#intervals: 25'776, #optional: 23'184, #variable_sizes: 24'480, #variable_demands: 21456)
+#kElement: 680
+#kExactlyOne: 752 (#literals: 9'572)
+#kIntDiv: 4'640
+#kIntProd: 42'912
+#kInterval: 26'096 (#enforced: 23'504)
+#kLinMax: 53'081 (#expressions: 146'846)
+#kLinear1: 66'002 (#enforced: 65'997 #multi: 3'454)
+#kLinear2: 309'338 (#enforced: 214'461 #multi: 2'586) (#complex_domain: 1'727)
+#kLinear3: 16'061 (#enforced: 9'933 #multi: 1'293)
+#kLinearN: 4'826 (#enforced: 3'454) (#terms: 99'588)
+#kNoOverlap: 1 (#intervals: 320, #optional: 320)
+
+Starting presolve at 1.24s
+The solution hint is incomplete: 140227 out of 381496 non fixed variables hinted.
+  2.20e-01s  0.00e+00d  [DetectDominanceRelations] 
+  1.21e+01s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=1 
+  2.16e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::ExtractEncodingFromLinear] #potential_supersets=432 
+  8.40e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateColumns] 
+  2.16e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraints] #duplicates=641 
+[SAT presolve] num removable Booleans: 0 / 137'661
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:124'738 literals:312'614 vars:96'099 one_side_vars:19148 simple_definition:70'599 singleton_clauses:0
+[SAT presolve] [0.012235s] clauses:124'738 literals:312'614 vars:96'099 one_side_vars:19148 simple_definition:70'599 singleton_clauses:0
+[SAT presolve] [0.0311727s] clauses:124'738 literals:312'614 vars:96'099 one_side_vars:19148 simple_definition:70'599 singleton_clauses:0
+  2.09e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraintsWithDifferentEnforcements] 
+  1.02e+01s  1.01e+00d *[operations_research::sat::CpModelPresolver::Probe] #probed=24'818 #new_bounds=462 #equiv=21'471 #new_binary_clauses=625'868 
+  1.97e-01s  2.83e-01d  [MaxClique] 
+  2.94e-01s  0.00e+00d  [DetectDominanceRelations] 
+  6.03e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=4 #num_dual_strengthening=2 
+  6.55e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::ProcessAtMostOneAndLinear] #num_changes=22'749 
+  2.16e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraints] #duplicates=5 
+  2.15e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraintsWithDifferentEnforcements] 
+  6.53e-02s  8.68e-04d  [operations_research::sat::CpModelPresolver::DetectDominatedLinearConstraints] #relevant_constraints=56'455 #num_inclusions=5'613 
+  5.89e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDifferentVariables] 
+  9.84e-02s  8.38e-04d  [operations_research::sat::CpModelPresolver::ProcessSetPPC] #relevant_constraints=82'274 
+  1.09e-01s  1.12e-03d  [operations_research::sat::CpModelPresolver::TransformClausesToExactlyOne] #num_amos=32'352 #num_clauses=63'134 #num_checked=63'134 
+  5.93e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectEncodedComplexDomains] 
+  3.33e-02s  4.00e-05d  [operations_research::sat::CpModelPresolver::FindAlmostIdenticalLinearConstraints] #num_tested_pairs=2'668 
+  7.82e-01s  4.16e-01d  [operations_research::sat::CpModelPresolver::FindBigAtMostOneAndLinearOverlap] 
+  1.04e+00s  1.00e+00d *[operations_research::sat::CpModelPresolver::FindBigVerticalLinearOverlap] 
+  9.26e-01s  3.63e-01d  [operations_research::sat::CpModelPresolver::FindBigHorizontalLinearOverlap] #linears=1'372 
+  7.17e-02s  9.47e-04d  [operations_research::sat::CpModelPresolver::MergeClauses] 
+  2.64e-01s  0.00e+00d  [DetectDominanceRelations] 
+  6.05e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=2 #num_dual_strengthening=1 
+  2.63e-01s  0.00e+00d  [DetectDominanceRelations] 
+  5.59e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  8.18e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateColumns] 
+  2.24e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraints] 
+[SAT presolve] num removable Booleans: 0 / 116'155
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:95'486 literals:254'106 vars:69'262 one_side_vars:28393 simple_definition:34'523 singleton_clauses:0
+[SAT presolve] [0.0084495s] clauses:95'486 literals:254'106 vars:69'262 one_side_vars:28393 simple_definition:34'523 singleton_clauses:0
+[SAT presolve] [0.019567s] clauses:95'486 literals:254'106 vars:69'262 one_side_vars:28393 simple_definition:34'523 singleton_clauses:0
+  2.30e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraintsWithDifferentEnforcements] 
+  9.31e+00s  1.00e+00d *[operations_research::sat::CpModelPresolver::Probe] #probed=24'866 #equiv=1 #new_binary_clauses=501'147 
+  3.00e-01s  5.59e-01d  [MaxClique] Merged 32'352 constraints with 64'704 literals into 25'547 constraints with 57'899 literals
+  2.90e-01s  0.00e+00d  [DetectDominanceRelations] 
+  5.92e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  5.44e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::ProcessAtMostOneAndLinear] 
+  2.13e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraints] 
+  2.21e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraintsWithDifferentEnforcements] 
+  6.93e-02s  8.68e-04d  [operations_research::sat::CpModelPresolver::DetectDominatedLinearConstraints] #relevant_constraints=56'455 #num_inclusions=5'613 
+  6.28e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDifferentVariables] 
+  8.29e-02s  9.20e-04d  [operations_research::sat::CpModelPresolver::ProcessSetPPC] #relevant_constraints=89'148 #num_inclusions=35 
+  1.11e-01s  1.12e-03d  [operations_research::sat::CpModelPresolver::TransformClausesToExactlyOne] #num_amos=25'511 #num_clauses=63'134 #num_checked=63'134 
+  7.57e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectEncodedComplexDomains] 
+  3.59e-02s  4.16e-05d  [operations_research::sat::CpModelPresolver::FindAlmostIdenticalLinearConstraints] #num_tested_pairs=2'772 
+  7.39e-01s  3.95e-01d  [operations_research::sat::CpModelPresolver::FindBigAtMostOneAndLinearOverlap] 
+  1.06e+00s  1.00e+00d *[operations_research::sat::CpModelPresolver::FindBigVerticalLinearOverlap] 
+  9.14e-01s  3.63e-01d  [operations_research::sat::CpModelPresolver::FindBigHorizontalLinearOverlap] #linears=1'372 
+  7.32e-02s  9.47e-04d  [operations_research::sat::CpModelPresolver::MergeClauses] 
+  2.74e-01s  0.00e+00d  [DetectDominanceRelations] 
+  5.63e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.68e-01s  0.00e+00d  [DetectDominanceRelations] 
+  5.58e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  8.47e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateColumns] 
+  2.16e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraints] 
+[SAT presolve] num removable Booleans: 0 / 116'154
+[SAT presolve] num trivial clauses: 0
+[SAT presolve] [0s] clauses:88'643 literals:240'420 vars:69'259 one_side_vars:28390 simple_definition:34'523 singleton_clauses:0
+[SAT presolve] [0.0090199s] clauses:88'643 literals:240'420 vars:69'259 one_side_vars:28390 simple_definition:34'523 singleton_clauses:0
+[SAT presolve] [0.0199625s] clauses:88'643 literals:240'420 vars:69'259 one_side_vars:28390 simple_definition:34'523 singleton_clauses:0
+  2.17e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraintsWithDifferentEnforcements] 
+  9.48e+00s  1.00e+00d *[operations_research::sat::CpModelPresolver::Probe] #probed=24'866 #new_binary_clauses=501'126 
+  2.65e-01s  4.28e-01d  [MaxClique] 
+  2.75e-01s  0.00e+00d  [DetectDominanceRelations] 
+  5.55e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  5.30e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::ProcessAtMostOneAndLinear] 
+  2.20e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraints] 
+  2.22e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDuplicateConstraintsWithDifferentEnforcements] 
+  7.15e-02s  8.68e-04d  [operations_research::sat::CpModelPresolver::DetectDominatedLinearConstraints] #relevant_constraints=56'455 #num_inclusions=5'613 
+  6.09e-02s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectDifferentVariables] 
+  8.64e-02s  8.79e-04d  [operations_research::sat::CpModelPresolver::ProcessSetPPC] #relevant_constraints=89'113 
+  1.11e-01s  1.12e-03d  [operations_research::sat::CpModelPresolver::TransformClausesToExactlyOne] #num_amos=25'511 #num_clauses=63'134 #num_checked=63'134 
+  8.32e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::DetectEncodedComplexDomains] 
+  3.70e-02s  4.18e-05d  [operations_research::sat::CpModelPresolver::FindAlmostIdenticalLinearConstraints] #num_tested_pairs=2'789 
+  7.48e-01s  3.95e-01d  [operations_research::sat::CpModelPresolver::FindBigAtMostOneAndLinearOverlap] 
+  1.03e+00s  1.00e+00d *[operations_research::sat::CpModelPresolver::FindBigVerticalLinearOverlap] 
+  9.55e-01s  3.63e-01d  [operations_research::sat::CpModelPresolver::FindBigHorizontalLinearOverlap] #linears=1'372 
+  7.63e-02s  9.47e-04d  [operations_research::sat::CpModelPresolver::MergeClauses] 
+  2.73e-01s  0.00e+00d  [DetectDominanceRelations] 
+  5.65e+00s  7.11e-06d  [operations_research::sat::CpModelPresolver::PresolveToFixPoint] #num_loops=1 #num_dual_strengthening=1 
+  2.63e-01s  0.00e+00d  [MergeNoOverlap] 
+  2.50e-02s  0.00e+00d  [MergeNoOverlap2D] 
+  1.06e-01s  0.00e+00d  [operations_research::sat::CpModelPresolver::ExpandObjective] #entries=2'239'244 #tight_variables=44'962 #tight_constraints=8'314 
+
+Presolve summary:
+  - 23566 affine relations were detected.
+  - rule 'TODO dual: only one blocking constraint?' was applied 387'811 times.
+  - rule 'TODO dual: only one blocking enforced constraint?' was applied 17'270 times.
+  - rule 'TODO lin_max: linear expression above max' was applied 34'607 times.
+  - rule 'TODO linear2: convert ax + by != cte to clauses for large domains' was applied 171'038 times.
+  - rule 'TODO linear2: convert implied ax + by == cte to clauses for large domains' was applied 69'132 times.
+  - rule 'affine: new relation' was applied 23'566 times.
+  - rule 'at_most_one: transformed into max clique' was applied 1 time.
+  - rule 'bool_and: non-reified' was applied 320 times.
+  - rule 'bool_and: x => x' was applied 38 times.
+  - rule 'bool_or: implications' was applied 21'466 times.
+  - rule 'bool_or: only one literal' was applied 21 times.
+  - rule 'bool_or: removed enforcement literal' was applied 63'138 times.
+  - rule 'cumulative: convert to no_overlap' was applied 1 time.
+  - rule 'cumulative: divide demands and capacity by gcd' was applied 2 times.
+  - rule 'deductions: 403530 stored' was applied 1 time.
+  - rule 'dual: enforced equivalence' was applied 35 times.
+  - rule 'dual: make encoding equiv' was applied 18 times.
+  - rule 'duplicate: merged rhs of linear constraint' was applied 646 times.
+  - rule 'duplicate: removed constraint' was applied 646 times.
+  - rule 'element: expanded' was applied 320 times.
+  - rule 'element: expanded variable element with unused index' was applied 35 times.
+  - rule 'element: expanded variable element with unused target' was applied 320 times.
+  - rule 'element: fixed index' was applied 5 times.
+  - rule 'element: reduce target domain' was applied 320 times.
+  - rule 'element: reduced index domain ' was applied 353 times.
+  - rule 'enforcement: false literal' was applied 716 times.
+  - rule 'enforcement: literal not used' was applied 3'776 times.
+  - rule 'enforcement: true literal' was applied 1'970 times.
+  - rule 'exactly_one: size one' was applied 320 times.
+  - rule 'int_div: linearize positive division with a constant divisor' was applied 4'640 times.
+  - rule 'int_prod: constant product' was applied 828 times.
+  - rule 'int_prod: reduced target domain' was applied 202 times.
+  - rule 'int_prod: removed constant expressions' was applied 828 times.
+  - rule 'lin_max: affine_max target domain reduced' was applied 22'284 times.
+  - rule 'lin_max: converted to equality' was applied 1'296 times.
+  - rule 'lin_max: fixed affine_max target' was applied 1'656 times.
+  - rule 'lin_max: removed exprs' was applied 1'302 times.
+  - rule 'lin_max: target domain reduced' was applied 20'129 times.
+  - rule 'lin_max: unused affine target' was applied 1 time.
+  - rule 'linear + amo: extracted enforcement literal' was applied 22'746 times.
+  - rule 'linear + amo: fixed literal implied by enforcement' was applied 3 times.
+  - rule 'linear1: transformed to implication' was applied 28'300 times.
+  - rule 'linear1: x in domain' was applied 2 times.
+  - rule 'linear2: contains a boolean' was applied 42'912 times.
+  - rule 'linear2: convert ax + by != cte to clauses' was applied 21'462 times.
+  - rule 'linear2: convert implied ax + by == cte to clauses' was applied 10'979 times.
+  - rule 'linear2: implied ax + by = cte has only one solution' was applied 6'838 times.
+  - rule 'linear: always true' was applied 24 times.
+  - rule 'linear: divide by GCD' was applied 41 times.
+  - rule 'linear: doubleton free' was applied 1'296 times.
+  - rule 'linear: empty' was applied 16'731 times.
+  - rule 'linear: enforcement literal in expression' was applied 6 times.
+  - rule 'linear: expanded complex rhs' was applied 1'727 times.
+  - rule 'linear: fixed or dup variables' was applied 38'878 times.
+  - rule 'linear: never in domain' was applied 16 times.
+  - rule 'linear: reduced variable domains' was applied 10'376 times.
+  - rule 'linear: remapped using affine relations' was applied 24'519 times.
+  - rule 'linear: simplified rhs' was applied 11'554 times.
+  - rule 'linear: variable substitution 1' was applied 1'296 times.
+  - rule 'new_bool: complex linear expansion' was applied 3'454 times.
+  - rule 'new_bool: element with unused index expansion' was applied 6'873 times.
+  - rule 'new_bool: integer encoding' was applied 60'976 times.
+  - rule 'new_bool: var with 2 values' was applied 64 times.
+  - rule 'presolve: 16869 unused variables removed.' was applied 1 time.
+  - rule 'presolve: iteration' was applied 3 times.
+  - rule 'probing: bool_or reduced to implication' was applied 4 times.
+  - rule 'setppc: bool_or in at_most_one' was applied 35 times.
+  - rule 'variables with 2 values: create encoding literal' was applied 64 times.
+  - rule 'variables with 2 values: new affine relation' was applied 64 times.
+  - rule 'variables: add encoding constraint' was applied 60'976 times.
+  - rule 'variables: both boolean and its negation fix the same variable' was applied 3 times.
+  - rule 'variables: both boolean and its negation imply same equality' was applied 10'240 times.
+  - rule 'variables: canonicalize affine domain' was applied 10 times.
+  - rule 'variables: detect fully reified value encoding' was applied 27'066 times.
+  - rule 'variables: detect half reified value encoding' was applied 127'288 times.
+
+Presolved optimization model '': (model_fingerprint: 0x457274fb68a18f18)
+#Variables: 410'786 (#ints: 1 in objective) (310'689 primary variables)
+  - 119'608 Booleans in [0,1]
+  - 861 different domains in [0,800000000000] with a largest complexity of 41.
+#kAtMostOne: 2 (#literals: 6)
+#kBoolAnd: 17'413 (#enforced: 17'413) (#literals: 42'922)
+#kBoolOr: 64'861 (#literals: 194'583)
+#kCumulative: 77 (#intervals: 25'344, #optional: 22'752, #variable_sizes: 24'480, #variable_demands: 21456)
+#kExactlyOne: 467 (#literals: 16'125)
+#kIntProd: 42'084
+#kInterval: 26'096 (#enforced: 23'184)
+#kLinMax: 50'128 (#expressions: 140'504)
+#kLinear1: 238'209 (#enforced: 238'209 #multi: 3'457)
+#kLinear2: 197'093 (#enforced: 184'700 #multi: 2'583)
+#kLinear3: 39'236 (#enforced: 31'821 #multi: 1'293)
+#kLinearN: 4'826 (#enforced: 3'454) (#terms: 98'383)
+#kNoOverlap: 2 (#intervals: 752, #optional: 432)
+
+Preloading model.
+#Bound 110.37s best:inf   next:[23703,51411] initial_domain
+The solution hint is incomplete: 171141 out of 410786 non fixed variables hinted.
+#Model 111.23s var:410786/410786 constraints:680494/680494
+
+Starting search at 111.50s with 4 workers.
+3 full problem subsolvers: [default_lp, fixed, no_lp]
+1 first solution subsolver: [fj]
+13 interleaved subsolvers: [feasibility_pump, graph_arc_lns, graph_cst_lns, graph_dec_lns, graph_var_lns, ls, rins/rens, rnd_cst_lns, rnd_var_lns, scheduling_intervals_lns, scheduling_precedences_lns, scheduling_resource_windows_lns, scheduling_time_window_lns]
+3 helper subsolvers: [neighborhood_helper, synchronization_agent, update_gap_integral]
+
+#1     179.34s best:51411 next:[23703,51410] no_lp [hint] (fixed_bools=0/219062)
+#Model 209.84s var:410784/410786 constraints:680490/680494
+#Model 582.20s var:410782/410786 constraints:680486/680494
+#Model 1710.57s var:410780/410786 constraints:680482/680494

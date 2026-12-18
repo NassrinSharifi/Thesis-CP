@@ -1,0 +1,29 @@
+{
+  "verified_upper_bound": 51411,
+  "previous_global_lower_bound": 23703,
+  "workers": 4,
+  "random_seed": 0,
+  "arms": [
+    {
+      "deadline_min": 23703,
+      "budget_seconds": 60,
+      "variables": 7354,
+      "constraints": 12300,
+      "build_seconds": 0.3228653999999551,
+      "status": "INFEASIBLE",
+      "solver_seconds": 13.3274773,
+      "solver_lower_bound": 0.0
+    },
+    {
+      "deadline_min": 24480,
+      "budget_seconds": 120,
+      "variables": 9924,
+      "constraints": 15808,
+      "build_seconds": 0.3505391999999574,
+      "status": "UNKNOWN",
+      "solver_seconds": 120.1034755,
+      "solver_lower_bound": 23703.0
+    }
+  ],
+  "global_lower_bound": 23704
+}

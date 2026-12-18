@@ -1,0 +1,220 @@
+{
+  "results": [
+    {
+      "run": "2026-12-18_112852_435578_5A_8x2d",
+      "installations": 8,
+      "days": 2,
+      "cost": "163.169253333",
+      "completion": 2017,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_112902_825038_5A_8x3d",
+      "installations": 8,
+      "days": 3,
+      "cost": "163.169253333",
+      "completion": 2017,
+      "balances": 9
+    },
+    {
+      "run": "2026-12-18_112943_950860_5A_8x2d",
+      "installations": 8,
+      "days": 2,
+      "cost": "162.705253333",
+      "completion": 2029,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113058_327094_5A_10x2d",
+      "installations": 10,
+      "days": 2,
+      "cost": "201.157500000",
+      "completion": 2041,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113300_913183_5A_10x1d_routes",
+      "installations": 10,
+      "days": 1,
+      "cost": "314.000000000",
+      "completion": 623,
+      "balances": 3
+    },
+    {
+      "run": "2026-12-18_113309_517844_5A_12x2d",
+      "installations": 12,
+      "days": 2,
+      "cost": "288.064971429",
+      "completion": 2041,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113316_181269_5A_14x2d",
+      "installations": 14,
+      "days": 2,
+      "cost": "371.166000000",
+      "completion": 2053,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113334_745222_5A_14x3d_regular",
+      "installations": 14,
+      "days": 3,
+      "cost": "326.631700000",
+      "completion": 3396,
+      "balances": 9
+    },
+    {
+      "run": "2026-12-18_113452_567396_5A_10x2d_carry",
+      "installations": 10,
+      "days": 2,
+      "cost": "190.100600000",
+      "completion": 2035,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113547_204250_5A_10x2d_carry",
+      "installations": 10,
+      "days": 2,
+      "cost": "190.100600000",
+      "completion": 2035,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113557_371151_5A_10x2d_carry",
+      "installations": 10,
+      "days": 2,
+      "cost": "189.803100000",
+      "completion": 2029,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113711_105145_5A_12x3d_regular",
+      "installations": 12,
+      "days": 3,
+      "cost": "283.704728573",
+      "completion": 3372,
+      "balances": 9
+    },
+    {
+      "run": "2026-12-18_113731_471014_5A_12x2d_grouped",
+      "installations": 12,
+      "days": 2,
+      "cost": "244.884000000",
+      "completion": 2053,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113742_752954_5A_12x3d_grouped",
+      "installations": 12,
+      "days": 3,
+      "cost": "244.884000000",
+      "completion": 2053,
+      "balances": 9
+    },
+    {
+      "run": "2026-12-18_113757_231785_5A_14x3d_grouped",
+      "installations": 14,
+      "days": 3,
+      "cost": "324.922700000",
+      "completion": 2065,
+      "balances": 9
+    },
+    {
+      "run": "2026-12-18_113945_149006_5A_12x2d_advance",
+      "installations": 12,
+      "days": 2,
+      "cost": "242.244971429",
+      "completion": 2051,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_113954_240912_5A_14x2d_advance",
+      "installations": 14,
+      "days": 2,
+      "cost": "355.346000000",
+      "completion": 2062,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_114014_828844_5A_12x2d_advance",
+      "installations": 12,
+      "days": 2,
+      "cost": "229.699942857",
+      "completion": 2039,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_114027_472014_5A_14x2d_advance",
+      "installations": 14,
+      "days": 2,
+      "cost": "352.346000000",
+      "completion": 2060,
+      "balances": 6
+    },
+    {
+      "run": "2026-12-18_114050_266100_5A_14x3d_balance",
+      "installations": 14,
+      "days": 3,
+      "cost": "279.160133333",
+      "completion": 3469,
+      "balances": 9
+    },
+    {
+      "run": "2026-12-18_114111_786075_5A_14x4d_balance",
+      "installations": 14,
+      "days": 4,
+      "cost": "294.452599999",
+      "completion": 4909,
+      "balances": 12
+    }
+  ],
+  "bounds": {
+    "8": {
+      "inbound": 4,
+      "outbound": 4,
+      "floors": [
+        "162.000000000",
+        "170.000000000",
+        "170.000000000",
+        "170.000000000"
+      ],
+      "exclude_from": 3
+    },
+    "10": {
+      "inbound": 5,
+      "outbound": 5,
+      "floors": [
+        "188.000000000",
+        "196.000000000",
+        "196.000000000",
+        "196.000000000"
+      ],
+      "exclude_from": 3
+    },
+    "12": {
+      "inbound": 6,
+      "outbound": 6,
+      "floors": [
+        "220.000000000",
+        "236.000000000",
+        "252.000000000",
+        "268.000000000"
+      ],
+      "exclude_from": 3
+    },
+    "14": {
+      "inbound": 8,
+      "outbound": 7,
+      "floors": [
+        "258.000000000",
+        "274.000000000",
+        "290.000000000",
+        "306.000000000"
+      ],
+      "exclude_from": 4
+    }
+  },
+  "elapsed_s": 1.785840200000166,
+  "peak_bytes": 116539392
+}

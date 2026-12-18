@@ -1,0 +1,17 @@
+{
+  "seed": "results\\2026-12-11_165643_002726_review_priority_packing\\targeted_makespan_checks\\prefix_34_through_36",
+  "workers": 4,
+  "random_seed": 0,
+  "arms": [
+    {
+      "prefix": 34,
+      "deadline": 36,
+      "budget_s": 45,
+      "modules": 36,
+      "variables": 9470,
+      "constraints": 15482,
+      "status": "UNKNOWN",
+      "solver_s": 45.0831261
+    }
+  ]
+}

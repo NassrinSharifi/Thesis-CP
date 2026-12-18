@@ -1,0 +1,5 @@
+module,type,slice,level,band,volume_vu
+S1-M1,M0,1,0,band_1,180000000
+S2-M1,M0,2,0,band_1,180000000
+S1-M2,M1,1,1,band_1,650000000
+S2-M2,M1,2,1,band_1,650000000

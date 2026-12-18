@@ -1,0 +1,450 @@
+[
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 0,
+    "plate": "P-7",
+    "start_min": 480,
+    "end_min": 495
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 1,
+    "plate": "P-7",
+    "start_min": 495,
+    "end_min": 498
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 2,
+    "plate": "P-7",
+    "start_min": 498,
+    "end_min": 501
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 3,
+    "plate": "P-18",
+    "start_min": 501,
+    "end_min": 514
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 4,
+    "plate": "P-18",
+    "start_min": 514,
+    "end_min": 517
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 5,
+    "plate": "P-1",
+    "start_min": 517,
+    "end_min": 530
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 6,
+    "plate": "P-1",
+    "start_min": 530,
+    "end_min": 533
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 7,
+    "plate": "P-1",
+    "start_min": 533,
+    "end_min": 536
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 8,
+    "plate": "P-12",
+    "start_min": 536,
+    "end_min": 549
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 9,
+    "plate": "P-12",
+    "start_min": 549,
+    "end_min": 552
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 10,
+    "plate": "P-12",
+    "start_min": 552,
+    "end_min": 555
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 11,
+    "plate": "P-14",
+    "start_min": 555,
+    "end_min": 568
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 12,
+    "plate": "P-14",
+    "start_min": 568,
+    "end_min": 571
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 13,
+    "plate": "P-14",
+    "start_min": 571,
+    "end_min": 574
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 14,
+    "plate": "P-5",
+    "start_min": 574,
+    "end_min": 587
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 15,
+    "plate": "P-5",
+    "start_min": 587,
+    "end_min": 590
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 16,
+    "plate": "P-5",
+    "start_min": 590,
+    "end_min": 593
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 17,
+    "plate": "P-13",
+    "start_min": 593,
+    "end_min": 606
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 18,
+    "plate": "P-13",
+    "start_min": 606,
+    "end_min": 609
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 19,
+    "plate": "P-13",
+    "start_min": 609,
+    "end_min": 612
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 20,
+    "plate": "P-2",
+    "start_min": 612,
+    "end_min": 625
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 21,
+    "plate": "P-2",
+    "start_min": 625,
+    "end_min": 628
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 22,
+    "plate": "P-2",
+    "start_min": 628,
+    "end_min": 631
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 23,
+    "plate": "P-6",
+    "start_min": 631,
+    "end_min": 644
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 24,
+    "plate": "P-6",
+    "start_min": 644,
+    "end_min": 647
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 25,
+    "plate": "P-6",
+    "start_min": 647,
+    "end_min": 650
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 26,
+    "plate": "P-16",
+    "start_min": 650,
+    "end_min": 663
+  },
+  {
+    "line": "L1",
+    "day": 0,
+    "slot": 27,
+    "plate": "P-16",
+    "start_min": 663,
+    "end_min": 666
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 0,
+    "plate": "P-11",
+    "start_min": 480,
+    "end_min": 495
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 1,
+    "plate": "P-11",
+    "start_min": 495,
+    "end_min": 498
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 2,
+    "plate": "P-11",
+    "start_min": 498,
+    "end_min": 501
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 3,
+    "plate": "P-19",
+    "start_min": 501,
+    "end_min": 514
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 4,
+    "plate": "P-19",
+    "start_min": 514,
+    "end_min": 517
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 5,
+    "plate": "P-3",
+    "start_min": 517,
+    "end_min": 530
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 6,
+    "plate": "P-3",
+    "start_min": 530,
+    "end_min": 533
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 7,
+    "plate": "P-3",
+    "start_min": 533,
+    "end_min": 536
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 8,
+    "plate": "P-15",
+    "start_min": 536,
+    "end_min": 549
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 9,
+    "plate": "P-15",
+    "start_min": 549,
+    "end_min": 552
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 10,
+    "plate": "P-15",
+    "start_min": 552,
+    "end_min": 555
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 11,
+    "plate": "P-17",
+    "start_min": 555,
+    "end_min": 568
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 12,
+    "plate": "P-17",
+    "start_min": 568,
+    "end_min": 571
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 13,
+    "plate": "P-9",
+    "start_min": 571,
+    "end_min": 584
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 14,
+    "plate": "P-9",
+    "start_min": 584,
+    "end_min": 587
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 15,
+    "plate": "P-9",
+    "start_min": 587,
+    "end_min": 590
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 16,
+    "plate": "P-8",
+    "start_min": 590,
+    "end_min": 603
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 17,
+    "plate": "P-8",
+    "start_min": 603,
+    "end_min": 606
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 18,
+    "plate": "P-8",
+    "start_min": 606,
+    "end_min": 609
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 19,
+    "plate": "P-0",
+    "start_min": 609,
+    "end_min": 622
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 20,
+    "plate": "P-0",
+    "start_min": 622,
+    "end_min": 625
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 21,
+    "plate": "P-0",
+    "start_min": 625,
+    "end_min": 628
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 22,
+    "plate": "P-4",
+    "start_min": 628,
+    "end_min": 641
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 23,
+    "plate": "P-4",
+    "start_min": 641,
+    "end_min": 644
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 24,
+    "plate": "P-4",
+    "start_min": 644,
+    "end_min": 647
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 25,
+    "plate": "P-10",
+    "start_min": 647,
+    "end_min": 660
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 26,
+    "plate": "P-10",
+    "start_min": 660,
+    "end_min": 663
+  },
+  {
+    "line": "L2",
+    "day": 0,
+    "slot": 27,
+    "plate": "P-10",
+    "start_min": 663,
+    "end_min": 666
+  }
+]

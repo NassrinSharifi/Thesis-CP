@@ -1,0 +1,90 @@
+{
+  "stage": 1,
+  "source": "results\\2026-12-10_181014_739132_M14_one_slice_cost",
+  "started": "2026-12-18T00:36:34.155786+03:30",
+  "scope": "Day 1 cutting only, downstream schedule fixed",
+  "ortools": "9.15.6755",
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "available_before_bytes": 2775695360,
+  "revision": "f6f09bf9f55bd027e0da33014b7d51fa5caa85fa",
+  "changes": 30,
+  "inputs": {
+    "structure": {
+      "original": "C:\\Users\\NASSRI~1\\AppData\\Local\\Temp\\tmp2v92znwe\\M14_one_slice.xlsx",
+      "snapshot": "inputs/structure/M14_one_slice.xlsx",
+      "sha256": "e634997404fab81ecd234c33bbe242bdde35604f16a40d6e9a86d5e93f5d283f"
+    },
+    "production": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\production_assembly.xlsx",
+      "snapshot": "inputs/production/production_assembly.xlsx",
+      "sha256": "ec84dd284abb2b90a0fa32e6cc49a813bc9b93de5d72d3096870f180c333eed7"
+    },
+    "logistics": {
+      "original": "D:\\My_Python_Projects\\Thesis-CP\\data\\parameters\\transport_storage.xlsx",
+      "snapshot": "inputs/logistics/transport_storage.xlsx",
+      "sha256": "f04799f7f88a1ee4758d643b1bad0de19255fbd6ad0a34f70ff8bfe65f737d3c"
+    }
+  },
+  "table_hashes": {
+    "modules": "b268c5e554e7aeb3f0d494526b8110e6ef3cc0d2b7581e8249c964f696a72094",
+    "cuts": "14be97f28305a4f9d13ae012fd2a9ebbed77ad9a88ca05646a17c2ff402c1184",
+    "work": "1bd8dec412d88178cb40b5af15a9847737c859347529beb2133f6a866aff0ef4",
+    "staff": "078bc87934aa50383f0184457b18f0bdb308423eb67d9e03f43115348d279199",
+    "crane_contracts": "535b74fe01f0b4a9828db6caa0f2787e9f1887e51dcf602cbaccbc5718fc38b8",
+    "placements": "0be48ec4dbdb596d49ca3045df5be3e821ffe6b1eb9bab8df4756dfd0b58199a",
+    "trips": "d886109f18e9e233962a9674d03e50df15fec7446f5859c67aa7052be866641b",
+    "cargo": "fcc63453e88dee3da727e31630fcc88422f6a302b5aa3b5b1c4392bd5ecac318"
+  },
+  "factory_upper_vu": 7436923077,
+  "capacity_vu": 10000000000,
+  "original_cost_cu": 122969883643756,
+  "original_cut_cu": 28248000000000,
+  "currency_quantum": "0.000001",
+  "fixed_weld_starts": {
+    "S1-M1": 830,
+    "S1-M2": 580,
+    "S1-M3": 616,
+    "S1-M4": 854,
+    "S1-M5": 784,
+    "S1-M6": 855,
+    "S1-M7": 3360,
+    "S1-M8": 3432,
+    "S1-M9": 616,
+    "S1-M10": 3600,
+    "S1-M11": 3768,
+    "S1-M12": 3504,
+    "S1-M13": 3672,
+    "S1-M14": 688
+  },
+  "conditional_floors_cu": {
+    "2": 21904000000000,
+    "3": 26968000000000
+  },
+  "hint": "none",
+  "objective": "feasibility",
+  "parameters": "random_seed: 0\nmax_time_in_seconds: 30\nlog_search_progress: true\nabsolute_gap_limit: 0\nrelative_gap_limit: 0\nlog_to_stdout: false\nnum_workers: 1",
+  "build_s": 0.030254600000262144,
+  "variables": 837,
+  "constraints": 1168,
+  "status": "OPTIMAL",
+  "solve_s": 1.9887363000000002,
+  "available_after_bytes": 2769248256,
+  "peak_process_bytes": 142303232,
+  "elapsed_s": 2.0788082999988546,
+  "total_cost_cu": 120465883643756,
+  "completion_min": 5203,
+  "first_site_delivery_min": 765,
+  "cutting_cost_cu": 25744000000000,
+  "minutes": 492,
+  "slots": {
+    "L1": 14,
+    "L2": 42
+  },
+  "peak_factory_vu": 7436923077,
+  "verified": true,
+  "downstream_unchanged": true,
+  "line_count_lb": 2,
+  "line_count_ub": 2,
+  "line_gap": 0.0
+}
